@@ -326,71 +326,75 @@ if (bot) {
   bot.command('profile', async (ctx) => {
     const chatId = ctx.chat.id.toString();
     const user = await quantUser.getUserByTelegramChat(db, chatId);
-    
+
     if (!user) {
       return ctx.reply('❌ Please link your account first with /link <code>');
     }
-    
+
     const tier = await quantUser.getRolexEntitlement(db, user.id);
-    const hl = await quantUser.getHlClientForUser(db, user.id);
+    const hlConfigured = await quantUser.userHlConfigured(db, user.id);
     const tg = await quantUser.getTelegramForUser(db, user.id);
-    
+
     let msg = `👤 *Profile*\n\n`;
     msg += `📧 Email: ${user.email}\n`;
     msg += `⌚ Rolex Tier: ${tier || 'standard'}\n`;
     msg += `🔗 Telegram: ${tg && tg.chat_id ? '✅ Linked' : '❌ Not linked'}\n`;
-    msg += `💎 Hyperliquid: ${hl ? '✅ Configured' : '❌ Not configured'}\n`;
-    
+    msg += `💎 Hyperliquid: ${hlConfigured.configured ? '✅ Configured' : '❌ Not configured'}\n`;
+
     ctx.reply(msg, { parse_mode: 'Markdown' });
   });
 
   bot.command('settings', async (ctx) => {
     const chatId = ctx.chat.id.toString();
     const user = await quantUser.getUserByTelegramChat(db, chatId);
-    
+
     if (!user) {
       return ctx.reply('❌ Please link your account first with /link <code>');
     }
-    
+
     const tier = await quantUser.getRolexEntitlement(db, user.id);
     const settings = await quantUser.getRolexSettings(db, user.id);
-    
+
     let msg = `⚙️ *Rolex Settings*\n\n`;
     msg += `⌚ Tier: ${tier || 'standard'}\n`;
-    
+
     if (settings) {
-      const params = JSON.parse(settings);
-      msg += `\n*Current Parameters:*\n`;
-      msg += `Body Length: ${params.bodyLen || 10}\n`;
-      msg += `ATR Length: ${params.atrLen || 14}\n`;
-      msg += `EMA Trend: ${params.emaTrendLen || 200}\n`;
-      msg += `Volume Filter: ${params.useVolume ? 'On' : 'Off'}\n`;
+      try {
+        const params = JSON.parse(settings);
+        msg += `\n*Current Parameters:*\n`;
+        msg += `Body Length: ${params.bodyLen || 10}\n`;
+        msg += `ATR Length: ${params.atrLen || 14}\n`;
+        msg += `EMA Trend: ${params.emaTrendLen || 200}\n`;
+        msg += `Volume Filter: ${params.useVolume ? 'On' : 'Off'}\n`;
+      } catch (e) {
+        msg += `\n⚠️ Settings data corrupted. Using defaults.\n`;
+      }
     } else {
       msg += `\nUsing default parameters.\n`;
     }
-    
+
     if (tier === 'premium') {
       msg += `\n💎 Premium: Custom parameters enabled\nModify settings in the Dashboard.`;
     } else {
       msg += `\n⬆️ Upgrade to Premium for custom parameters.`;
     }
-    
+
     ctx.reply(msg, { parse_mode: 'Markdown' });
   });
 
   bot.command('stop', async (ctx) => {
     const chatId = ctx.chat.id.toString();
     const user = await quantUser.getUserByTelegramChat(db, chatId);
-    
+
     if (!user) {
       return ctx.reply('❌ Please link your account first with /link <code>');
     }
-    
+
     const args = ctx.message.text.split(' ');
     if (args.length < 2) {
       return ctx.reply('❌ Usage: /stop <bot_id>\n\nFind bot IDs with /mybots');
     }
-    
+
     const botId = args[1];
     const trader = await new Promise((resolve, reject) => {
       db.get('SELECT * FROM quant_user_traders WHERE id = ? AND user_id = ?', [botId, user.id], (err, row) => {
@@ -398,17 +402,25 @@ if (bot) {
         else resolve(row);
       });
     });
-    
+
     if (!trader) {
       return ctx.reply('❌ Bot not found or you don\'t have permission.');
     }
-    
+
     const engine = traderEngines.get(botId);
     if (engine) {
       await engine.stop();
       traderEngines.delete(botId);
+      await new Promise((resolve, reject) => {
+        db.run('UPDATE quant_user_traders SET isActive = 0 WHERE id = ?', [botId],
+          (err) => err ? reject(err) : resolve());
+      });
       ctx.reply(`🛑 Bot "${trader.name}" stopped successfully.`);
     } else {
+      await new Promise((resolve, reject) => {
+        db.run('UPDATE quant_user_traders SET isActive = 0 WHERE id = ?', [botId],
+          (err) => err ? reject(err) : resolve());
+      });
       ctx.reply('⚠️ Bot is not currently running.');
     }
   });
@@ -420,9 +432,209 @@ if (bot) {
     }
     const traderId = args[1];
     const chatId = ctx.chat.id.toString();
-    
+
+    const trader = await getTraderOrQuantTrader(traderId);
+    if (!trader) {
+      return ctx.reply('❌ Trader not found.');
+    }
+
     await subscribeToTrader(chatId, traderId);
     ctx.reply(`✓ Subscribed to trader ${traderId}\nYou'll receive all signal updates.`);
+  });
+
+  bot.command('unsubscribe', async (ctx) => {
+    const args = ctx.message.text.split(' ');
+    if (args.length < 2) {
+      return ctx.reply('❌ Usage: /unsubscribe <trader_id>');
+    }
+    const traderId = args[1];
+    const chatId = ctx.chat.id.toString();
+
+    await unsubscribeFromTrader(chatId, traderId);
+    ctx.reply(`✓ Unsubscribed from trader ${traderId}`);
+  });
+
+  bot.command('startbot', async (ctx) => {
+    const chatId = ctx.chat.id.toString();
+    const user = await quantUser.getUserByTelegramChat(db, chatId);
+
+    if (!user) {
+      return ctx.reply('❌ Please link your account first with /link <code>');
+    }
+
+    const args = ctx.message.text.split(' ');
+    if (args.length < 2) {
+      return ctx.reply('❌ Usage: /startbot <bot_id>\n\nFind bot IDs with /mybots');
+    }
+
+    const botId = args[1];
+    const trader = await new Promise((resolve, reject) => {
+      db.get('SELECT * FROM quant_user_traders WHERE id = ? AND user_id = ?', [botId, user.id], (err, row) => {
+        if (err) reject(err);
+        else resolve(row);
+      });
+    });
+
+    if (!trader) {
+      return ctx.reply('❌ Bot not found or you don\'t have permission.');
+    }
+
+    if (traderEngines.has(botId)) {
+      return ctx.reply('⚠️ Bot is already running.');
+    }
+
+    try {
+      const config = {
+        id: trader.id,
+        name: trader.name,
+        symbol: trader.symbol,
+        coinName: trader.coinName,
+        timeframe: trader.timeframe,
+        strategy: trader.strategy,
+        invertLogic: !!trader.invertLogic,
+        tpDistance: trader.tpDistance,
+        hlLiveMode: !!trader.hlLiveMode,
+        hlSizeUsd: trader.hlSizeUsd,
+        quantUserId: trader.user_id,
+        strategyParams: trader.strategy === 'v3' ? rolexV3.parseParamsJson(trader.strategyParams) : undefined,
+      };
+
+      const engine = new TraderEngine(config);
+      traderEngines.set(botId, engine);
+      await engine.start();
+
+      await new Promise((resolve, reject) => {
+        db.run('UPDATE quant_user_traders SET isActive = 1 WHERE id = ?', [botId],
+          (err) => err ? reject(err) : resolve());
+      });
+
+      ctx.reply(`▶️ Bot "${trader.name}" started successfully.`);
+    } catch (e) {
+      ctx.reply('❌ Error starting bot: ' + e.message);
+    }
+  });
+
+  bot.command('performance', async (ctx) => {
+    const chatId = ctx.chat.id.toString();
+    const user = await quantUser.getUserByTelegramChat(db, chatId);
+
+    if (!user) {
+      return ctx.reply('❌ Please link your account first with /link <code>');
+    }
+
+    const traders = await new Promise((resolve, reject) => {
+      db.all('SELECT id FROM quant_user_traders WHERE user_id = ?', [user.id], (err, rows) => {
+        if (err) reject(err);
+        else resolve(rows || []);
+      });
+    });
+
+    if (!traders.length) {
+      return ctx.reply('📊 No bots found. Create one with /create');
+    }
+
+    let totalTrades = 0;
+    let totalWins = 0;
+    let totalPnl = 0;
+    let winPnl = 0;
+    let lossPnl = 0;
+    let winCount = 0;
+    let lossCount = 0;
+
+    for (const trader of traders) {
+      const trades = await new Promise((resolve, reject) => {
+        db.all('SELECT * FROM trades WHERE traderId = ?', [trader.id], (err, rows) => {
+          if (err) reject(err);
+          else resolve(rows || []);
+        });
+      });
+
+      for (const trade of trades) {
+        totalTrades++;
+        const pnl = trade.pnl || 0;
+        totalPnl += pnl;
+        if (pnl >= 0) {
+          totalWins++;
+          winCount++;
+          winPnl += pnl;
+        } else {
+          lossCount++;
+          lossPnl += pnl;
+        }
+      }
+    }
+
+    const winRate = totalTrades > 0 ? ((totalWins / totalTrades) * 100).toFixed(1) : '0.0';
+    const avgWin = winCount > 0 ? (winPnl / winCount).toFixed(2) : '0.00';
+    const avgLoss = lossCount > 0 ? (lossPnl / lossCount).toFixed(2) : '0.00';
+
+    let msg = `📉 *Performance Stats*\n\n`;
+    msg += `Total Trades: ${totalTrades}\n`;
+    msg += `Win Rate: ${winRate}%\n`;
+    msg += `Total P&L: ${totalPnl >= 0 ? '+' : ''}$${totalPnl.toFixed(2)}\n`;
+    msg += `Avg Win: $${avgWin}\n`;
+    msg += `Avg Loss: $${avgLoss}\n`;
+
+    ctx.reply(msg, { parse_mode: 'Markdown' });
+  });
+
+  bot.command('balance', async (ctx) => {
+    const chatId = ctx.chat.id.toString();
+    const user = await quantUser.getUserByTelegramChat(db, chatId);
+
+    if (!user) {
+      return ctx.reply('❌ Please link your account first with /link <code>');
+    }
+
+    try {
+      const hl = await quantUser.getHlClientForUser(db, user.id);
+      const row = await quantUser.getUserHlRow(db, user.id);
+      const snapshot = await hl.getAccountSnapshot(row.account_address);
+
+      let msg = `💰 *Account Balance*\n\n`;
+      msg += `Account Value: $${snapshot.accountValue?.toFixed(2) || '0.00'}\n`;
+      msg += `Total Margin Used: $${snapshot.totalMarginUsed?.toFixed(2) || '0.00'}\n`;
+      msg += `Total Notional Position: $${snapshot.totalNtlPos?.toFixed(2) || '0.00'}\n`;
+      msg += `Open Positions: ${snapshot.positions?.length || 0}\n`;
+
+      ctx.reply(msg, { parse_mode: 'Markdown' });
+    } catch (e) {
+      ctx.reply('❌ Error fetching balance: ' + e.message + '\n\nMake sure Hyperliquid credentials are saved in the Quant Portal.');
+    }
+  });
+
+  bot.command('refresh', async (ctx) => {
+    const chatId = ctx.chat.id.toString();
+    const user = await quantUser.getUserByTelegramChat(db, chatId);
+
+    if (!user) {
+      return ctx.reply('❌ Please link your account first with /link <code>');
+    }
+
+    const traders = await new Promise((resolve, reject) => {
+      db.all('SELECT * FROM quant_user_traders WHERE user_id = ? AND isActive = 1', [user.id], (err, rows) => {
+        if (err) reject(err);
+        else resolve(rows || []);
+      });
+    });
+
+    if (!traders.length) {
+      return ctx.reply('📊 No active bots found.');
+    }
+
+    let msg = '🔄 *Refreshed Bot Status*\n\n';
+    for (const trader of traders) {
+      const engine = traderEngines.get(trader.id);
+      const state = engine ? engine.getPublicState() : await getTraderState(trader.id);
+      const status = engine ? '🟢 Running' : '⏸️ Stopped';
+      const pnl = state ? (state.balance - 10000).toFixed(2) : '0.00';
+
+      msg += `${status} *${trader.name}*\n`;
+      msg += `   ${trader.coinName || 'BTC'} · ${trader.timeframe}\n`;
+      msg += `   P&L: ${pnl >= 0 ? '+' : ''}$${pnl}\n\n`;
+    }
+
+    ctx.reply(msg, { parse_mode: 'Markdown' });
   });
 
   // Handle text messages for bot creation flow
@@ -436,6 +648,10 @@ if (bot) {
     
     switch (session.step) {
       case 'coin':
+        const validCoins = ['BTC', 'ETH', 'SOL', 'XRP', 'DOGE', 'BNB', 'ADA', 'AVAX', 'DOT', 'MATIC', 'LINK', 'UNI'];
+        if (!validCoins.includes(text)) {
+          return ctx.reply('❌ Unsupported coin. Choose from: BTC, ETH, SOL, XRP, DOGE, BNB, ADA, AVAX, DOT, MATIC, LINK, UNI');
+        }
         session.coin = text;
         session.step = 'timeframe';
         userSessions.set(chatId, session);
@@ -1579,6 +1795,16 @@ async function subscribeToTrader(chatId, traderId) {
       `INSERT OR REPLACE INTO subscriptions (id, userId, traderId, telegramChatId, createdAt)
        VALUES (?, ?, ?, ?, ?)`,
       [uuidv4(), chatId, traderId, chatId, Date.now()],
+      (err) => err ? reject(err) : resolve()
+    );
+  });
+}
+
+async function unsubscribeFromTrader(chatId, traderId) {
+  return new Promise((resolve, reject) => {
+    db.run(
+      'DELETE FROM subscriptions WHERE telegramChatId = ? AND traderId = ?',
+      [chatId, traderId],
       (err) => err ? reject(err) : resolve()
     );
   });

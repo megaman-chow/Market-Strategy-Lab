@@ -1,0 +1,19 @@
+STAGE 28 — KINETIC NORMALIZATION
+================================
+
+Scalar: field-space metric Tr(E_aE_b)=delta/2 verified.
+L_kin = kappa Tr[(DX)^2] = (kappa/2)|dc|^2.
+=> m_a^2 = lambda_a / kappa.  kappa is FREE (overall scale);
+eigenvalue ratios are physical, absolute masses need one input.
+
+Gauge: -Tr[X_mn X^mn] per SU(3) factor; g_F,g_G,g_W independent;
+coefficient -1 shared -> no relative anomaly. Convention
+(Tr vs component, coupling placement) to be declared.
+
+Fermion: canonical Dirac normalization, standard.
+
+Free params: kappa, g_F, g_G, g_W, gauge convention, G_N.
+Fixed: potential = BBS benchmark coefficients.
+
+Stage 22 note: gauge masses ~ g_X^2 vev^2/kappa; ratios fixed
+by rep content, scale free.

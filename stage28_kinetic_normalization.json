@@ -1,0 +1,18 @@
+{
+  "scalar_kinetic": {
+    "field_space_metric": "Tr(E_a E_b) = delta_ab/2  (verified: max dev 2e-15)",
+    "kinetic_term": "L = kappa Tr[(D_mu X)^2] = (kappa/2) sum_a (d_mu c_a)^2",
+    "mass_relation": "m_a^2 = lambda_a / kappa",
+    "kappa_status": "FREE - independent of potential coefficients; only overall mass scale"
+  },
+  "eigenvalue_status": "Stage 23/29 eigenvalues are physical up to ONE overall factor 1/kappa; ratios are convention-free",
+  "gauge_sector": {
+    "structure": "-Tr[X_mn X^mn] per factor, X in {F,G,W} = SU(3)",
+    "couplings": "g_F, g_G, g_W independent; coefficient -1 shared",
+    "convention_needed": "Tr vs component normalization; coupling inside vs outside curvature"
+  },
+  "free_parameters": ["kappa", "g_F", "g_G", "g_W",
+    "gauge kinetic convention", "Newton coefficient for R"],
+  "fixed": "potential coefficients = BBS benchmark (M2=-1, m1=1/2, m2=1, lams=3/20,1/5,1/5,1/5,3/20)",
+  "consequence_stage22": "gauge boson masses ~ g_X^2 * vev^2 / kappa_eff; ratios fixed by rep content, absolute scale free"
+}
