@@ -124,7 +124,13 @@ pre{font-size:10px;overflow:auto;max-height:160px;padding:10px;background:#07090
 <script>
 const hdr = () => RolexAPI.hdr();
 const hdrPublic = () => RolexAPI.hdrPublic();
-const api = (path, opt) => RolexAPI.api(path, opt);
+const api = (path, opt) => {
+  const options = { ...opt };
+  if (!options.headers) {
+    options.headers = hdr();
+  }
+  return RolexAPI.api(path, options);
+};
 
 function show(el, html, ok) {
   el.innerHTML = html ? '<div class="' + (ok ? 'ok' : 'err') + '">' + html + '</div>' : '';

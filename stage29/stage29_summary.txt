@@ -1,0 +1,12 @@
+STAGE 29 — GAUGE-SINGLET SCALAR SUMMARY
+=======================================================
+vac0: stab=24 singlet_dim=2 singlet_eigs=2 gold_singlet=0/54
+vac1: stab=11 singlet_dim=5 singlet_eigs=5 gold_singlet=0/67
+vac2: stab=6 singlet_dim=24 singlet_eigs=21 gold_singlet=0/72
+vac3: stab=4 singlet_dim=44 singlet_eigs=38 gold_singlet=0/74
+vac4: stab=5 singlet_dim=30 singlet_eigs=27 gold_singlet=0/73
+vac5: stab=2 singlet_dim=98 singlet_eigs=84 gold_singlet=0/76
+vac6: stab=1 singlet_dim=310 singlet_eigs=265 gold_singlet=0/77
+vac7: stab=1 singlet_dim=310 singlet_eigs=265 gold_singlet=0/77
+vac8: stab=1 singlet_dim=150 singlet_eigs=131 gold_singlet=0/77
+vac9: stab=4 singlet_dim=50 singlet_eigs=42 gold_singlet=0/74
