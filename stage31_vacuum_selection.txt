@@ -1,0 +1,3 @@
+VACUUM SELECTION AUDIT
+==================================================
+vac0 selected on all criteria: deepest (-5.0358), only gauge-preserving, 2 singlets=trinification, best conditioning.
