@@ -1,0 +1,9 @@
+{
+  "dim_E6": 78,
+  "adjoint_branching_SU3cubed_VERIFIED": "78 -> (8,1,1)+(1,8,1)+(1,1,8)+(3,3,3)+(3bar,3bar,3bar); weight spectrum: 72 nonzero weights mult-1 + zero-weight mult-6 (stage24_adjoint_branching.json, result VERIFIED)",
+  "vacuum0_stabilizer": "SU(3)^3 ANALYTICALLY VERIFIED (three dim-8 rank-2 simple ideals, 6 roots + 2 Cartan each)",
+  "key_observation": "If gauge group = SU(3)^3 (candidate 1), E6 is naturally a GLOBAL/flavor symmetry whose vacuum-0 stabilizer IS the gauge group. This is the standard 'gauge = unbroken subgroup of a larger symmetry' pattern and requires NO modification of the V4 action.",
+  "if_gauge_group_E6": "requires explaining why only 3 of 5 adjoint pieces appear as F/G/W; the (3,3,3)+(3bar,3bar,3bar) pieces (54 generators) have no written counterpart in the action",
+  "compatibility_verdict": "E6 extension is COMPATIBLE with the original field content under candidate 1 (SU(3)^3 gauge + E6 global/flavor, with the 650 scalar sector as V(H)); INCOMPLETE under candidate 2 without extra assumptions",
+  "evidence_files": ["stage24_adjoint_branching.json", "stage21/stage21_ideal_decomposition.json", "stage23_scalar_spectrum.json"]
+}

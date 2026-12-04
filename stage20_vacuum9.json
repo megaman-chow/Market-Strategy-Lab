@@ -1,0 +1,29 @@
+{
+  "cluster": 9,
+  "energy": -4.960312767867226,
+  "grad": 2.94e-11,
+  "source": "NEB climbing image pair(0,1), |grad|^2 refinement",
+  "hessian": {
+    "neg": 0,
+    "zero": 74,
+    "pos": 576
+  },
+  "stab": {
+    "dim": 4,
+    "abelian": true,
+    "max_structure_constant": 6.123364527404001e-18,
+    "center_dim": 4,
+    "derived_dim": 0,
+    "killing_pos": 0,
+    "killing_neg": 0,
+    "killing_zero": 4,
+    "killing_eigs": [
+      1.806012801588408e-35,
+      3.085193287208312e-35,
+      1.4212260397029647e-34,
+      1.4910675714855705e-34
+    ],
+    "guess": "u(1)^4"
+  },
+  "conj_dist": 1.1058424407328241e-08
+}

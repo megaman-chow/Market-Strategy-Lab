@@ -1,0 +1,14 @@
+{
+  "vacuum": 0,
+  "stabilizer": "SU(3)^3",
+  "adjoint_dim": 78,
+  "cartan_rank_E6": 6,
+  "zero_weight_mult": 6,
+  "nonzero_weight_count": 72,
+  "nonzero_multiplicities": [
+    1
+  ],
+  "total_dim": 78,
+  "expected_branching": "(8,1,1)+(1,8,1)+(1,1,8)+(3,3,3)+(3bar,3bar,3bar)",
+  "result": "VERIFIED"
+}

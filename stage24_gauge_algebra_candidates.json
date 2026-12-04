@@ -1,0 +1,35 @@
+{
+  "candidate_1_three_independent_gauge_sectors": {
+    "structure": "F,G,W = field strengths of three independent gauge groups G_F x G_G x G_W",
+    "fit_to_action": "natural: exactly three separate quadratic terms, no cross terms",
+    "e6_relation": "E6 would be a GLOBAL or larger symmetry containing the gauge groups as subgroups; E6 itself need not be gauged",
+    "natural_e6_embedding": "SU(3)^3 gauge group = vacuum-0 stabilizer (verified analytically); F,G,W <-> the three SU(3) adjoint factors (8,1,1),(1,8,1),(1,1,8)",
+    "adjoint_branching_verified": "78 -> (8,1,1)+(1,8,1)+(1,1,8)+(3,3,3)+(3bar,3bar,3bar): 72 nonzero weights mult-1 + zero mult-6 (stage24_adjoint_branching.json)",
+    "assumptions_needed": ["each sector is a separate SU(3) (or other) gauge theory",
+      "matter reps chosen per factor", "three independent couplings g_F,g_G,g_W"],
+    "tests": ["anomaly cancellation per factor", "Yukawa singlet condition per factor",
+      "gauge-invariant V(H)"],
+    "status": "CANDIDATE - most economical reading of the written action"
+  },
+  "candidate_2_single_larger_connection": {
+    "structure": "F,G,W are 3 of the 78 components of one E6 (or other) connection",
+    "fit_to_action": "PROBLEMATIC: Tr_E6(F_mn F^mn) decomposes into FIVE quadratic pieces under SU(3)^3: three adjoint squares + (3,3,3)^2 + (3bar,3bar,3bar)^2. Written action has only three terms",
+    "reconciliation_options": ["the 27+27bar gauge bosons are absent/integrated out",
+      "F/G/W are not the adjoint pieces but three specific components",
+      "extra terms hidden in V(H) or elsewhere (unlikely)"],
+    "e6_adjoint_branching": "VERIFIED numerically: see stage24_adjoint_branching.json",
+    "assumptions_needed": ["a mechanism removing 54 gauge degrees of freedom",
+      "or F/G/W denote collective traces over subsets of the 78"],
+    "status": "CANDIDATE - requires additional structure not present in written action"
+  },
+  "candidate_3_non_gauge_tensor_sectors": {
+    "structure": "one or more of F/G/W are not gauge curvatures (e.g. p-forms, background fields, components of Riemann/Weyl)",
+    "fit_to_action": "possible; dimensions would need rederivation",
+    "tests": "transformation laws undefined -> cannot test gauge invariance",
+    "status": "CANDIDATE - unfalsifiable until definitions supplied"
+  },
+  "candidate_4_mixed": {
+    "structure": "e.g. F = U(1), G,W = non-Abelian pieces of one group",
+    "status": "CANDIDATE - no evidence for or against"
+  }
+}

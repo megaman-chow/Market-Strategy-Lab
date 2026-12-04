@@ -1,0 +1,1027 @@
+{
+  "saddles": [
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "Vs_band": -4.908322543262525,
+      "climb_idx": 15,
+      "barrier_i_to_j": 0.12752139577166943,
+      "barrier_j_to_i": 0.09961257343971486,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        3,
+        5,
+        6
+      ],
+      "hessian_at_max": {
+        "neg": 90,
+        "zero": 0,
+        "pos": 560,
+        "min_eig": -0.2710532862789625
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "Vs_band": -4.982128178171143,
+      "climb_idx": 20,
+      "barrier_i_to_j": 0.05371576086305119,
+      "barrier_j_to_i": 0.006008286503885962,
+      "n_interior_maxima": 1,
+      "near_vacua": [],
+      "hessian_at_max": {
+        "neg": 74,
+        "zero": 0,
+        "pos": 576,
+        "min_eig": -0.14688756286611412
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        0,
+        3
+      ],
+      "Vs_band": -4.9399345662251815,
+      "climb_idx": 17,
+      "barrier_i_to_j": 0.0959093728090128,
+      "barrier_j_to_i": 0.035953698984149796,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        4,
+        5,
+        6
+      ],
+      "hessian_at_max": {
+        "neg": 79,
+        "zero": 0,
+        "pos": 571,
+        "min_eig": -0.21107601766003736
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        0,
+        4
+      ],
+      "Vs_band": -4.933511796395557,
+      "climb_idx": 18,
+      "barrier_i_to_j": 0.10233214263863744,
+      "barrier_j_to_i": 0.039418028086256385,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        7
+      ],
+      "hessian_at_max": {
+        "neg": 81,
+        "zero": 0,
+        "pos": 569,
+        "min_eig": -0.2499289354730269
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        0,
+        5
+      ],
+      "Vs_band": -4.917503653662573,
+      "climb_idx": 17,
+      "barrier_i_to_j": 0.11834028537162133,
+      "barrier_j_to_i": 0.049415008455797604,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        6
+      ],
+      "hessian_at_max": {
+        "neg": 81,
+        "zero": 0,
+        "pos": 569,
+        "min_eig": -0.29124215467902564
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        0,
+        6
+      ],
+      "Vs_band": -4.92829276759981,
+      "climb_idx": 17,
+      "barrier_i_to_j": 0.10755117143438397,
+      "barrier_j_to_i": 0.03858913072578485,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        3,
+        5
+      ],
+      "hessian_at_max": {
+        "neg": 83,
+        "zero": 0,
+        "pos": 567,
+        "min_eig": -0.25814151821842973
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        0,
+        7
+      ],
+      "Vs_band": -4.925469693900242,
+      "climb_idx": 18,
+      "barrier_i_to_j": 0.11037424513395244,
+      "barrier_j_to_i": 0.04019241206000945,
+      "n_interior_maxima": 1,
+      "near_vacua": [],
+      "hessian_at_max": {
+        "neg": 86,
+        "zero": 0,
+        "pos": 564,
+        "min_eig": -0.24746329446327772
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        0,
+        8
+      ],
+      "Vs_band": -4.946043412866773,
+      "climb_idx": 20,
+      "barrier_i_to_j": 0.08980052616742107,
+      "barrier_j_to_i": 0.011796515402488161,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        2
+      ],
+      "hessian_at_max": {
+        "neg": 85,
+        "zero": 0,
+        "pos": 565,
+        "min_eig": -0.16179399360640195
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        0,
+        9
+      ],
+      "Vs_band": -4.933959413577789,
+      "climb_idx": 19,
+      "barrier_i_to_j": 0.10188452545640558,
+      "barrier_j_to_i": 0.026353354289437192,
+      "n_interior_maxima": 1,
+      "near_vacua": [],
+      "hessian_at_max": {
+        "neg": 71,
+        "zero": 0,
+        "pos": 579,
+        "min_eig": -0.35918862265534107
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "Vs_band": -4.93791958457942,
+      "climb_idx": 12,
+      "barrier_i_to_j": 0.0700155321228193,
+      "barrier_j_to_i": 0.05021688009560865,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        3
+      ],
+      "hessian_at_max": {
+        "neg": 82,
+        "zero": 0,
+        "pos": 568,
+        "min_eig": -0.16926731966830041
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        1,
+        3
+      ],
+      "Vs_band": -4.954599271914164,
+      "climb_idx": 16,
+      "barrier_i_to_j": 0.053335844788075626,
+      "barrier_j_to_i": 0.021288993295167202,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        5,
+        6,
+        9
+      ],
+      "hessian_at_max": {
+        "neg": 77,
+        "zero": 0,
+        "pos": 573,
+        "min_eig": -0.15021342502854138
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        1,
+        4
+      ],
+      "Vs_band": -4.952497750732817,
+      "climb_idx": 14,
+      "barrier_i_to_j": 0.05543736596942228,
+      "barrier_j_to_i": 0.020432073748995805,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        7,
+        8,
+        9
+      ],
+      "hessian_at_max": {
+        "neg": 79,
+        "zero": 0,
+        "pos": 571,
+        "min_eig": -0.13128113700880423
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        1,
+        5
+      ],
+      "Vs_band": -4.941282616543349,
+      "climb_idx": 12,
+      "barrier_i_to_j": 0.06665250015889068,
+      "barrier_j_to_i": 0.025636045575021527,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        4,
+        6,
+        7,
+        8
+      ],
+      "hessian_at_max": {
+        "neg": 79,
+        "zero": 0,
+        "pos": 571,
+        "min_eig": -0.13106460193517813
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        1,
+        6
+      ],
+      "Vs_band": -4.941199731493416,
+      "climb_idx": 13,
+      "barrier_i_to_j": 0.0667353852088235,
+      "barrier_j_to_i": 0.025682166832178943,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        5
+      ],
+      "hessian_at_max": {
+        "neg": 77,
+        "zero": 0,
+        "pos": 573,
+        "min_eig": -0.13273450802442724
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        1,
+        7
+      ],
+      "Vs_band": -4.9480200144129824,
+      "climb_idx": 14,
+      "barrier_i_to_j": 0.05991510228925723,
+      "barrier_j_to_i": 0.017642091547268812,
+      "n_interior_maxima": 1,
+      "near_vacua": [],
+      "hessian_at_max": {
+        "neg": 79,
+        "zero": 0,
+        "pos": 571,
+        "min_eig": -0.11609894144996037
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        1,
+        8
+      ],
+      "Vs_band": -4.945103660967392,
+      "climb_idx": 17,
+      "barrier_i_to_j": 0.06283145573484727,
+      "barrier_j_to_i": 0.012736267301868942,
+      "n_interior_maxima": 1,
+      "near_vacua": [],
+      "hessian_at_max": {
+        "neg": 82,
+        "zero": 0,
+        "pos": 568,
+        "min_eig": -0.14378048176419725
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        1,
+        9
+      ],
+      "Vs_band": -4.92840454533626,
+      "climb_idx": 17,
+      "barrier_i_to_j": 0.07953057136597952,
+      "barrier_j_to_i": 0.0319082225309657,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        8
+      ],
+      "hessian_at_max": {
+        "neg": 75,
+        "zero": 0,
+        "pos": 575,
+        "min_eig": -0.16509078847648598
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "Vs_band": -4.942013187418938,
+      "climb_idx": 12,
+      "barrier_i_to_j": 0.04612327725609067,
+      "barrier_j_to_i": 0.03387507779039289,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        7
+      ],
+      "hessian_at_max": {
+        "neg": 81,
+        "zero": 0,
+        "pos": 569,
+        "min_eig": -0.17398445442285376
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        2,
+        4
+      ],
+      "Vs_band": -4.942882739010905,
+      "climb_idx": 17,
+      "barrier_i_to_j": 0.04525372566412411,
+      "barrier_j_to_i": 0.030047085470908286,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        5,
+        6,
+        9
+      ],
+      "hessian_at_max": {
+        "neg": 81,
+        "zero": 0,
+        "pos": 569,
+        "min_eig": -0.22871956883432953
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        2,
+        5
+      ],
+      "Vs_band": -4.927872828277273,
+      "climb_idx": 17,
+      "barrier_i_to_j": 0.06026363639775578,
+      "barrier_j_to_i": 0.03904583384109728,
+      "n_interior_maxima": 2,
+      "near_vacua": [
+        6,
+        8
+      ],
+      "hessian_at_max": {
+        "neg": 87,
+        "zero": 0,
+        "pos": 563,
+        "min_eig": -0.2425099577204645
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        2,
+        6
+      ],
+      "Vs_band": -4.93601348863432,
+      "climb_idx": 17,
+      "barrier_i_to_j": 0.05212297604070937,
+      "barrier_j_to_i": 0.030868409691275467,
+      "n_interior_maxima": 2,
+      "near_vacua": [
+        4,
+        5
+      ],
+      "hessian_at_max": {
+        "neg": 83,
+        "zero": 0,
+        "pos": 567,
+        "min_eig": -0.20997998283984146
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        2,
+        7
+      ],
+      "Vs_band": -4.931748976138877,
+      "climb_idx": 18,
+      "barrier_i_to_j": 0.05638748853615194,
+      "barrier_j_to_i": 0.03391312982137418,
+      "n_interior_maxima": 2,
+      "near_vacua": [
+        5,
+        6
+      ],
+      "hessian_at_max": {
+        "neg": 85,
+        "zero": 0,
+        "pos": 565,
+        "min_eig": -0.262854428275227
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        2,
+        8
+      ],
+      "Vs_band": -4.952720490715221,
+      "climb_idx": 20,
+      "barrier_i_to_j": 0.03541597395980833,
+      "barrier_j_to_i": 0.005119437554040651,
+      "n_interior_maxima": 2,
+      "near_vacua": [],
+      "hessian_at_max": {
+        "neg": 79,
+        "zero": 0,
+        "pos": 571,
+        "min_eig": -0.13073937953452333
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        2,
+        9
+      ],
+      "Vs_band": -4.943899185339916,
+      "climb_idx": 17,
+      "barrier_i_to_j": 0.04423727933511312,
+      "barrier_j_to_i": 0.016413582527309956,
+      "n_interior_maxima": 2,
+      "near_vacua": [
+        5,
+        6,
+        8
+      ],
+      "hessian_at_max": {
+        "neg": 78,
+        "zero": 0,
+        "pos": 572,
+        "min_eig": -0.17303232191845147
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "Vs_band": -4.952561270461063,
+      "climb_idx": 15,
+      "barrier_i_to_j": 0.023326994748268604,
+      "barrier_j_to_i": 0.02036855402075055,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        7
+      ],
+      "hessian_at_max": {
+        "neg": 82,
+        "zero": 0,
+        "pos": 568,
+        "min_eig": -0.11968416670304696
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        3,
+        5
+      ],
+      "Vs_band": -4.946777679570097,
+      "climb_idx": 14,
+      "barrier_i_to_j": 0.029110585639234188,
+      "barrier_j_to_i": 0.020140982548273456,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        6,
+        7
+      ],
+      "hessian_at_max": {
+        "neg": 83,
+        "zero": 0,
+        "pos": 567,
+        "min_eig": -0.1046344200099476
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        3,
+        6
+      ],
+      "Vs_band": -4.955678908968045,
+      "climb_idx": 17,
+      "barrier_i_to_j": 0.020209356241286613,
+      "barrier_j_to_i": 0.011202989357550486,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "hessian_at_max": {
+        "neg": 80,
+        "zero": 0,
+        "pos": 570,
+        "min_eig": -0.10926180034575876
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        3,
+        7
+      ],
+      "Vs_band": -4.957181918221192,
+      "climb_idx": 16,
+      "barrier_i_to_j": 0.018706346988139444,
+      "barrier_j_to_i": 0.008480187739059453,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        4,
+        8,
+        9
+      ],
+      "hessian_at_max": {
+        "neg": 79,
+        "zero": 0,
+        "pos": 571,
+        "min_eig": -0.08376930628574603
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        3,
+        8
+      ],
+      "Vs_band": -4.949501034968426,
+      "climb_idx": 7,
+      "barrier_i_to_j": 0.02638723024090517,
+      "barrier_j_to_i": 0.00833889330083526,
+      "n_interior_maxima": 2,
+      "near_vacua": [],
+      "hessian_at_max": {
+        "neg": 77,
+        "zero": 0,
+        "pos": 573,
+        "min_eig": -0.17873965644866976
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        3,
+        9
+      ],
+      "Vs_band": -4.938600354640149,
+      "climb_idx": 16,
+      "barrier_i_to_j": 0.037287910569181903,
+      "barrier_j_to_i": 0.02171241322707651,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        5,
+        6,
+        8
+      ],
+      "hessian_at_max": {
+        "neg": 82,
+        "zero": 0,
+        "pos": 568,
+        "min_eig": -0.1445497822679626
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        4,
+        5
+      ],
+      "Vs_band": -4.956219790599819,
+      "climb_idx": 12,
+      "barrier_i_to_j": 0.01671003388199388,
+      "barrier_j_to_i": 0.0106988715185512,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        6,
+        7,
+        8
+      ],
+      "hessian_at_max": {
+        "neg": 82,
+        "zero": 0,
+        "pos": 568,
+        "min_eig": -0.08278094305027882
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        4,
+        6
+      ],
+      "Vs_band": -4.9543935988226036,
+      "climb_idx": 14,
+      "barrier_i_to_j": 0.01853622565920965,
+      "barrier_j_to_i": 0.012488299502991573,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        5,
+        7,
+        8,
+        9
+      ],
+      "hessian_at_max": {
+        "neg": 80,
+        "zero": 0,
+        "pos": 570,
+        "min_eig": -0.10303294510589436
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        4,
+        7
+      ],
+      "Vs_band": -4.956672341876038,
+      "climb_idx": 17,
+      "barrier_i_to_j": 0.01625748260577531,
+      "barrier_j_to_i": 0.00898976408421337,
+      "n_interior_maxima": 2,
+      "near_vacua": [
+        5,
+        6,
+        8,
+        9
+      ],
+      "hessian_at_max": {
+        "neg": 76,
+        "zero": 0,
+        "pos": 574,
+        "min_eig": -0.0963297226477112
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        4,
+        8
+      ],
+      "Vs_band": -4.941720258358227,
+      "climb_idx": 16,
+      "barrier_i_to_j": 0.03120956612358583,
+      "barrier_j_to_i": 0.016119669911033974,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        5,
+        6
+      ],
+      "hessian_at_max": {
+        "neg": 82,
+        "zero": 0,
+        "pos": 568,
+        "min_eig": -0.12130570874589414
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        4,
+        9
+      ],
+      "Vs_band": -4.935601468241654,
+      "climb_idx": 17,
+      "barrier_i_to_j": 0.03732835624015962,
+      "barrier_j_to_i": 0.02471129962557228,
+      "n_interior_maxima": 2,
+      "near_vacua": [
+        5,
+        6,
+        8
+      ],
+      "hessian_at_max": {
+        "neg": 82,
+        "zero": 0,
+        "pos": 568,
+        "min_eig": -0.15951019816817716
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "Vs_band": -4.953514499735741,
+      "climb_idx": 7,
+      "barrier_i_to_j": 0.013404162382629536,
+      "barrier_j_to_i": 0.01336739858985414,
+      "n_interior_maxima": 2,
+      "near_vacua": [
+        7
+      ],
+      "hessian_at_max": {
+        "neg": 83,
+        "zero": 0,
+        "pos": 567,
+        "min_eig": -0.09557782344483223
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        5,
+        7
+      ],
+      "Vs_band": -4.953998533500117,
+      "climb_idx": 9,
+      "barrier_i_to_j": 0.012920128618253202,
+      "barrier_j_to_i": 0.011663572460133942,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        6,
+        8,
+        9
+      ],
+      "hessian_at_max": {
+        "neg": 81,
+        "zero": 0,
+        "pos": 569,
+        "min_eig": -0.08128497501999576
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        5,
+        8
+      ],
+      "Vs_band": -4.941308420217659,
+      "climb_idx": 17,
+      "barrier_i_to_j": 0.025610241900711372,
+      "barrier_j_to_i": 0.016531508051602195,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        6,
+        7,
+        9
+      ],
+      "hessian_at_max": {
+        "neg": 81,
+        "zero": 0,
+        "pos": 569,
+        "min_eig": -0.12076676654449592
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        5,
+        9
+      ],
+      "Vs_band": -4.943442789005452,
+      "climb_idx": 12,
+      "barrier_i_to_j": 0.023475873112918322,
+      "barrier_j_to_i": 0.01686997886177366,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        6,
+        7,
+        8
+      ],
+      "hessian_at_max": {
+        "neg": 81,
+        "zero": 0,
+        "pos": 569,
+        "min_eig": -0.10654648917425169
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        6,
+        7
+      ],
+      "Vs_band": -4.953439700553133,
+      "climb_idx": 8,
+      "barrier_i_to_j": 0.013442197772461917,
+      "barrier_j_to_i": 0.012222405407118053,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        5,
+        8,
+        9
+      ],
+      "hessian_at_max": {
+        "neg": 82,
+        "zero": 0,
+        "pos": 568,
+        "min_eig": -0.09298508339461214
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        6,
+        8
+      ],
+      "Vs_band": -4.943804301421883,
+      "climb_idx": 16,
+      "barrier_i_to_j": 0.023077596903712028,
+      "barrier_j_to_i": 0.014035626847378246,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        5,
+        7
+      ],
+      "hessian_at_max": {
+        "neg": 82,
+        "zero": 0,
+        "pos": 568,
+        "min_eig": -0.11048153171413576
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        6,
+        9
+      ],
+      "Vs_band": -4.938375951465787,
+      "climb_idx": 15,
+      "barrier_i_to_j": 0.02850594685980834,
+      "barrier_j_to_i": 0.021936816401439074,
+      "n_interior_maxima": 1,
+      "near_vacua": [
+        5,
+        7,
+        8
+      ],
+      "hessian_at_max": {
+        "neg": 81,
+        "zero": 0,
+        "pos": 569,
+        "min_eig": -0.14140963412272214
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        7,
+        8
+      ],
+      "Vs_band": -4.938169756958397,
+      "climb_idx": 9,
+      "barrier_i_to_j": 0.0274923490018546,
+      "barrier_j_to_i": 0.01967017131086468,
+      "n_interior_maxima": 2,
+      "near_vacua": [],
+      "hessian_at_max": {
+        "neg": 81,
+        "zero": 0,
+        "pos": 569,
+        "min_eig": -0.1937647131423521
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        7,
+        9
+      ],
+      "Vs_band": -4.935066838106396,
+      "climb_idx": 5,
+      "barrier_i_to_j": 0.030595267853855468,
+      "barrier_j_to_i": 0.025245929760830066,
+      "n_interior_maxima": 2,
+      "near_vacua": [
+        3,
+        8
+      ],
+      "hessian_at_max": {
+        "neg": 82,
+        "zero": 0,
+        "pos": 568,
+        "min_eig": -0.2353396176011616
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    },
+    {
+      "pair": [
+        8,
+        9
+      ],
+      "Vs_band": -4.940868356375418,
+      "climb_idx": 17,
+      "barrier_i_to_j": 0.01697157189384324,
+      "barrier_j_to_i": 0.019444411491807756,
+      "n_interior_maxima": 2,
+      "near_vacua": [],
+      "hessian_at_max": {
+        "neg": 79,
+        "zero": 0,
+        "pos": 571,
+        "min_eig": -0.14612216431476696
+      },
+      "stationary_verified": false,
+      "note": "band max image is not a verified stationary saddle; Hessian index is indicative only"
+    }
+  ]
+}

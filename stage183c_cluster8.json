@@ -1,0 +1,14 @@
+{
+  "cluster": 8,
+  "members": [
+    93
+  ],
+  "reps": [
+    93
+  ],
+  "assignment": {
+    "93": 93
+  },
+  "comparisons": [],
+  "n_orbits": 1
+}

@@ -1,0 +1,42 @@
+V4 MARKET STATE ENGINE V2 — HMM REPORT
+============================================================
+data: 14000 valid bars, train 9800, test 4200
+features: 14 causal observables
+best model: full covariance, K=10 (BIC=1513160747)
+
+DURATION COMPARISON
+  HMM: mean=13.3 median=10 p10=1 p90=31 runs=1055
+  GMM baseline: mean=6.0 median=2 p10=1 p90=16 runs=2349
+  HMM persistence P(>=h bars): 1h:1.00, 3h:0.80, 6h:0.65, 12h:0.44, 24h:0.19
+  geometricity cv=0.946 (cv~1 => geometric consistent)
+
+STICKY HMM (transmat diagonal boost)
+  stick x1.0: mean dwell 13.3 median 10
+  stick x2.0: mean dwell 13.6 median 10
+  stick x4.0: mean dwell 14.1 median 10
+  stick x8.0: mean dwell 14.6 median 11
+
+TRANSITION CONFIRMATION DELAY
+  m=1: mean delay 0.0 bars, n=1054
+  m=3: mean delay 1.7 bars, n=1054
+  m=6: mean delay 3.8 bars, n=1054
+
+WALK-FORWARD STATE MATCHING
+  fold 0: match_dist=5.171456354429751e-12
+  fold 1: match_dist=1.3934079129564731
+  fold 2: match_dist=1.4096859377626327
+
+OOS BACKTEST (last 30%, fees+slippage)
+  params: fee=0.0005, slip=0.0002, confirm=3
+  bull states (train fwd24>0): [4, 5, 6, 7]
+  hmm_regime     net=-0.043 sharpe=-0.37 sortino=-0.32 maxDD=-0.157 trades=144 expo=0.43
+  rsi_baseline   net=+0.040 sharpe=+0.28 sortino=+0.27 maxDD=-0.229 trades=158 expo=0.47
+  vol_breakout   net=+0.040 sharpe=+0.98 sortino=+0.31 maxDD=-0.047 trades=44 expo=0.02
+  buy_hold       net=-0.035 sharpe=-0.18 sortino=-0.24 maxDD=-0.360 trades=0 expo=1.00
+  flat           net=+0.000 sharpe=+0.00 sortino=+0.00 maxDD=+0.000 trades=0 expo=0.00
+
+DECISION GATE: A — improved state identification,
+no demonstrated trading edge. HMM doubles mean dwell
+(13.3 vs 6.0 bars) and smooths labels, but the
+regime-conditioned strategy underperforms RSI and
+vol-breakout baselines OOS after costs.

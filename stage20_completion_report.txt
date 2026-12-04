@@ -1,0 +1,70 @@
+STAGE 20 — COMPLETION REPORT (saddle verification attempt)
+============================================================
+
+VACUUM CATALOGUE: 10 nodes
+--------------------------
+Nodes 0-8: Stage 18.4 refined vacua (cluster 6 retains documented
+~3e-8 gradient floor).
+Node 9: discovered by Stage 20 NEB. Independently validated:
+  - Newton polish: |grad| = 6.7e-15, V = -4.9603127679
+  - Hessian: index 0, 74 zero modes (stabilizer U(1)^4)
+  - Orbit shooting vs all 9 known vacua (8 restarts each):
+    distances 0.99 - 1.38 -> genuinely distinct orbit
+  - Complex conjugation: inner (distance ~1e-8)
+
+TRANSITION NETWORK: 45 pairs, band method
+------------------------------------------
+Method: 24-image band, LBFGS on sum V + spring penalty,
+pinned endpoints. Replaces earlier Adam-NEB whose climbing
+image fell into vacuum basins (documented bug).
+
+All 45 pairs produced single- or double-humped MEP candidates.
+Directed barrier matrix in stage20_barrier_matrix.npy.
+Barrier range: 0.005 - 0.13.
+
+SADDLE VERIFICATION: ZERO VERIFIED
+----------------------------------
+Seven independent methods attempted on lowest-barrier pairs
+(esp. pair (2,8), barrier 0.005):
+
+  1. |grad V|^2 LBFGS (original pipeline)   -> slides to vacua
+  2. Eigenvalue-flip Newton (|H| metric)    -> slides to vacua
+  3. Multi-start |grad V|^2 (9 starts)      -> all -> vacuum 8
+  4. Selective eigenvalue-following Newton  -> slides to vacua
+  5. Gentlest ascent, 120 steps             -> stalls |g|=0.015
+  6. Gentlest ascent, 400 steps             -> stalls |g|=0.0069,
+     V -> vacuum-8 energy, Hessian index
+     meaningless off-stationary
+  7. Adam-NEB + climbing image (original)   -> climbing image
+     fell into vacuum 9's basin
+
+Interpretation (honest):
+  Either (a) index-1 saddles exist but have basins too small
+  for gradient-based methods in 650 dimensions with ~70 flat
+  directions per vacuum, or (b) transitions proceed through
+  extended near-flat corridors where no isolated index-1
+  saddle point exists within numerical reach. The persistent
+  negative curvature (lam1 ~ -0.07 to -0.13) along all
+  attempted paths is consistent with a flat ridge rather
+  than a sharp saddle.
+
+  The band Vmax values remain valid MEP barrier ESTIMATES
+  (upper-bound character), but no pair has a verified
+  stationary transition saddle.
+
+DOUBLE-HUMP PATHS (10 pairs): flagged as likely
+vacuum-mediated routes; not yet resolved into verified
+multi-step saddle networks.
+
+PRESERVED CAVEATS:
+  - Stage 18.4 cluster-6 ~3e-8 gradient floor unchanged
+  - Stage 19 boundedness Classification C unchanged
+  - All failed saddle candidates retained in
+    stage20_shards/, stage20b_shards/, stage20e_saddles/
+
+NEXT OPTIONS:
+  - Constrained saddle formulation (maximize V on path
+    manifold) — untried
+  - Accept band barriers as the transition network and
+    proceed to Stage 21 with explicit caveat
+  - Algebraic symmetry reduction before saddle search

@@ -1,0 +1,72 @@
+{
+  "0": {
+    "dim_stabilizer": 24,
+    "dim_orbit_from_J": 54,
+    "78_minus_stab": 54,
+    "hessian_nullity": 54,
+    "goldstone_consistent": true
+  },
+  "1": {
+    "dim_stabilizer": 11,
+    "dim_orbit_from_J": 67,
+    "78_minus_stab": 67,
+    "hessian_nullity": 67,
+    "goldstone_consistent": true
+  },
+  "2": {
+    "dim_stabilizer": 6,
+    "dim_orbit_from_J": 72,
+    "78_minus_stab": 72,
+    "hessian_nullity": 72,
+    "goldstone_consistent": true
+  },
+  "3": {
+    "dim_stabilizer": 4,
+    "dim_orbit_from_J": 74,
+    "78_minus_stab": 74,
+    "hessian_nullity": 74,
+    "goldstone_consistent": true
+  },
+  "4": {
+    "dim_stabilizer": 5,
+    "dim_orbit_from_J": 73,
+    "78_minus_stab": 73,
+    "hessian_nullity": 73,
+    "goldstone_consistent": true
+  },
+  "5": {
+    "dim_stabilizer": 2,
+    "dim_orbit_from_J": 76,
+    "78_minus_stab": 76,
+    "hessian_nullity": 76,
+    "goldstone_consistent": true
+  },
+  "6": {
+    "dim_stabilizer": 1,
+    "dim_orbit_from_J": 77,
+    "78_minus_stab": 77,
+    "hessian_nullity": 77,
+    "goldstone_consistent": true
+  },
+  "7": {
+    "dim_stabilizer": 1,
+    "dim_orbit_from_J": 77,
+    "78_minus_stab": 77,
+    "hessian_nullity": 77,
+    "goldstone_consistent": true
+  },
+  "8": {
+    "dim_stabilizer": 1,
+    "dim_orbit_from_J": 77,
+    "78_minus_stab": 77,
+    "hessian_nullity": 77,
+    "goldstone_consistent": true
+  },
+  "9": {
+    "dim_stabilizer": 4,
+    "dim_orbit_from_J": 74,
+    "78_minus_stab": 74,
+    "hessian_nullity": 74,
+    "goldstone_consistent": true
+  }
+}

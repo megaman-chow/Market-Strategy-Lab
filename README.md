@@ -1,6 +1,38 @@
 # Market Strategy Lab
 
-A unified field theory research framework integrated with a cryptocurrency trading strategy laboratory. This project combines symbolic physics calculations with real-time market data analysis, backtesting, and live trading capabilities.
+A two-track research platform: a symbolic **V4 unified field theory** program (including a numerical E6 scalar-sector investigation) integrated with a cryptocurrency **trading strategy laboratory**.
+
+## Research Tracks
+
+### Track A — V4 / E6 Field Theory (Stages 1–24)
+
+The canonical V4 action is preserved immutably:
+
+```
+L_V4 = R - F² - G² - W² + Σ ψ̄ᵢDψᵢ + DμH†DμH - V(H) - λᵢⱼψ̄ᵢHψⱼ
+```
+
+The E6 650-dimensional scalar sector has been investigated as a candidate extension (not a replacement). Completed stages:
+
+| Stage | Result |
+|---|---|
+| 1–16 | E6 algebra, 650D scalar construction, invariant potential, stationarity |
+| 17–18 | Vacuum landscape: 9 orbit representatives, refinement, orbit census |
+| 19 | Quartic boundedness — Classification C (strong numerical evidence) |
+| 20 | Transition network: 10 vacua, 45 MEP paths, directed barriers (saddles unverified — see `stage20_completion_report.txt`) |
+| 21 | Symmetry breaking: stabilizer algebras SU(3)³, SU(2)×SU(3), SU(2)×U(1)³, U(1)ᵏ — analytically verified via root decomposition |
+| 23 | Scalar spectra: all 10 vacua index-0, Goldstone counts exact; vacuum 0 reproduces the trinification benchmark spectrum |
+| 24 | V4 gauge-sector audit: F/G/W remain undefined in canonical V4; SU(3)³↔F/G/W identification is the leading candidate; E6 adjoint branching verified |
+
+Key artifacts: `stage184_refined_vacua.*`, `stage20_transition_network.json`, `stage21_*`, `stage23_*`, `stage24_*`.
+
+### Track B — BTC Market-State Engine (V1–V2)
+
+Independent market-regime research, explicitly **not** derived from the E6 potential:
+
+- `v4_market_state.py` — GMM baseline (8 regimes; flickering, mean dwell 6 bars)
+- `v4_market_state_hmm.py` — Gaussian HMM (10 states, mean dwell 13.3 bars, causal filtered probabilities)
+- `v4_market_state_backtest.py` — OOS backtest: **Decision Gate A** — improved state identification, no trading edge; nothing connected to live execution
 
 ## Overview
 
@@ -107,7 +139,11 @@ npm run pm2:start
 
 ```
 Market-Strategy-Lab/
-├── v4_*.py                    # V4 unified field theory modules
+├── v4_e6_*.py                  # E6 650D scalar-sector research pipeline (Stages 16-24)
+├── v4_*.py                     # V4 symbolic theory modules (Stages 1-15)
+├── v4_market_state*.py         # Track B market-state engine (GMM + HMM)
+├── stage*_*                    # Stage reports, JSON audits, summaries
+├── docs/                       # Project documentation
 ├── strategy_lab_manager.js    # Strategy backtesting and live trading
 ├── trader_engine_manager.js   # Trading engine with exchange integration
 ├── quant_user_service.js      # Multi-user authentication and bot management
@@ -118,6 +154,8 @@ Market-Strategy-Lab/
 ├── quant_portal.html          # Multi-user quant portal
 └── ecosystem.config.cjs       # PM2 process configuration
 ```
+
+Note: large `.npz`/`.npy` research data artifacts are git-ignored (regenerable by re-running the stage scripts).
 
 ## V4 Physics Modules
 
@@ -193,9 +231,12 @@ python -m py_compile v4_*.py
 
 ## Documentation
 
-- [V4 Integration Guide](STRATEGY_LAB_V4_INTEGRATION.md)
-- [V4 Manager Setup](V4_MANAGER_SETUP.md)
+- [V4 Integration Guide](docs/STRATEGY_LAB_V4_INTEGRATION.md)
+- [V4 Manager Setup](docs/V4_MANAGER_SETUP.md)
+- [Field Registry (Stage 1)](docs/V4_FIELD_REGISTRY_STAGE_1.md)
+- [Stage 16 Status](docs/STAGE16_STATUS.md)
 - [Operator Setup](SETUP_OPERATORS.txt)
+- [Stage completion reports](stage20_completion_report.txt), [Stage 21](stage21_summary.txt), [Stage 23](stage23_summary.txt), [Stage 24](stage24_summary.txt)
 
 ## Contributing
 
@@ -207,7 +248,7 @@ This is an experimental research project. Contributions should focus on:
 
 ## License
 
-Private project. See individual module files for specific licensing information.
+MIT — see [LICENSE](LICENSE).
 
 ## Acknowledgments
 

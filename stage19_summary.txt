@@ -1,0 +1,20 @@
+STAGE 19 — GLOBAL QUARTIC BOUNDEDNESS
+============================================================
+Q_min (polished)      = 0.0604600524
+tangential grad       = 3.96e-09
+survey min (1150 dirs)= 7.555365e-02
+Adam min (96 starts)  = 0.06046072
+LBFGS min (32 starts) = 0.06046005
+
+Spherical Hessian at min:
+  negative = 0
+  zero     = 78  (orbit flats + radial)
+  positive = 572
+  min positive eigenvalue = 4.4836e-04
+
+VERDICT: C — strong numerical evidence of strict positivity; no rigorous certificate
+
+Caveats:
+ - numerical global-minimum search is not a proof;
+ - SOS/SDP certificate infeasible at 650 variables;
+ - result is for Benchmark-C parameters only.

@@ -1,0 +1,614 @@
+{
+  "transforms": {
+    "identity": {
+      "in_space_residual": 6.661338147750939e-16,
+      "preserves_650": true,
+      "max_dV": 3.552713678800501e-15,
+      "is_potential_symmetry": true
+    },
+    "perm(0, 1, 2)": {
+      "in_space_residual": 6.661338147750939e-16,
+      "preserves_650": true,
+      "max_dV": 3.552713678800501e-15,
+      "is_potential_symmetry": true
+    },
+    "perm(0, 2, 1)": {
+      "in_space_residual": 0.0995042445677424,
+      "preserves_650": false,
+      "max_dV": 5.831044589108815,
+      "is_potential_symmetry": false
+    },
+    "perm(1, 0, 2)": {
+      "in_space_residual": 0.09950424456774236,
+      "preserves_650": false,
+      "max_dV": 5.871692315421914,
+      "is_potential_symmetry": false
+    },
+    "perm(1, 2, 0)": {
+      "in_space_residual": 0.07662844496751904,
+      "preserves_650": false,
+      "max_dV": 4.842870884212257,
+      "is_potential_symmetry": false
+    },
+    "perm(2, 0, 1)": {
+      "in_space_residual": 0.08957740657791453,
+      "preserves_650": false,
+      "max_dV": 5.018844451746658,
+      "is_potential_symmetry": false
+    },
+    "perm(2, 1, 0)": {
+      "in_space_residual": 0.09950424456774241,
+      "preserves_650": false,
+      "max_dV": 4.2271902156607375,
+      "is_potential_symmetry": false
+    },
+    "conjugation": {
+      "in_space_residual": 6.661338147750939e-16,
+      "preserves_650": true,
+      "max_dV": 5.329070518200751e-15,
+      "is_potential_symmetry": true
+    },
+    "conj_perm(0, 1, 2)": {
+      "in_space_residual": 6.661338147750939e-16,
+      "preserves_650": true,
+      "max_dV": 3.552713678800501e-15,
+      "is_potential_symmetry": true
+    },
+    "conj_perm(0, 2, 1)": {
+      "in_space_residual": 0.0995042445677424,
+      "preserves_650": false,
+      "max_dV": 5.831044589108815,
+      "is_potential_symmetry": false
+    },
+    "conj_perm(1, 0, 2)": {
+      "in_space_residual": 0.09950424456774236,
+      "preserves_650": false,
+      "max_dV": 5.871692315421914,
+      "is_potential_symmetry": false
+    },
+    "conj_perm(1, 2, 0)": {
+      "in_space_residual": 0.07662844496751904,
+      "preserves_650": false,
+      "max_dV": 4.842870884212257,
+      "is_potential_symmetry": false
+    },
+    "conj_perm(2, 0, 1)": {
+      "in_space_residual": 0.08957740657791453,
+      "preserves_650": false,
+      "max_dV": 5.018844451746658,
+      "is_potential_symmetry": false
+    },
+    "conj_perm(2, 1, 0)": {
+      "in_space_residual": 0.09950424456774241,
+      "preserves_650": false,
+      "max_dV": 4.2271902156607375,
+      "is_potential_symmetry": false
+    }
+  },
+  "orbit_maps": [
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 0,
+      "maps_to_orbits": [
+        0
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 1,
+      "maps_to_orbits": [
+        1
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 2,
+      "maps_to_orbits": [
+        2
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 3,
+      "maps_to_orbits": [
+        3,
+        5
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 4,
+      "maps_to_orbits": [
+        4
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 5,
+      "maps_to_orbits": [
+        5
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 6,
+      "maps_to_orbits": [
+        3,
+        6,
+        7
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 7,
+      "maps_to_orbits": [
+        7
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 8,
+      "maps_to_orbits": [
+        8,
+        9
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 9,
+      "maps_to_orbits": [
+        9
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 10,
+      "maps_to_orbits": [
+        10
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 11,
+      "maps_to_orbits": [
+        11
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 12,
+      "maps_to_orbits": [
+        12,
+        13
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 13,
+      "maps_to_orbits": [
+        13
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 14,
+      "maps_to_orbits": [
+        14
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 15,
+      "maps_to_orbits": [
+        15,
+        16
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 16,
+      "maps_to_orbits": [
+        15,
+        16
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 17,
+      "maps_to_orbits": [
+        17
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 18,
+      "maps_to_orbits": [
+        16,
+        18
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "perm(0, 1, 2)",
+      "orbit": 19,
+      "maps_to_orbits": [
+        19
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 0,
+      "maps_to_orbits": [
+        0
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 1,
+      "maps_to_orbits": [
+        1
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 2,
+      "maps_to_orbits": [
+        2
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 3,
+      "maps_to_orbits": [
+        3,
+        5,
+        6
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 4,
+      "maps_to_orbits": [
+        4,
+        6,
+        7
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 5,
+      "maps_to_orbits": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 6,
+      "maps_to_orbits": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 7,
+      "maps_to_orbits": [
+        3,
+        6,
+        7
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 8,
+      "maps_to_orbits": [
+        8,
+        9
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 9,
+      "maps_to_orbits": [
+        8,
+        9
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 10,
+      "maps_to_orbits": [
+        10
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 11,
+      "maps_to_orbits": [
+        11,
+        13
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 12,
+      "maps_to_orbits": [
+        11,
+        12,
+        13
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 13,
+      "maps_to_orbits": [
+        11,
+        12
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 14,
+      "maps_to_orbits": [
+        14,
+        16,
+        17,
+        18
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 15,
+      "maps_to_orbits": [
+        15,
+        16,
+        17
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 16,
+      "maps_to_orbits": [
+        14,
+        15,
+        18
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 17,
+      "maps_to_orbits": [
+        15,
+        17
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 18,
+      "maps_to_orbits": [
+        16,
+        18
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conjugation",
+      "orbit": 19,
+      "maps_to_orbits": [
+        19
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 0,
+      "maps_to_orbits": [
+        0
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 1,
+      "maps_to_orbits": [
+        1
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 2,
+      "maps_to_orbits": [
+        2
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 3,
+      "maps_to_orbits": [
+        3,
+        5
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 4,
+      "maps_to_orbits": [
+        4
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 5,
+      "maps_to_orbits": [
+        5
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 6,
+      "maps_to_orbits": [
+        3,
+        6,
+        7
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 7,
+      "maps_to_orbits": [
+        7
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 8,
+      "maps_to_orbits": [
+        8,
+        9
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 9,
+      "maps_to_orbits": [
+        9
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 10,
+      "maps_to_orbits": [
+        10
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 11,
+      "maps_to_orbits": [
+        11
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 12,
+      "maps_to_orbits": [
+        12,
+        13
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 13,
+      "maps_to_orbits": [
+        13
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 14,
+      "maps_to_orbits": [
+        14
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 15,
+      "maps_to_orbits": [
+        15,
+        16
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 16,
+      "maps_to_orbits": [
+        15,
+        16
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 17,
+      "maps_to_orbits": [
+        17
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 18,
+      "maps_to_orbits": [
+        16,
+        18
+      ],
+      "distinct": false
+    },
+    {
+      "transform": "conj_perm(0, 1, 2)",
+      "orbit": 19,
+      "maps_to_orbits": [
+        19
+      ],
+      "distinct": false
+    }
+  ]
+}

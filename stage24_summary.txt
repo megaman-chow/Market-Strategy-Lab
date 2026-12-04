@@ -1,0 +1,68 @@
+STAGE 24 — ORIGINAL V4 GAUGE-SECTOR AUDIT
+=========================================
+
+DEFINITIONS LEDGER
+------------------
+F, G, W: EVERY property UNDEFINED in all project artifacts.
+  No gauge group, no potential, no coupling, no matter rep,
+  no transformation law exists anywhere in the codebase.
+  (Verified: V4_FIELD_REGISTRY_STAGE_1.md explicitly states
+  "No physical identity is assigned to F, G or W".)
+
+  Inferable (conditional): dimension 2 each IF canonically
+  normalized gauge curvatures; the three separate quadratic
+  terms contain NO mixed F-G / F-W / G-W pieces.
+
+CANDIDATE GAUGE ALGEBRAS
+------------------------
+1. Three independent sectors (direct product) — most economical:
+   exactly three kinetic terms, no cross terms.
+   Natural E6 embedding: gauge = SU(3)^3 = vacuum-0 stabilizer;
+   F,G,W <-> (8,1,1),(1,8,1),(1,1,8).
+
+2. Single larger connection (E6 or other): PROBLEMATIC.
+   E6 adjoint under SU(3)^3 = three adjoints + (3,3,3) +
+   (3bar,3bar,3bar) -> Tr(F^2) gives FIVE quadratic pieces,
+   not three. Would require removing 54 gauge bosons.
+
+3. Non-gauge tensor sectors: unfalsifiable until defined.
+
+4. Mixed: no evidence either way.
+
+E6 COMPATIBILITY — NEW NUMERICAL RESULT
+---------------------------------------
+Adjoint branching VERIFIED (v4_e6_650_stage24_adjoint.py):
+  78 -> (8,1,1)+(1,8,1)+(1,1,8)+(3,3,3)+(3bar,3bar,3bar)
+  Weight spectrum: 72 nonzero weights (mult 1) + 0-weight (mult 6).
+  stage24_adjoint_branching.json: result VERIFIED.
+
+VERDICT: E6 is compatible with V4 under the SU(3)^3-gauge +
+E6-global reading — no change to the canonical action needed.
+Under an E6-gauged reading, the written action is missing the
+(3,3,3)+(3bar,3bar,3bar) gauge sectors.
+
+REPRESENTATION NOTES
+--------------------
+- psi_i: undefined; E6 27-plets are anomaly-free under SU(3)^3
+  (each factor sees 3 + 3bar).
+- H: undefined; the 650D E6 scalar sector is a natural V(H)
+  candidate — would unify Stages 16-23 with V4.
+- Yukawa: 27x27x27 contains an E6 singlet (d-tensor verified).
+
+ANSWERS TO DIRECTIVE QUESTIONS
+------------------------------
+1. What do F,G,W mean? UNRESOLVED — nothing defines them.
+2. Established vs candidate groups? NONE established;
+   SU(3)^3 is leading candidate only.
+3. E6 compatible with field content? YES under candidate 1.
+4. Additional definitions required? Gauge groups, couplings,
+   matter reps, H rep, D_mu split, V(H), spinor types.
+5. SU(3)^3 to F/G/W without changing V4? YES — as a definition
+   to be confirmed, since three separate adjoint kinetic terms
+   match exactly.
+6. Before covariant derivative: fix gauge assignment, matter
+   reps, H rep; then D_mu is unambiguous.
+
+CLASSIFICATION: Stage 24 is a definitions audit. The only new
+physics result is the verified adjoint branching. No unified
+gauge theory is claimed.

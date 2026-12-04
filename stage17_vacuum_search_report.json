@@ -1,0 +1,80 @@
+{
+  "stage": "17",
+  "seed": 170026,
+  "device": "cuda",
+  "parameters": {
+    "M2": -1.0,
+    "m1": 0.5,
+    "m2": 1.0,
+    "lam1": 0.15,
+    "lam2": 0.2,
+    "lam3": 0.2,
+    "lam4": 0.2,
+    "lam5": 0.15
+  },
+  "benchmark": {
+    "s0": 2.868025262010191,
+    "m_eff": 1.5155444566227678,
+    "lambda_eff": 0.65,
+    "energy": -5.035843939034193,
+    "gradient_norm": 5.250068020867046e-15
+  },
+  "search": {
+    "starts": 97,
+    "finite_optimizations": 97,
+    "stationary_endpoints": 94,
+    "distinct_energy_clusters": 9,
+    "gradient_tolerance": 1e-06,
+    "energy_cluster_tolerance": 1e-07,
+    "lowest_found_energy": -5.035843939034193,
+    "difference_from_benchmark": 0.0,
+    "verdict": "NO_LOWER_ENERGY_FOUND"
+  },
+  "clusters": [
+    {
+      "energy": -5.035843939034193,
+      "members": 52,
+      "best_gradient_norm": 5.250068020867046e-15
+    },
+    {
+      "energy": -5.007935116702123,
+      "members": 1,
+      "best_gradient_norm": 2.394068770205739e-07
+    },
+    {
+      "energy": -4.988136464674802,
+      "members": 1,
+      "best_gradient_norm": 2.1808701269720479e-07
+    },
+    {
+      "energy": -4.97588826520913,
+      "members": 12,
+      "best_gradient_norm": 2.0281061669445718e-07
+    },
+    {
+      "energy": -4.972929824481537,
+      "members": 5,
+      "best_gradient_norm": 2.0227058867782222e-07
+    },
+    {
+      "energy": -4.966918662117946,
+      "members": 2,
+      "best_gradient_norm": 3.2046103212315016e-07
+    },
+    {
+      "energy": -4.966881898325193,
+      "members": 8,
+      "best_gradient_norm": 2.254929860553787e-07
+    },
+    {
+      "energy": -4.96566210595981,
+      "members": 12,
+      "best_gradient_norm": 2.2686095874125461e-07
+    },
+    {
+      "energy": -4.957839928267823,
+      "members": 1,
+      "best_gradient_norm": 7.522765938454297e-07
+    }
+  ]
+}

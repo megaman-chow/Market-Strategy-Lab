@@ -1,0 +1,16 @@
+{
+  "Q1_FGW_meaning": "UNRESOLVED - no definition exists in any project artifact (registry, theory scaffold, consistency checker all leave F/G/W unassigned)",
+  "Q2_gauge_groups": "UNRESOLVED - only candidates; SU(3)^3 is the leading candidate via the E6 vacuum-0 stabilizer but is NOT established as the V4 gauge group",
+  "Q3_E6_extension_compatible": "YES under candidate-1 reading (SU(3)^3 gauge + E6 global/flavor); the 650 scalar sector can serve as V(H); psi as 27-plets is consistent but not required",
+  "Q4_additional_definitions_needed": ["gauge groups + couplings for F/G/W",
+    "matter representations for psi_i",
+    "H representation (singlet vs 650-plet)",
+    "D_mu decomposition (spin vs gauge connections)",
+    "V(H) explicit form",
+    "psi spinor types and chirality"],
+  "Q5_SU3cubed_to_FGW": "YES without changing V4 IF F/G/W are identified with the three SU(3) adjoint field strengths - this is a DEFINITION to be confirmed by the author, not a modification of the action; the three separate kinetic terms match the (8,1,1),(1,8,1),(1,1,8) structure exactly",
+  "Q6_before_covariant_derivative": ["fix gauge group assignment for F/G/W",
+    "fix matter representations",
+    "choose H representation",
+    "then D_mu = nabla_spin + i sum_X g_X A_X T_X can be written unambiguously"]
+}

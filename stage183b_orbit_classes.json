@@ -1,0 +1,353 @@
+{
+  "n_orbit_reps": 20,
+  "stab_dims": [
+    24,
+    11,
+    6,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "pairs": [
+    {
+      "i": 3,
+      "j": 4,
+      "cluster": 3,
+      "stab_i": 4,
+      "stab_j": 4,
+      "dist": 2.5880882607635107,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 3,
+      "j": 5,
+      "cluster": 3,
+      "stab_i": 4,
+      "stab_j": 4,
+      "dist": 2.5544667020205325,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 3,
+      "j": 6,
+      "cluster": 3,
+      "stab_i": 4,
+      "stab_j": 4,
+      "dist": 2.7456842656357514,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 3,
+      "j": 7,
+      "cluster": 3,
+      "stab_i": 4,
+      "stab_j": 4,
+      "dist": 2.6767101591951845,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 4,
+      "j": 5,
+      "cluster": 3,
+      "stab_i": 4,
+      "stab_j": 4,
+      "dist": 2.6982988396072742,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 4,
+      "j": 6,
+      "cluster": 3,
+      "stab_i": 4,
+      "stab_j": 4,
+      "dist": 2.584718233942863,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 4,
+      "j": 7,
+      "cluster": 3,
+      "stab_i": 4,
+      "stab_j": 4,
+      "dist": 2.7403707250436034,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 5,
+      "j": 6,
+      "cluster": 3,
+      "stab_i": 4,
+      "stab_j": 4,
+      "dist": 2.7264580594067915,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 5,
+      "j": 7,
+      "cluster": 3,
+      "stab_i": 4,
+      "stab_j": 4,
+      "dist": 2.8032308438507516,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 6,
+      "j": 7,
+      "cluster": 3,
+      "stab_i": 4,
+      "stab_j": 4,
+      "dist": 2.6499346200197,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 8,
+      "j": 9,
+      "cluster": 4,
+      "stab_i": 5,
+      "stab_j": 5,
+      "dist": 2.7614542900834436,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 11,
+      "j": 12,
+      "cluster": 6,
+      "stab_i": 1,
+      "stab_j": 1,
+      "dist": 2.139753277488012,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 11,
+      "j": 13,
+      "cluster": 6,
+      "stab_i": 1,
+      "stab_j": 1,
+      "dist": 2.167115779378951,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 12,
+      "j": 13,
+      "cluster": 6,
+      "stab_i": 1,
+      "stab_j": 1,
+      "dist": 2.256115963036622,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 14,
+      "j": 15,
+      "cluster": 7,
+      "stab_i": 1,
+      "stab_j": 1,
+      "dist": 2.195003244895175,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 14,
+      "j": 16,
+      "cluster": 7,
+      "stab_i": 1,
+      "stab_j": 1,
+      "dist": 2.2998723098490066,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 14,
+      "j": 17,
+      "cluster": 7,
+      "stab_i": 1,
+      "stab_j": 1,
+      "dist": 2.121481224196252,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 14,
+      "j": 18,
+      "cluster": 7,
+      "stab_i": 1,
+      "stab_j": 1,
+      "dist": 2.0854077459701945,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 15,
+      "j": 16,
+      "cluster": 7,
+      "stab_i": 1,
+      "stab_j": 1,
+      "dist": 2.149943073017657,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 15,
+      "j": 17,
+      "cluster": 7,
+      "stab_i": 1,
+      "stab_j": 1,
+      "dist": 2.1432928221936676,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 15,
+      "j": 18,
+      "cluster": 7,
+      "stab_i": 1,
+      "stab_j": 1,
+      "dist": 2.401669301377944,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 16,
+      "j": 17,
+      "cluster": 7,
+      "stab_i": 1,
+      "stab_j": 1,
+      "dist": 1.7733972543749028,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 16,
+      "j": 18,
+      "cluster": 7,
+      "stab_i": 1,
+      "stab_j": 1,
+      "dist": 1.9555315321684354,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    },
+    {
+      "i": 17,
+      "j": 18,
+      "cluster": 7,
+      "stab_i": 1,
+      "stab_j": 1,
+      "dist": 2.1857171128161546,
+      "evals": 7,
+      "verdict": "DISTINCT"
+    }
+  ],
+  "classes": [
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ],
+    [
+      4
+    ],
+    [
+      5
+    ],
+    [
+      6
+    ],
+    [
+      7
+    ],
+    [
+      8
+    ],
+    [
+      9
+    ],
+    [
+      10
+    ],
+    [
+      11
+    ],
+    [
+      12
+    ],
+    [
+      13
+    ],
+    [
+      14
+    ],
+    [
+      15
+    ],
+    [
+      16
+    ],
+    [
+      17
+    ],
+    [
+      18
+    ],
+    [
+      19
+    ]
+  ],
+  "class_clusters": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    5,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    8
+  ],
+  "tolerance": 0.0001,
+  "note": "SAME requires shooting residual < 1e-4; DISTINCT is numerical evidence only."
+}

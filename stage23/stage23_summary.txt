@@ -1,0 +1,22 @@
+STAGE 23 — SCALAR SPECTRUM SUMMARY
+============================================================
+vac0: V=-5.035844 neg=0 zero=54 pos=596 min+=0.4234 max=13.040 cond=30.8 null=54 gold_exp=54 comm=7.1e-17
+vac1: V=-5.007935 neg=0 zero=67 pos=583 min+=0.2255 max=11.183 cond=49.6 null=67 gold_exp=67 comm=2.4e-15
+vac2: V=-4.988136 neg=0 zero=72 pos=578 min+=0.0702 max=11.587 cond=165.0 null=72 gold_exp=72 comm=6.0e-14
+vac3: V=-4.975888 neg=0 zero=74 pos=576 min+=0.0274 max=9.913 cond=362.4 null=74 gold_exp=74 comm=4.0e-12
+vac4: V=-4.972930 neg=0 zero=73 pos=577 min+=0.0329 max=10.592 cond=322.1 null=73 gold_exp=73 comm=5.5e-13
+vac5: V=-4.966919 neg=0 zero=76 pos=574 min+=0.0296 max=9.456 cond=319.7 null=76 gold_exp=76 comm=1.7e-13
+vac6: V=-4.966882 neg=0 zero=77 pos=573 min+=0.0089 max=9.534 cond=1071.3 null=77 gold_exp=77 comm=1.4e-10
+vac7: V=-4.965662 neg=0 zero=77 pos=573 min+=0.0233 max=9.542 cond=410.3 null=77 gold_exp=77 comm=2.2e-13
+vac8: V=-4.957840 neg=0 zero=77 pos=573 min+=0.0176 max=10.593 cond=600.6 null=77 gold_exp=77 comm=4.9e-12
+vac9: V=-4.960313 neg=0 zero=74 pos=576 min+=0.0800 max=11.306 cond=141.3 null=74 gold_exp=74 comm=8.6e-17
+
+CAVEATS:
+- Hessian eigenvalues are raw coordinate-convention
+  values; physical masses require kinetic metric
+  (not yet defined).
+- Zero-mode counts include ~70 E6 orbit directions;
+  physical masslessness also depends on whether
+  E6 is gauged (undecided).
+- Weight decompositions are Cartan-level
+  fingerprints, not full irrep labels.

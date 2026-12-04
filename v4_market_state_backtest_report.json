@@ -1,0 +1,89 @@
+{
+  "test_period": {
+    "start_bar": 9800,
+    "end_bar": 13999,
+    "n_bars": 4200,
+    "start_time": 1781121600000,
+    "end_time": 1796238000000
+  },
+  "params": {
+    "fee_per_side": 0.0005,
+    "slip_per_side": 0.0002,
+    "confirm_bars": 3,
+    "bull_states": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "state_train_fwd24": {
+      "0": -0.003020994040476103,
+      "1": -0.0019412809999262025,
+      "2": -0.001943225964950701,
+      "3": -0.00142752574762995,
+      "4": 0.0015234894988994999,
+      "5": 0.0011335209652114163,
+      "6": 0.0022940479568688997,
+      "7": 7.439646903382927e-05,
+      "8": -0.008453566878021169,
+      "9": -0.0016142433306350415
+    }
+  },
+  "results": {
+    "hmm_regime": {
+      "net_return": -0.04302163143430282,
+      "sharpe": -0.37177666512493723,
+      "sortino": -0.31616503400449875,
+      "max_drawdown": -0.15683870828971846,
+      "n_trades": 144,
+      "exposure": 0.4269047619047619,
+      "turnover": 144.0,
+      "mean_bar_ret": -1.0470116943873767e-05,
+      "positions_series": null
+    },
+    "rsi_baseline": {
+      "net_return": 0.04049068222203411,
+      "sharpe": 0.2769074406597057,
+      "sortino": 0.2669725860156026,
+      "max_drawdown": -0.22932470751452239,
+      "n_trades": 158,
+      "exposure": 0.4683333333333333,
+      "turnover": 158.0,
+      "mean_bar_ret": 9.45057421783327e-06,
+      "positions_series": null
+    },
+    "vol_breakout": {
+      "net_return": 0.039699971974060944,
+      "sharpe": 0.9753755829062605,
+      "sortino": 0.3101565735572199,
+      "max_drawdown": -0.046642185561568406,
+      "n_trades": 44,
+      "exposure": 0.02261904761904762,
+      "turnover": 44.0,
+      "mean_bar_ret": 9.269567391903108e-06,
+      "positions_series": null
+    },
+    "buy_hold": {
+      "net_return": -0.03472208651948505,
+      "sharpe": -0.17985089280191305,
+      "sortino": -0.23702828525821404,
+      "max_drawdown": -0.35993137307201617,
+      "n_trades": 0,
+      "exposure": 1.0,
+      "turnover": 0.0,
+      "mean_bar_ret": -8.414101395520895e-06,
+      "positions_series": null
+    },
+    "flat": {
+      "net_return": 0.0,
+      "sharpe": 0.0,
+      "sortino": 0.0,
+      "max_drawdown": 0.0,
+      "n_trades": 0,
+      "exposure": 0.0,
+      "turnover": 0.0,
+      "mean_bar_ret": 0.0
+    }
+  },
+  "disclaimer": "OOS test period only; model fit on train. No live execution. Statistical experiment."
+}

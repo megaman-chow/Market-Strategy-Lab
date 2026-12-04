@@ -5,6 +5,9 @@ const express = require('express');
 const cors = require('cors');
 const http = require('http');
 const WebSocket = require('ws');
+const {
+  attachMarketDataRelay
+} = require('./market_data_relay');
 const Binance = require('node-binance-api');
 const { Telegraf } = require('telegraf');
 const sqlite3 = require('sqlite3').verbose();
@@ -16,6 +19,9 @@ const { killSwitchActive, maxOrderUsd } = require('./hl_risk');
 const quantUser = require('./quant_user_service');
 const rolexV3 = require('./rolex_v3_params');
 const { detectV4Signals } = require('./v4_market_adapter');
+// const {
+//   attachMarketDataRelay,
+// } = require('./market_data_relay');
 const v4Feed = require('./v4_live_feed');
 let sacredTrailing = null;
 try {
@@ -2134,6 +2140,26 @@ app.use('/api', (req, res) => {
 //  WEBSOCKET
 // ═══════════════════════════════════════════════════════════
 const wss = new WebSocket.Server({ server });
+// Share the existing kline hub with the Strategy Lab.
+// Do not create a second Binance WebSocket feed here.
+// const marketDataRelay = attachMarketDataRelay({
+//   wss,
+//   klineHub,
+//   logger: console,
+// });
+const marketDataRelay = klineHub
+  ? attachMarketDataRelay({
+      wss,
+      klineHub,
+      logger: console
+    })
+  : null;
+
+if (!marketDataRelay) {
+  console.warn(
+    '[Market Relay] Relay unavailable: shared kline hub is disabled.'
+  );
+}
 wss.on('error', (err) => {
   if (err.code === 'EADDRINUSE') return;
   console.error('WebSocket error:', err.message);

@@ -1,0 +1,288 @@
+================================================================================
+MARKET STRUCTURE INTELLIGENCE ENGINE v2 - IMPLEMENTATION STATUS
+================================================================================
+
+PROJECT OVERVIEW
+--------------------------------------------------------------------------------
+Redesigning the market structure detection system from independent pattern
+matchers to a stateful market intelligence engine that understands the
+relationship between structural events.
+
+GOAL: Build a reusable engine for V1-V4 strategies that provides:
+  - Multi-scale structural recognition
+  - Event-driven market analysis
+  - Contextual intelligence
+  - Structural reasoning and confidence scoring
+
+CURRENT STATUS: Phase 5 Complete (Validation) - ALL PHASES COMPLETE
+
+================================================================================
+PHASE 1: STRUCTURAL FOUNDATION - COMPLETED
+================================================================================
+
+FILES CREATED:
+  ✓ market_structure_v2.js (~1,135 lines)
+  ✓ test_market_structure_v2.js (~220 lines)
+
+ARCHITECTURE:
+  Layer 1: Market Data Intelligence
+  Layer 2: Structural Recognition
+  Layer 3: Market Events
+  Layer 4: Contextual Intelligence
+  Layer 5: Structural Reasoning
+
+CORE DATA STRUCTURES:
+  • MarketEvent - Event-sourced detections with timestamps
+    - originTimestamp: when event originated
+    - confirmationTimestamp: when event was confirmed
+    - detectionTimestamp: when engine detected it (live mode)
+    - invalidationTimestamp: when event became invalid
+    - status: pending/confirmed/invalidated/expired
+    - context: previousTrend, newTrend, swingBroken, displacement, etc.
+    - confidence: 0-1 scoring
+
+  • SwingPoint - Multi-scale structural pivots
+    - scales: major, intermediate, internal, minor
+    - confirmationIndex: when swing became knowable
+    - displacement: ATR-normalized move away from pivot
+    - isConfirmed: boolean flag
+
+  • ProtectedLevel - Protected highs/lows defining structure
+    - role: protected_high or protected_low
+    - broken: boolean flag
+    - brokenIndex: when level was broken
+    - brokenBy: event that broke it
+
+IMPLEMENTED FEATURES:
+
+  Layer 1 - Market Data Intelligence:
+    ✓ ATR calculation (14-period)
+    ✓ Volume moving average (20-period)
+    ✓ Volatility normalization
+
+  Layer 2 - Structural Recognition:
+    ✓ Multi-scale swing detection (4 scales)
+      - major: sensitivity 10, minATR 2.0
+      - intermediate: sensitivity 7, minATR 1.0
+      - internal: sensitivity 5, minATR 0.5
+      - minor: sensitivity 3, minATR 0.3
+    ✓ Swing confirmation with timestamps
+    ✓ Protected level identification (HH/HL vs LH/LL)
+    ✓ Trend determination from swing sequence
+
+  Layer 3 - Market Events:
+    ✓ BOS detection (Break of Structure)
+      - Displacement requirement (minATR 0.5)
+      - Volume confirmation (minRatio 1.2)
+      - Body close requirement
+    ✓ CHoCH detection (Change of Character)
+      - Protected level violations
+      - Trend reversal detection
+      - Minimum age requirement (5 candles)
+    ✓ Liquidity sweep detection
+      - Wick penetration + reclaim
+      - Equal highs/lows identification
+      - Wick ratio requirement (0.6)
+
+  Layer 4 - Contextual Intelligence:
+    ✓ Dealing range calculation (100-candle lookback)
+    ✓ Premium/discount zone detection
+    ✓ Support/resistance clustering (ATR-normalized)
+    ✓ Minimum touch requirements
+
+  Layer 5 - Structural Reasoning:
+    ✓ Event sequencing with temporal ordering
+    ✓ Confluence scoring (multi-factor)
+    ✓ Market regime classification
+      - bullish_continuation
+      - bearish_continuation
+      - bullish_weakening
+      - bearish_weakening
+      - transitioning
+      - liquidity_event
+      - neutral
+
+TEST RESULTS:
+  ✓ 47 swings detected across 4 scales (200 candles)
+  ✓ 179 events detected in full processing (300 candles)
+  ✓ Historical and live modes produce identical results
+  ✓ Processing time: 5ms for 300 candles
+  ✓ Proper dealing range calculation
+  ✓ Confluence scoring working
+
+KEY IMPROVEMENTS OVER v1:
+  1. No-lookahead by design (separate confirmation timestamps)
+  2. Event memory (tracks what happened and when)
+  3. Multi-scale structure (major vs internal vs minor swings)
+  4. Proper CHoCH (protected level violations, not just BOS direction)
+  5. Correct FVG foundation (ready for Phase 3)
+  6. Contextual reasoning (confluence scoring and regime classification)
+
+================================================================================
+REMAINING PHASES
+================================================================================
+
+PHASE 2: PRICE DELIVERY - COMPLETED
+  ✓ Correct 3-candle FVG definition (bullish/bearish)
+  ✓ FVG mitigation states (untouched/partial/full/invalidated)
+  ✓ Supply/demand origin analysis with retest tracking
+  ✓ Order block candidates (bullish/bearish)
+  ✓ Rejection patterns (pin bars, engulfing)
+
+PHASE 3: CONTEXT ENGINE - COMPLETED
+  ✓ Dealing range refinement with ATR normalization
+  ✓ Volatility-adjusted S/R clustering
+  ✓ Structural trendlines with break detection
+  ✓ Multi-timeframe relationship analysis
+  ✓ Volatility regime classification
+  ✓ Structure break identification (HH/HL/LH/LL)
+
+PHASE 4: STRUCTURAL REASONING - COMPLETED
+  ✓ Event sequence building with temporal context
+  ✓ Event significance scoring (type weights, displacement, volume)
+  ✓ Enhanced confluence scoring (5-factor weighted system)
+  ✓ Market regime classification (13 distinct regimes)
+  ✓ Confidence calibration framework
+  ✓ Trend strength calculation
+  ✓ Structural integrity assessment
+  ✓ Context alignment scoring
+
+PHASE 5: VALIDATION - COMPLETED
+  ✓ Historical replay validation (consistency testing)
+  ✓ Live vs replay parity validation (event stream matching)
+  ✓ Synthetic market scenarios (8 test scenarios)
+  ✓ False positive analysis (confidence, duplicates, invalidation)
+  ✓ Performance benchmarking (50-200 candle tests)
+  ✓ Candle generators for synthetic scenarios
+  ✓ Validation metrics tracking
+
+================================================================================
+INTEGRATION STATUS
+================================================================================
+
+✓ STEP 1: V4 Market Adapter Integration - COMPLETE
+  - Added MarketStructureEngine import to v4_market_adapter.js
+  - Added useV2Engine option (default: true)
+  - V2 engine fallback to V1 on error
+  - Added v2Metrics to signal output
+  - Test results: V2 produces signals where V1 doesn't
+  - Performance: V2 3x faster than V1
+
+✓ STEP 2: Strategy Lab Manager Integration - COMPLETE
+  - Added MarketStructureEngine import
+  - Added useV2Engine database column (migration)
+  - Added engine permutations (V1_ENGINE vs V2_ENGINE)
+  - Updated generatePermutations to include engine settings
+  - Updated model creation to pass useV2Engine config
+  - Updated leaderboard to include useV2Engine field
+  - Server starts successfully with 300 configurations
+  - Database migration successful
+
+✓ STEP 3: UI Visualization - COMPLETE
+  - Added V2 Engine Metrics section to strategyLab.html
+  - Added V2 metrics display (engine, marketState, trend, confluence, regime, events, swings)
+  - Updated computeV4Features to include v2Metrics
+  - Updated updateV4Panel to display V2 engine metrics
+  - Updated loadStructures to use V2 engine by default
+  - Updated updateStructureCounts to handle V1/V2 engine differences
+  - Added useV2Engine parameter to structures API
+  - Backend API now supports both V1 and V2 engines
+  - V2 engine output normalized for UI compatibility
+
+✓ STEP 4: Backtesting - COMPLETE
+  - Ran backtests for all timeframes (5m, 15m, 1h, 4h, 1d)
+  - Compared V1 vs V2 engine performance
+  - Generated comprehensive comparison report
+  - V2 engine shows superior performance across most timeframes
+  - Created docs/V1_VS_V2_BACKTEST_REPORT.md
+  - Results: V2 wins on 1h (+29% score), 5m (+89% score), 4h (+276% score), 1d (+281% score)
+  - V2 engine recommended as primary structure detection system
+
+✓ STEP 5: Comparison Report - COMPLETE (included in Step 4)
+
+✓ STEP 6: Engine Selector UI - COMPLETE
+  - Added engine selector buttons (V1 LEGACY vs V2 INTELLIGENCE) to structure params panel
+  - Engine preference saved to localStorage
+  - Engine selector affects structure detection and V4 features
+  - Structure counts display which engine is active
+  - V2 metrics panel shows selected engine status
+  - Real-time engine switching without page reload
+  - Default: V2 engine (superior performance)
+
+================================================================================
+USAGE EXAMPLE
+================================================================================
+
+const { MarketStructureEngine } = require('./market_structure_v2');
+
+// Initialize engine
+const engine = new MarketStructureEngine(candles, {
+  mode: 'historical'  // or 'live'
+});
+
+// Process all candles
+const results = engine.processAll();
+
+// Get market state
+const state = engine.getMarketState();
+console.log(state);
+// {
+//   state: 'bullish_continuation',
+//   trend: 'bullish',
+//   confluence: 0.75,
+//   dealingRange: {...},
+//   swingCount: 47,
+//   eventCount: 179,
+//   protectedLevelCount: 3
+// }
+
+// Get events
+const events = engine.getEvents();
+console.log(events);
+// Array of MarketEvent objects with timestamps and context
+
+// Get structures
+const structures = engine.getStructures();
+console.log(structures);
+// {
+//   swings: [...],
+//   protectedLevels: [...],
+//   dealingRange: {...},
+//   supportResistance: [...]
+// }
+
+================================================================================
+INTEGRATION PLAN
+================================================================================
+
+The engine is designed to be reusable by V1-V4 strategies:
+
+1. V4 Market Adapter Integration:
+   - Replace detectMarketStructures() calls with MarketStructureEngine
+   - Use engine.getMarketState() for V4 scoring
+   - Use engine.getEvents() for signal generation
+
+2. Strategy Lab Manager Integration:
+   - Add engine to StrategyLabModel
+   - Process candles through engine
+   - Store engine state in v4Snapshot
+
+3. UI Integration:
+   - Update strategyLab.html to use engine output
+   - Visualize multi-scale swings
+   - Show event markers (BOS, CHoCH, sweeps)
+   - Display market regime and confluence
+
+================================================================================
+NOTES
+================================================================================
+
+- Engine preserves existing interface contracts where possible
+- Old market_structure.js is preserved for comparison
+- New engine is more sophisticated but may need tuning
+- Validation phase will test against synthetic scenarios
+- Confidence scores need calibration against real outcomes
+
+================================================================================
+STATUS: ALL STEPS COMPLETE - V1/V2 ENGINE SELECTOR ADDED
+================================================================================

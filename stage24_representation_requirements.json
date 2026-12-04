@@ -1,0 +1,17 @@
+{
+  "psi_i": {
+    "status": "representation UNDEFINED in canonical V4",
+    "e6_option": "could form E6 27-plets: 27 -> (3,3,1)+(3bar,1,3)+(1,3bar,3bar) under SU(3)^3; anomaly-free per factor (each SU(3) sees 3+3bar)",
+    "su3cubed_only_option": "any anomaly-free set of SU(3)^3 reps; E6 27 is the minimal chiral option",
+    "required_definitions": ["Dirac vs Weyl", "number of flavors i", "rep per factor"]
+  },
+  "H": {
+    "status": "representation UNDEFINED; written as single scalar [H]=1",
+    "e6_option_A": "H = E6 singlet -> cannot break E6; Yukawa psi_bar H psi needs psi reps containing a singlet in psi_bar x psi",
+    "e6_option_B": "H inside the 650 scalar sector -> the 650 vacuum landscape (10 orbits, Stage 16-23) IS the Higgs sector; V(H) would then be the E6-invariant 650 potential already computed",
+    "note": "the 650D E6 scalar potential already studied IS a candidate V(H) if H is promoted to the 650-plet; this would unify Stages 16-23 with the V4 V(H) term. The written 'H' has dimension 1, consistent with a scalar multiplet.",
+    "yukawa_test": "27 x 27 x 27 contains an E6 singlet via the cubic invariant d_abc (d-tensor verified in v4_e6_cubic_invariant); under SU(3)^3-only, need psi_bar H psi singlet per factor"
+  },
+  "lambda_ij": "flavor matrix; gauge invariance requires a singlet contraction per factor",
+  "open_rep_question": "whether psi_i can be E6 27s is TESTABLE once H's rep is fixed; not assumed"
+}

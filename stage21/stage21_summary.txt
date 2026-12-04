@@ -1,0 +1,22 @@
+STAGE 21 — SYMMETRY BREAKING SUMMARY
+============================================================
+vac0: dim=24 rank=6 ctr=0 drv=24 K+/-/0=24/0/0 guess=semisimple_part~24D center~0D (derived 24D) orbit=54 hnull=54 gold=True
+vac1: dim=11 rank=3 ctr=0 drv=11 K+/-/0=11/0/0 guess=semisimple_part~11D center~0D (derived 11D) orbit=67 hnull=67 gold=True
+vac2: dim=6 rank=4 ctr=3 drv=3 K+/-/0=3/0/3 guess=semisimple_part~3D center~3D (derived 3D) orbit=72 hnull=72 gold=True
+vac3: dim=4 rank=4 ctr=4 drv=0 K+/-/0=0/0/4 guess=u(1)^4 orbit=74 hnull=74 gold=True
+vac4: dim=5 rank=5 ctr=5 drv=0 K+/-/0=0/0/5 guess=u(1)^5 orbit=73 hnull=73 gold=True
+vac5: dim=2 rank=2 ctr=2 drv=0 K+/-/0=0/0/2 guess=u(1)^2 orbit=76 hnull=76 gold=True
+vac6: dim=1 rank=1 ctr=1 drv=0 K+/-/0=0/0/1 guess=u(1)^1 orbit=77 hnull=77 gold=True
+vac7: dim=1 rank=1 ctr=1 drv=0 K+/-/0=0/0/1 guess=u(1)^1 orbit=77 hnull=77 gold=True
+vac8: dim=1 rank=1 ctr=1 drv=0 K+/-/0=0/0/1 guess=u(1)^1 orbit=77 hnull=77 gold=True
+vac9: dim=4 rank=4 ctr=4 drv=0 K+/-/0=0/0/4 guess=u(1)^4 orbit=74 hnull=None gold=False
+
+vac9 hessian: neg=0 zero=74 min_pos=0.0800 max=11.306 -> goldstone consistent
+WEIGHT SPECTRA (isotropy fingerprints):
+  vac3 vs vac9: INEQUIVALENT embeddings (different weight partitions)
+  vac6 vs vac7: charge-conjugate
+  vac8: distinct self-conjugate u(1) embedding
+  vac0: 27 distinct weights; vac1: {4,2} mults; vac2: {4,2} mults
+CAVEAT: weight spectra depend on Cartan basis choice; multiplicity
+partitions are invariant. Global group structure (discrete
+quotients, global forms) remains UNRESOLVED.

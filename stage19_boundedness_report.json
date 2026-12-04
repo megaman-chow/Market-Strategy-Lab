@@ -1,0 +1,56 @@
+{
+  "parameters": {
+    "M2": -1.0,
+    "m1": 0.5,
+    "m2": 1.0,
+    "lam1": 0.15,
+    "lam2": 0.2,
+    "lam3": 0.2,
+    "lam4": 0.2,
+    "lam5": 0.15
+  },
+  "normalization": "unit sphere = coords norm 1 (2Tr(X^2)=1); Q=sum lam_k I4k",
+  "methods": {
+    "survey": {
+      "n": 1150,
+      "min": 0.07555364991311596,
+      "max": 0.13840564767275487,
+      "mean": 0.08162814352248607,
+      "negative": 0
+    },
+    "adam": {
+      "n_evals": 96,
+      "min": 0.060460718784152295,
+      "p1": 0.0604607613990203,
+      "median": 0.06047828796587251,
+      "n_below_0.1": 96
+    },
+    "lbfgs": {
+      "n": 32,
+      "min": 0.06046005236790488,
+      "median": 0.06046040949487766,
+      "n_below_0.1": 32
+    },
+    "polished_min": {
+      "Q_min": 0.06046005236790493,
+      "tangential_grad": 3.957367575021338e-09,
+      "spherical_hess": {
+        "neg": 0,
+        "zero": 78,
+        "pos": 572,
+        "min_pos": 0.00044836421082665,
+        "max": 0.326140220709282
+      }
+    }
+  },
+  "certificate": {
+    "attempted": "dense SOS infeasible",
+    "classification": "C",
+    "note": "Q is a homogeneous quartic in 650 real variables. A dense SOS Gram matrix would have dimension ~ C(652,2) ~ 212k -- computationally infeasible. Symmetry reduction to the E6 orbit space (~572 dims) does not make dense SDP tractable either. No analytic SOS decomposition is currently known. => Classification C: strong numerical evidence only."
+  },
+  "flat_directions": {
+    "Q_min": 0.06046005236790493,
+    "strictly_positive": true,
+    "note": "Q_min>0 on compact sphere => no quartic-flat directions; lower-order terms cannot run to -inf along flats (none exist)."
+  }
+}

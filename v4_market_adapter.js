@@ -18,10 +18,23 @@
  * Required indicators:
  * ema20, ema50, rsi, atr, volma
  *
+ * Optional structure detection:
+ * - Can enable universal market structure detection
+ * - Structures: Swing, BOS, CHoCH, Support/Resistance, etc.
+ * - Use options.enableStructures to enable
+ *
  * Exports:
  * computeV4Features(candles, index, options)
  * detectV4Signals(candles, options)
  */
+
+const {
+  detectMarketStructures
+} = require('./market_structure');
+
+// Import v2 and v3 engines for enhanced structure detection
+const { MarketStructureEngine: V2Engine } = require('./market_structure_v2');
+const { MarketStructureEngine: V3Engine } = require('./market_strategy_v3');
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
@@ -45,7 +58,7 @@ function tanh(value) {
 function computeV4Features(candles, index, options = {}) {
   const lookback = Math.max(
     3,
-    Math.floor(options.structureLookback ?? 12)
+    Math.floor(options.structureLookback ?? 20)  // Increased from 12 to 20
   );
 
   if (
@@ -127,6 +140,12 @@ function computeV4Features(candles, index, options = {}) {
     !Number.isFinite(ema50) ||
     !Number.isFinite(rsi)
   ) {
+    return null;
+  }
+
+  // Volatility filter: skip low-volatility periods (can't cover fees)
+  const minATRFraction = safeNumber(options.minATRFraction, 0.003);
+  if (atrFraction < minATRFraction) {
     return null;
   }
 
@@ -237,20 +256,239 @@ function computeV4Features(candles, index, options = {}) {
   }
 
   // ----------------------------------------------------------
-  // 5. COMBINED MARKET-STATE SCORE
+  // 5. MARKET STRUCTURE SIGNALS (UNIVERSAL)
+  // ----------------------------------------------------------
+
+  let bosSignal = 0;
+  let chochSignal = 0;
+  let structureData = null;
+
+  if (options.enableStructures) {
+    // Detect structures on candles up to current index
+    const historicalCandles = candles.slice(0, index + 1);
+
+    // Use selected engine (v1, v2, or v3), fallback to v1
+    let structures;
+    const engineVersion = options.structureEngine || 'v3'; // Default to V3
+
+    if (engineVersion === 'v3') {
+      // V3 Engine integration (causal, incremental)
+      try {
+        const engine = new V3Engine(historicalCandles, {
+          mode: 'historical',
+          ...options.structureParams
+        });
+
+        const result = engine.processAll();
+
+        // Extract recent events at current index
+        const recentEvents = result.events?.filter(e => e.originIndex === index) || [];
+        const recentBOS = recentEvents.filter(e => e.type === 'BOS');
+        const recentCHoCH = recentEvents.filter(e => e.type === 'CHoCH');
+        const recentMSS = recentEvents.filter(e => e.type === 'MSS');
+        const recentSWEEP = recentEvents.filter(e => e.type === 'SWEEP');
+
+        if (recentBOS.length > 0) {
+          bosSignal = recentBOS[0].data?.direction === 'bullish' ? 1 : -1;
+        }
+
+        if (recentCHoCH.length > 0) {
+          chochSignal = recentCHoCH[0].data?.direction === 'bullish' ? 1 : -1;
+        }
+
+        structureData = {
+          engine: 'v3',
+          swings: result.swings?.length || 0,
+          events: result.events?.length || 0,
+          protectedLevels: result.protectedLevels?.length || 0,
+          fvg: result.fvg?.length || 0,
+          supplyDemand: result.supplyDemand?.length || 0,
+          orderBlocks: result.orderBlocks?.length || 0,
+          rejections: result.rejections?.length || 0,
+          liquidityPools: result.liquidityPools?.length || 0,
+          supportResistance: result.supportResistance?.length || 0,
+          recentBOS: recentBOS.length > 0 ? recentBOS[0] : null,
+          recentCHoCH: recentCHoCH.length > 0 ? recentCHoCH[0] : null,
+          recentMSS: recentMSS.length > 0 ? recentMSS[0] : null,
+          recentSWEEP: recentSWEEP.length > 0 ? recentSWEEP[0] : null,
+          marketState: result.marketState,
+          marketRegime: result.marketRegime,
+          currentTrend: result.currentTrend,
+          externalTrend: result.externalTrend,
+          internalTrend: result.internalTrend,
+          transitionState: result.transitionState,
+          confluence: result.confluence,
+          premiumDiscount: result.premiumDiscount,
+          dealingRange: result.dealingRange
+        };
+      } catch (error) {
+        console.warn('V3 engine failed, falling back to v1:', error.message);
+        // Fallback to v1
+        structures = detectMarketStructures(historicalCandles, {
+          enabledStructures: options.enabledStructures || {
+            swing: true,
+            bos: true,
+            choch: true
+          },
+          ...options.structureParams
+        });
+
+        const recentBOS = structures.bos.filter(b => b.index === index);
+        const recentCHoCH = structures.choch.filter(c => c.index === index);
+
+        if (recentBOS.length > 0) {
+          bosSignal = recentBOS[0].type === 'bullish' ? 1 : -1;
+        }
+
+        if (recentCHoCH.length > 0) {
+          chochSignal = recentCHoCH[0].type === 'bullish' ? 1 : -1;
+        }
+
+        structureData = {
+          engine: 'v1',
+          swings: structures.swings.length,
+          bos: structures.bos.length,
+          choch: structures.choch.length,
+          recentBOS: recentBOS.length > 0 ? recentBOS[0] : null,
+          recentCHoCH: recentCHoCH.length > 0 ? recentCHoCH[0] : null
+        };
+      }
+    } else if (engineVersion === 'v2') {
+      // V2 Engine integration
+      try {
+        const engine = new V2Engine(historicalCandles, {
+          mode: 'historical',
+          ...options.structureParams
+        });
+
+        engine.calculateIndicators();
+        engine.detectMultiScaleSwings();
+        const result = engine.processUpTo(index);
+
+        // Extract recent events at current index
+        const recentEvents = result.events?.filter(e => e.originTimestamp === index) || [];
+        const recentBOS = recentEvents.filter(e => e.type === 'BOS');
+        const recentCHoCH = recentEvents.filter(e => e.type === 'CHoCH');
+
+        if (recentBOS.length > 0) {
+          bosSignal = recentBOS[0].context?.newTrend === 'bullish' ? 1 : -1;
+        }
+
+        if (recentCHoCH.length > 0) {
+          chochSignal = recentCHoCH[0].context?.newTrend === 'bullish' ? 1 : -1;
+        }
+
+        structureData = {
+          engine: 'v2',
+          swings: result.swings?.length || 0,
+          events: result.events?.length || 0,
+          recentBOS: recentBOS.length > 0 ? recentBOS[0] : null,
+          recentCHoCH: recentCHoCH.length > 0 ? recentCHoCH[0] : null,
+          marketState: result.marketState,
+          currentTrend: result.currentTrend,
+          confluence: result.confluence,
+          marketRegime: result.marketRegime
+        };
+      } catch (error) {
+        console.warn('V2 engine failed, falling back to v1:', error.message);
+        // Fallback to v1
+        structures = detectMarketStructures(historicalCandles, {
+          enabledStructures: options.enabledStructures || {
+            swing: true,
+            bos: true,
+            choch: true
+          },
+          ...options.structureParams
+        });
+
+        const recentBOS = structures.bos.filter(b => b.index === index);
+        const recentCHoCH = structures.choch.filter(c => c.index === index);
+
+        if (recentBOS.length > 0) {
+          bosSignal = recentBOS[0].type === 'bullish' ? 1 : -1;
+        }
+
+        if (recentCHoCH.length > 0) {
+          chochSignal = recentCHoCH[0].type === 'bullish' ? 1 : -1;
+        }
+
+        structureData = {
+          engine: 'v1',
+          swings: structures.swings.length,
+          bos: structures.bos.length,
+          choch: structures.choch.length,
+          recentBOS: recentBOS.length > 0 ? recentBOS[0] : null,
+          recentCHoCH: recentCHoCH.length > 0 ? recentCHoCH[0] : null
+        };
+      }
+    } else {
+      // V1 Engine (legacy)
+      structures = detectMarketStructures(historicalCandles, {
+        enabledStructures: options.enabledStructures || {
+          swing: true,
+          bos: true,
+          choch: true
+        },
+        ...options.structureParams
+      });
+
+      const recentBOS = structures.bos.filter(b => b.index === index);
+      const recentCHoCH = structures.choch.filter(c => c.index === index);
+
+      if (recentBOS.length > 0) {
+        bosSignal = recentBOS[0].type === 'bullish' ? 1 : -1;
+      }
+
+      if (recentCHoCH.length > 0) {
+        chochSignal = recentCHoCH[0].type === 'bullish' ? 1 : -1;
+      }
+
+      structureData = {
+        engine: 'v1',
+        swings: structures.swings.length,
+        bos: structures.bos.length,
+        choch: structures.choch.length,
+        recentBOS: recentBOS.length > 0 ? recentBOS[0] : null,
+        recentCHoCH: recentCHoCH.length > 0 ? recentCHoCH[0] : null
+      };
+    }
+  }
+
+  // ----------------------------------------------------------
+  // 6. COMBINED MARKET-STATE SCORE
   // ----------------------------------------------------------
 
   // Initial research weights. These have not been optimized
   // or validated for predictive performance.
+  //
+  // When structures are enabled, they replace the simple sweep-based
+  // structure field with more sophisticated BOS/CHoCH signals.
+  let structureScore = structureField;
+
+  if (options.enableStructures) {
+    // Weight CHoCH higher than BOS (reversal vs continuation)
+    structureScore = (0.6 * chochSignal) + (0.4 * bosSignal);
+  }
+
+  // IMPROVED WEIGHTS: More emphasis on trend (40%), less on volume (10%)
   const score = clamp(
-    0.30 * trendField +
+    0.40 * trendField +      // Increased from 30% to 40%
     0.25 * momentumField +
     0.15 * accelerationField +
-    0.15 * volumePressure +
-    0.15 * structureField,
+    0.10 * volumePressure +  // Decreased from 15% to 10%
+    0.10 * structureScore,  // Decreased from 15% to 10%
     -1,
     1
   );
+
+  // Add V2 engine metrics if available
+  const v2Metrics = structureData?.engine === 'v2' ? {
+    marketState: structureData.marketState,
+    currentTrend: structureData.currentTrend,
+    confluence: structureData.confluence,
+    marketRegime: structureData.marketRegime,
+    eventCount: structureData.events
+  } : null;
 
   return {
     index,
@@ -272,6 +510,14 @@ function computeV4Features(candles, index, options = {}) {
     sweptHigh,
     sweptLow,
 
+    // Market structure signals (if enabled)
+    bosSignal,
+    chochSignal,
+    structureData,
+
+    // V2 engine metrics (if using v2)
+    v2Metrics,
+
     score,
     confidence: Math.abs(score)
   };
@@ -292,20 +538,26 @@ function detectV4Signals(candles, options = {}) {
     return [];
   }
 
+  // IMPROVED DEFAULTS based on performance analysis
   const minScore = clamp(
-    safeNumber(options.minScore, 0.42),
+    safeNumber(options.minScore, 0.50),  // Increased from 0.42 to 0.50
     0.1,
     0.95
   );
 
   const minRsi = safeNumber(
     options.minRsi,
-    20
+    30  // Increased from 20 to 30 - avoid extreme oversold
   );
 
   const maxRsi = safeNumber(
     options.maxRsi,
-    80
+    70  // Decreased from 80 to 70 - avoid extreme overbought
+  );
+
+  const minATRFraction = safeNumber(
+    options.minATRFraction,
+    0.003  // New: minimum 0.3% volatility to skip low-vol periods
   );
 
   const signals = [];
@@ -319,6 +571,12 @@ function detectV4Signals(candles, options = {}) {
     );
 
     if (!features) {
+      continue;
+    }
+
+    // Additional volatility filter at signal level
+    const atrFraction = features.atr / features.close;
+    if (atrFraction < minATRFraction) {
       continue;
     }
 
@@ -356,7 +614,13 @@ function detectV4Signals(candles, options = {}) {
         volumePressure: features.volumePressure,
         structure: features.structureField,
         rsi: features.rsi
-      }
+      },
+
+      // Market structure data (if enabled)
+      structureData: features.structureData,
+
+      // V2 engine metrics (if using v2)
+      v2Metrics: features.v2Metrics
     });
   }
 

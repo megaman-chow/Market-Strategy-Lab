@@ -1,0 +1,863 @@
+{
+  "catalogue": {
+    "0": {
+      "energy": -5.035843939034194,
+      "grad": 6.459572638546714e-15,
+      "stab_dim": 24,
+      "orbit_dim_J": 54,
+      "hessian_nullity": 54
+    },
+    "1": {
+      "energy": -5.00793511670224,
+      "grad": 4.740425364231515e-13,
+      "stab_dim": 11,
+      "orbit_dim_J": 67,
+      "hessian_nullity": 67
+    },
+    "2": {
+      "energy": -4.988136464675029,
+      "grad": 1.9584657370743186e-11,
+      "stab_dim": 6,
+      "orbit_dim_J": 72,
+      "hessian_nullity": 72
+    },
+    "3": {
+      "energy": -4.975888265209331,
+      "grad": 1.4566863316263422e-09,
+      "stab_dim": 4,
+      "orbit_dim_J": 74,
+      "hessian_nullity": 74
+    },
+    "4": {
+      "energy": -4.972929824481813,
+      "grad": 1.736086531430792e-10,
+      "stab_dim": 5,
+      "orbit_dim_J": 73,
+      "hessian_nullity": 73
+    },
+    "5": {
+      "energy": -4.9669186621183705,
+      "grad": 4.363646280428525e-11,
+      "stab_dim": 2,
+      "orbit_dim_J": 76,
+      "hessian_nullity": 76
+    },
+    "6": {
+      "energy": -4.966881898325595,
+      "grad": 3.36e-08,
+      "stab_dim": 1,
+      "orbit_dim_J": 77,
+      "hessian_nullity": 77
+    },
+    "7": {
+      "energy": -4.965662105960251,
+      "grad": 1.1033589427008368e-10,
+      "stab_dim": 1,
+      "orbit_dim_J": 77,
+      "hessian_nullity": 77
+    },
+    "8": {
+      "energy": -4.957839928269261,
+      "grad": 1.900875803715227e-09,
+      "stab_dim": 1,
+      "orbit_dim_J": 77,
+      "hessian_nullity": 77
+    },
+    "9": {
+      "energy": -4.960312767867226,
+      "grad": 6.7e-15,
+      "stab_dim": 4,
+      "orbit_dim_J": 74,
+      "hessian_nullity": null
+    }
+  },
+  "algebras": {
+    "0": {
+      "dim": 24,
+      "abelian": false,
+      "max_structure_constant": 0.6668729471306797,
+      "center_dim": 0,
+      "derived_dim": 24,
+      "killing_pos": 24,
+      "killing_neg": 0,
+      "killing_zero": 0,
+      "killing_eigs": [
+        2.999999999999992,
+        2.999999999999992,
+        2.9999999999999933,
+        2.999999999999994,
+        2.9999999999999947,
+        2.9999999999999956,
+        2.9999999999999956,
+        2.9999999999999956,
+        2.999999999999997,
+        2.999999999999997,
+        2.9999999999999982,
+        2.9999999999999982,
+        2.9999999999999987,
+        2.9999999999999996,
+        2.9999999999999996,
+        3.0,
+        3.0000000000000013,
+        3.000000000000002,
+        3.0000000000000027,
+        3.0000000000000036,
+        3.000000000000004,
+        3.000000000000004,
+        3.000000000000005,
+        3.0000000000000053
+      ],
+      "rank": 6,
+      "guess": "semisimple_part~24D center~0D (derived 24D)",
+      "decomp": {
+        "semisimple_dim": 24,
+        "guessed_factors": [
+          "so7",
+          "su2"
+        ],
+        "unmatched_dim": 0,
+        "abelian_dim": 0,
+        "rank": 6,
+        "center_dim": 0
+      }
+    },
+    "1": {
+      "dim": 11,
+      "abelian": false,
+      "max_structure_constant": 0.44206655764231106,
+      "center_dim": 0,
+      "derived_dim": 11,
+      "killing_pos": 11,
+      "killing_neg": 0,
+      "killing_zero": 0,
+      "killing_eigs": [
+        0.5000000000000008,
+        0.500000000000001,
+        0.5000000000000012,
+        1.4999999999999987,
+        1.4999999999999991,
+        1.4999999999999998,
+        1.5000000000000009,
+        1.500000000000001,
+        1.5000000000000022,
+        1.5000000000000024,
+        1.5000000000000033
+      ],
+      "rank": 3,
+      "guess": "semisimple_part~11D center~0D (derived 11D)",
+      "decomp": {
+        "semisimple_dim": 11,
+        "guessed_factors": [
+          "so5"
+        ],
+        "unmatched_dim": 1,
+        "abelian_dim": 0,
+        "rank": 3,
+        "center_dim": 0
+      }
+    },
+    "2": {
+      "dim": 6,
+      "abelian": false,
+      "max_structure_constant": 0.5526156709252036,
+      "center_dim": 3,
+      "derived_dim": 3,
+      "killing_pos": 3,
+      "killing_neg": 0,
+      "killing_zero": 3,
+      "killing_eigs": [
+        -4.565622984333283e-17,
+        -9.854921387925007e-18,
+        0.0,
+        1.0,
+        1.0000000000000002,
+        1.0000000000000004
+      ],
+      "rank": 4,
+      "guess": "semisimple_part~3D center~3D (derived 3D)",
+      "decomp": {
+        "semisimple_dim": 3,
+        "guessed_factors": [
+          "su2"
+        ],
+        "unmatched_dim": 0,
+        "abelian_dim": 3,
+        "rank": 4,
+        "center_dim": 3
+      }
+    },
+    "3": {
+      "dim": 4,
+      "abelian": true,
+      "max_structure_constant": 5.808632381851645e-18,
+      "center_dim": 4,
+      "derived_dim": 0,
+      "killing_pos": 0,
+      "killing_neg": 0,
+      "killing_zero": 4,
+      "killing_eigs": [
+        4.860684465467895e-35,
+        9.166210189916151e-35,
+        1.358259403713408e-34,
+        1.6141902546019544e-34
+      ],
+      "rank": 4,
+      "guess": "u(1)^4",
+      "decomp": {
+        "semisimple_dim": 0,
+        "guessed_factors": [],
+        "unmatched_dim": 0,
+        "abelian_dim": 4,
+        "rank": 4,
+        "center_dim": 4
+      }
+    },
+    "4": {
+      "dim": 5,
+      "abelian": true,
+      "max_structure_constant": 6.691260340578514e-18,
+      "center_dim": 5,
+      "derived_dim": 0,
+      "killing_pos": 0,
+      "killing_neg": 0,
+      "killing_zero": 5,
+      "killing_eigs": [
+        3.3704405584282357e-35,
+        1.3542625958099044e-34,
+        1.7735862758614553e-34,
+        2.6188281333237943e-34,
+        2.8738673008899777e-34
+      ],
+      "rank": 5,
+      "guess": "u(1)^5",
+      "decomp": {
+        "semisimple_dim": 0,
+        "guessed_factors": [],
+        "unmatched_dim": 0,
+        "abelian_dim": 5,
+        "rank": 5,
+        "center_dim": 5
+      }
+    },
+    "5": {
+      "dim": 2,
+      "abelian": true,
+      "max_structure_constant": 3.4259988438544696e-18,
+      "center_dim": 2,
+      "derived_dim": 0,
+      "killing_pos": 0,
+      "killing_neg": 0,
+      "killing_zero": 2,
+      "killing_eigs": [
+        2.1851331265513002e-35,
+        2.1851331265513002e-35
+      ],
+      "rank": 2,
+      "guess": "u(1)^2",
+      "decomp": {
+        "semisimple_dim": 0,
+        "guessed_factors": [],
+        "unmatched_dim": 0,
+        "abelian_dim": 2,
+        "rank": 2,
+        "center_dim": 2
+      }
+    },
+    "6": {
+      "dim": 1,
+      "abelian": true,
+      "max_structure_constant": 0.0,
+      "center_dim": 1,
+      "derived_dim": 0,
+      "killing_pos": 0,
+      "killing_neg": 0,
+      "killing_zero": 1,
+      "killing_eigs": [
+        0.0
+      ],
+      "rank": 1,
+      "guess": "u(1)^1",
+      "decomp": {
+        "semisimple_dim": 0,
+        "guessed_factors": [],
+        "unmatched_dim": 0,
+        "abelian_dim": 1,
+        "rank": 1,
+        "center_dim": 1
+      }
+    },
+    "7": {
+      "dim": 1,
+      "abelian": true,
+      "max_structure_constant": 0.0,
+      "center_dim": 1,
+      "derived_dim": 0,
+      "killing_pos": 0,
+      "killing_neg": 0,
+      "killing_zero": 1,
+      "killing_eigs": [
+        0.0
+      ],
+      "rank": 1,
+      "guess": "u(1)^1",
+      "decomp": {
+        "semisimple_dim": 0,
+        "guessed_factors": [],
+        "unmatched_dim": 0,
+        "abelian_dim": 1,
+        "rank": 1,
+        "center_dim": 1
+      }
+    },
+    "8": {
+      "dim": 1,
+      "abelian": true,
+      "max_structure_constant": 0.0,
+      "center_dim": 1,
+      "derived_dim": 0,
+      "killing_pos": 0,
+      "killing_neg": 0,
+      "killing_zero": 1,
+      "killing_eigs": [
+        0.0
+      ],
+      "rank": 1,
+      "guess": "u(1)^1",
+      "decomp": {
+        "semisimple_dim": 0,
+        "guessed_factors": [],
+        "unmatched_dim": 0,
+        "abelian_dim": 1,
+        "rank": 1,
+        "center_dim": 1
+      }
+    },
+    "9": {
+      "dim": 4,
+      "abelian": true,
+      "max_structure_constant": 4.7632290677532285e-18,
+      "center_dim": 4,
+      "derived_dim": 0,
+      "killing_pos": 0,
+      "killing_neg": 0,
+      "killing_zero": 4,
+      "killing_eigs": [
+        3.7758104014528626e-35,
+        5.634588572914124e-35,
+        7.087573680945647e-35,
+        8.278408330524019e-35
+      ],
+      "rank": 4,
+      "guess": "u(1)^4",
+      "decomp": {
+        "semisimple_dim": 0,
+        "guessed_factors": [],
+        "unmatched_dim": 0,
+        "abelian_dim": 4,
+        "rank": 4,
+        "center_dim": 4
+      }
+    }
+  },
+  "goldstone": {
+    "0": {
+      "dim_stabilizer": 24,
+      "dim_orbit_from_J": 54,
+      "78_minus_stab": 54,
+      "hessian_nullity": 54,
+      "goldstone_consistent": true
+    },
+    "1": {
+      "dim_stabilizer": 11,
+      "dim_orbit_from_J": 67,
+      "78_minus_stab": 67,
+      "hessian_nullity": 67,
+      "goldstone_consistent": true
+    },
+    "2": {
+      "dim_stabilizer": 6,
+      "dim_orbit_from_J": 72,
+      "78_minus_stab": 72,
+      "hessian_nullity": 72,
+      "goldstone_consistent": true
+    },
+    "3": {
+      "dim_stabilizer": 4,
+      "dim_orbit_from_J": 74,
+      "78_minus_stab": 74,
+      "hessian_nullity": 74,
+      "goldstone_consistent": true
+    },
+    "4": {
+      "dim_stabilizer": 5,
+      "dim_orbit_from_J": 73,
+      "78_minus_stab": 73,
+      "hessian_nullity": 73,
+      "goldstone_consistent": true
+    },
+    "5": {
+      "dim_stabilizer": 2,
+      "dim_orbit_from_J": 76,
+      "78_minus_stab": 76,
+      "hessian_nullity": 76,
+      "goldstone_consistent": true
+    },
+    "6": {
+      "dim_stabilizer": 1,
+      "dim_orbit_from_J": 77,
+      "78_minus_stab": 77,
+      "hessian_nullity": 77,
+      "goldstone_consistent": true
+    },
+    "7": {
+      "dim_stabilizer": 1,
+      "dim_orbit_from_J": 77,
+      "78_minus_stab": 77,
+      "hessian_nullity": 77,
+      "goldstone_consistent": true
+    },
+    "8": {
+      "dim_stabilizer": 1,
+      "dim_orbit_from_J": 77,
+      "78_minus_stab": 77,
+      "hessian_nullity": 77,
+      "goldstone_consistent": true
+    },
+    "9": {
+      "dim_stabilizer": 4,
+      "dim_orbit_from_J": 74,
+      "78_minus_stab": 74,
+      "hessian_nullity": 74,
+      "goldstone_consistent": true
+    }
+  },
+  "fingerprints": {
+    "0": {
+      "dim": 24,
+      "killing_eigs": [
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0
+      ],
+      "frob_f": 8.48528137423857
+    },
+    "1": {
+      "dim": 11,
+      "killing_eigs": [
+        0.5,
+        0.5,
+        0.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ],
+      "frob_f": 3.674234614174768
+    },
+    "2": {
+      "dim": 6,
+      "killing_eigs": [
+        -0.0,
+        -0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "frob_f": 1.7320508075688776
+    },
+    "3": {
+      "dim": 4,
+      "killing_eigs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frob_f": 2.0916833230328554e-17
+    },
+    "4": {
+      "dim": 5,
+      "killing_eigs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frob_f": 2.992923046409305e-17
+    },
+    "5": {
+      "dim": 2,
+      "killing_eigs": [
+        0.0,
+        0.0
+      ],
+      "frob_f": 6.610798932884437e-18
+    },
+    "6": {
+      "dim": 1,
+      "killing_eigs": [
+        0.0
+      ],
+      "frob_f": 0.0
+    },
+    "7": {
+      "dim": 1,
+      "killing_eigs": [
+        0.0
+      ],
+      "frob_f": 0.0
+    },
+    "8": {
+      "dim": 1,
+      "killing_eigs": [
+        0.0
+      ],
+      "frob_f": 0.0
+    },
+    "9": {
+      "dim": 4,
+      "killing_eigs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frob_f": 1.5740514917192717e-17
+    }
+  },
+  "vac3_vs_vac9": {
+    "dim3": 4,
+    "dim9": 4,
+    "frob_f3": 2.0916833230328554e-17,
+    "frob_f9": 1.5740514917192717e-17,
+    "killing_eigs3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "killing_eigs9": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "note": "Both U(1)^4 algebras are abelian -> structure constants vanish; embedding comparison requires weight analysis of the 650-space isotropy rep (unresolved)."
+  },
+  "disclaimer": "Algebra-level identifications are numerical. Global group structure and embeddings unresolved. E6 gauge status not assumed.",
+  "vac9_hessian": {
+    "neg": 0,
+    "zero": 74,
+    "min_pos": 0.0800020385,
+    "max_eig": 11.3058393
+  },
+  "weight_spectra_file": "stage21/stage21_weight_spectra.json",
+  "orbit_embedding_findings": {
+    "vac3_vs_vac9": "INEQUIVALENT: different weight-multiplicity partitions (16 distinct {4,2} vs 15 distinct {3,1}); stabilizers are both u(1)^4 but embeddings differ",
+    "vac6_vs_vac7": "charge-conjugate weight spectra (exact sign flip)",
+    "vac8": "distinct self-conjugate spectrum {0x9, +-0.289x6, +-0.577x3} - third u(1) embedding type",
+    "vac0": "generic: 27 distinct weights x1",
+    "vac1": "12 distinct weights mults {4,2}",
+    "vac2": "16 distinct weights mults {4,2}"
+  },
+  "ideal_decomposition": {
+    "0": {
+      "n_roots": 18,
+      "clusters": [
+        {
+          "n_roots": 6,
+          "cartan_dim": 2,
+          "ideal_dim": 8,
+          "root_weights": [
+            [
+              -0.1617316960896231,
+              -0.06202517067458988,
+              -0.11483022764124498,
+              0.20294289110186053,
+              0.45996282965724616,
+              -0.8390817205657253
+            ],
+            [
+              -0.31323037176460566,
+              -0.5580328038396583,
+              -0.18172967681412716,
+              -0.29349240684228206,
+              0.6633936028632876,
+              -0.17672459764865459
+            ],
+            [
+              0.15149867567498254,
+              0.4960076331650683,
+              0.0668994491728822,
+              0.49643529794414243,
+              -0.20343077320604155,
+              -0.6623571229170706
+            ],
+            [
+              -0.15149867567498268,
+              -0.4960076331650687,
+              -0.06689944917288226,
+              -0.49643529794414276,
+              0.20343077320604172,
+              0.6623571229170709
+            ],
+            [
+              0.3132303717646058,
+              0.5580328038396585,
+              0.18172967681412722,
+              0.29349240684228217,
+              -0.6633936028632879,
+              0.1767245976486546
+            ],
+            [
+              0.16173169608962307,
+              0.06202517067458986,
+              0.11483022764124494,
+              -0.20294289110186048,
+              -0.4599628296572461,
+              0.8390817205657253
+            ]
+          ]
+        },
+        {
+          "n_roots": 6,
+          "cartan_dim": 2,
+          "ideal_dim": 8,
+          "root_weights": [
+            [
+              0.11073676548326211,
+              0.048859975909633646,
+              -0.94536428606971,
+              0.2560444632745452,
+              -0.009363292521329683,
+              0.16121414245633622
+            ],
+            [
+              -0.0221939962201899,
+              0.5724936623906984,
+              -0.3793904495063076,
+              0.23184230421042656,
+              0.5718767976452975,
+              0.3834415133641944
+            ],
+            [
+              0.13293076170345197,
+              -0.5236336864810649,
+              -0.5659738365634024,
+              0.02420215906411858,
+              -0.5812400901666273,
+              -0.22222737090785816
+            ],
+            [
+              -0.13293076170345197,
+              0.5236336864810647,
+              0.5659738365634024,
+              -0.024202159064118576,
+              0.581240090166627,
+              0.22222737090785813
+            ],
+            [
+              0.0221939962201899,
+              -0.5724936623906987,
+              0.37939044950630785,
+              -0.23184230421042668,
+              -0.5718767976452979,
+              -0.3834415133641945
+            ],
+            [
+              -0.11073676548326207,
+              -0.04885997590963363,
+              0.9453642860697098,
+              -0.2560444632745451,
+              0.009363292521329693,
+              -0.16121414245633614
+            ]
+          ]
+        },
+        {
+          "n_roots": 6,
+          "cartan_dim": 2,
+          "ideal_dim": 8,
+          "root_weights": [
+            [
+              -0.03445628319415735,
+              0.4583780626616472,
+              -0.2411849620981505,
+              -0.8063522820978613,
+              -0.12168864752273616,
+              -0.25596874906201184
+            ],
+            [
+              0.7953514233289041,
+              0.1311214652136287,
+              -0.07542391927852682,
+              -0.5277293727755605,
+              0.1838759939217962,
+              -0.17951555681547687
+            ],
+            [
+              -0.8298077065230602,
+              0.3272565974480185,
+              -0.16576104281962364,
+              -0.27862290932230105,
+              -0.3055646414445321,
+              -0.07645319224653502
+            ],
+            [
+              0.8298077065230602,
+              -0.3272565974480185,
+              0.16576104281962364,
+              0.2786229093223011,
+              0.3055646414445321,
+              0.07645319224653505
+            ],
+            [
+              -0.7953514233289039,
+              -0.13112146521362872,
+              0.07542391927852682,
+              0.5277293727755605,
+              -0.1838759939217962,
+              0.1795155568154769
+            ],
+            [
+              0.034456283194157326,
+              -0.45837806266164705,
+              0.24118496209815035,
+              0.8063522820978609,
+              0.12168864752273609,
+              0.2559687490620116
+            ]
+          ]
+        }
+      ],
+      "cartan_dim": 6,
+      "center_dim": 0
+    },
+    "1": {
+      "n_roots": 8,
+      "clusters": [
+        {
+          "n_roots": 6,
+          "cartan_dim": 2,
+          "ideal_dim": 8,
+          "root_weights": [
+            [
+              -0.39297298513145174,
+              -0.29462505261485494,
+              -0.5086927474699925
+            ],
+            [
+              0.2499913149608968,
+              -0.5515153654366742,
+              -0.36515085119902724
+            ],
+            [
+              -0.6429643000923491,
+              0.2568903128218193,
+              -0.14354189627096556
+            ],
+            [
+              0.6429643000923487,
+              -0.2568903128218192,
+              0.14354189627096547
+            ],
+            [
+              -0.2499913149608968,
+              0.5515153654366742,
+              0.36515085119902724
+            ],
+            [
+              0.39297298513145185,
+              0.29462505261485505,
+              0.5086927474699927
+            ]
+          ]
+        },
+        {
+          "n_roots": 2,
+          "cartan_dim": 1,
+          "ideal_dim": 3,
+          "root_weights": [
+            [
+              -0.1997277181629649,
+              -0.31253492990771126,
+              0.3353069581517769
+            ],
+            [
+              0.19972771816296486,
+              0.31253492990771126,
+              -0.33530695815177686
+            ]
+          ]
+        }
+      ],
+      "cartan_dim": 3,
+      "center_dim": 0
+    },
+    "2": {
+      "n_roots": 2,
+      "clusters": [
+        {
+          "n_roots": 2,
+          "cartan_dim": 1,
+          "ideal_dim": 3,
+          "root_weights": [
+            [
+              -0.06859164501086573,
+              0.2002528257494121,
+              0.6657306253713351,
+              -0.10952956886964478
+            ],
+            [
+              0.06859164501086575,
+              -0.20025282574941217,
+              -0.6657306253713351,
+              0.10952956886964481
+            ]
+          ]
+        }
+      ],
+      "cartan_dim": 4,
+      "center_dim": 3
+    }
+  },
+  "algebra_ids": {
+    "0": "SU(3)^3 ANALYTICALLY VERIFIED (3 simple ideals dim8 rank2: 6 roots+2 Cartan each)",
+    "1": "SU(2)xSU(3) ANALYTICALLY VERIFIED (ideals dim8+dim3)",
+    "2": "SU(2)xU(1)^3 ANALYTICALLY VERIFIED (ideal dim3 + center dim3)",
+    "3": "U(1)^4 (abelian, verified)",
+    "4": "U(1)^5 (abelian, verified)",
+    "5": "U(1)^2 (abelian, verified)",
+    "6": "U(1) (abelian, verified)",
+    "7": "U(1) (abelian, verified)",
+    "8": "U(1) (abelian, verified)",
+    "9": "U(1)^4 (abelian, verified)"
+  }
+}

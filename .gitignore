@@ -9,3 +9,13 @@ npm-debug.log*
 .market-server.lock
 __pycache__/
 *.pyc
+
+# --- Research data artifacts (regenerable via stage scripts) ---
+*.npz
+*.npy
+
+# --- Local scratch / OS artifacts ---
+nul
+helperInfo.txt
+NodeModulesMonitor.txt
+.idea/

@@ -1,0 +1,62 @@
+{
+  "0": {
+    "hessian_nullity": 54,
+    "expected_goldstone": 54,
+    "null_orbit_overlap_fro": 7.3484692283495345,
+    "consistent": true
+  },
+  "1": {
+    "hessian_nullity": 67,
+    "expected_goldstone": 67,
+    "null_orbit_overlap_fro": 8.18535277187245,
+    "consistent": true
+  },
+  "2": {
+    "hessian_nullity": 72,
+    "expected_goldstone": 72,
+    "null_orbit_overlap_fro": 8.485281374238571,
+    "consistent": true
+  },
+  "3": {
+    "hessian_nullity": 74,
+    "expected_goldstone": 74,
+    "null_orbit_overlap_fro": 8.602325267042627,
+    "consistent": true
+  },
+  "4": {
+    "hessian_nullity": 73,
+    "expected_goldstone": 73,
+    "null_orbit_overlap_fro": 8.54400374531753,
+    "consistent": true
+  },
+  "5": {
+    "hessian_nullity": 76,
+    "expected_goldstone": 76,
+    "null_orbit_overlap_fro": 8.717797887081346,
+    "consistent": true
+  },
+  "6": {
+    "hessian_nullity": 77,
+    "expected_goldstone": 77,
+    "null_orbit_overlap_fro": 8.774964387392119,
+    "consistent": true
+  },
+  "7": {
+    "hessian_nullity": 77,
+    "expected_goldstone": 77,
+    "null_orbit_overlap_fro": 8.774964387392119,
+    "consistent": true
+  },
+  "8": {
+    "hessian_nullity": 77,
+    "expected_goldstone": 77,
+    "null_orbit_overlap_fro": 8.774964387392123,
+    "consistent": true
+  },
+  "9": {
+    "hessian_nullity": 74,
+    "expected_goldstone": 74,
+    "null_orbit_overlap_fro": 8.602325267042627,
+    "consistent": true
+  }
+}

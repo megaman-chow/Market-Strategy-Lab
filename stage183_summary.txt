@@ -1,0 +1,88 @@
+STAGE 18.3 — CORRECTED SUMMARY (v2, after census2 refinement)
+================================================================
+
+IMPORTANT CORRECTION
+--------------------
+The first orbit census (stage183_orbit_census.json, 20 "orbits")
+used single/warm-started shooting and produced FALSE-DISTINCT
+verdicts: the E6 orbit-distance landscape has deep local minima.
+A controlled test (pair cluster3 cands 54/55) showed:
+  - 2-start LBFGS:        dist = 0.83   (false distinct)
+  - warm-started LBFGS:   dist = 2.55   (false distinct)
+  - 8 random restarts:    dist = 1.5e-6 (true SAME ORBIT)
+The census was therefore rerun with 16 random restarts per
+comparison (stage183c_*). All earlier "multiple orbits per
+cluster" results were numerical artifacts.
+
+FINAL ORBIT CENSUS (94 candidates, 9 energy clusters)
+-----------------------------------------------------
+  cluster 0: 52 candidates -> 1 E6 orbit   (benchmark, E=-5.035844)
+  cluster 1:  1 candidate  -> 1 E6 orbit   (E=-5.007935)
+  cluster 2:  1 candidate  -> 1 E6 orbit   (E=-4.988136)
+  cluster 3: 12 candidates -> 1 E6 orbit   (E=-4.975888)
+  cluster 4:  5 candidates -> 1 E6 orbit   (E=-4.972930)
+  cluster 5:  2 candidates -> 1 E6 orbit   (E=-4.966919)
+  cluster 6:  8 candidates -> 1 E6 orbit   (E=-4.966882)
+  cluster 7: 12 candidates -> 1 E6 orbit   (E=-4.965662)
+  cluster 8:  1 candidate  -> 1 E6 orbit   (E=-4.957840)
+
+  TOTAL: 9 distinct E6 orbits — exactly one per energy cluster.
+  No equal-energy orbit degeneracy exists among the 94 candidates.
+
+  Same-orbit residuals: 1e-7 .. 2e-5 (stationarity-limited).
+  Every candidate matched its cluster rep at dist < 2e-5.
+
+UNBROKEN SUBGROUPS (per orbit = per cluster)
+---------------------------------------------
+  cluster 0: SU(3)^3            (stab 24, semisimple, K>0)
+  cluster 1: SU(2) x SU(3)       (stab 11, semisimple, K>0)
+  cluster 2: SU(2) x U(1)^3      (stab 6, center 3, derived 3)
+  cluster 3: U(1)^4              (abelian)
+  cluster 4: U(1)^5              (abelian)
+  cluster 5: U(1)^2              (abelian)
+  cluster 6: U(1)                (abelian)
+  cluster 7: U(1)                (abelian)
+  cluster 8: U(1)                (abelian)
+
+DISCRETE SYMMETRIES
+-------------------
+  L/M/N 9-sector permutations (all 5 nontrivial):
+    NOT symmetries — do not even preserve the 650 space
+    (projection residual ~0.08-0.10) and change V by O(1).
+    perm(0,1,2)=identity trivially preserves everything.
+  Complex conjugation X -> X*:
+    EXACT symmetry of V (max |dV| ~ 5e-15) and of the
+    650 inner product. For every one of the 9 vacua,
+    conj(X) is E6-equivalent to X (shooting dist < 1e-5)
+    => conjugation acts as an INNER automorphism at each
+    vacuum; vacua can be chosen real. (stage183d_conjugation.json)
+
+CONSISTENCY CHECKS PASSED
+-------------------------
+  - dim O(X) = dim ker H exactly for all 9 (stage 18.1)
+  - all Hessians: 0 negative eigenvalues, zero modes = Goldstones
+  - orbit ranks stable under gap-based SVD; naive relative
+    thresholds 1e-8..1e-11 fail for clusters 1-8 because
+    stationarity residuals (~2e-7) lift small singular values
+    above threshold — gap-based rank is required there.
+
+OPEN ITEMS
+----------
+  - "DISTINCT orbit" verdicts rely on shooting non-convergence;
+    residuals ~O(1) across 16 restarts are strong evidence but
+    not proof of orbit inequivalence.
+  - Candidates converged only to |grad| ~ 2e-7 (Stage 18.4
+    refinement to <1e-10 would tighten stabilizer dims and
+    orbit residuals).
+  - Barriers between the 9 vacua not yet computed (Stage 19/20).
+  - Global (vs algebraic) identification of stabilizer groups
+    e.g. cluster 1 SU(2)xSU(3) center quotients not resolved.
+
+FILES
+-----
+  stage183c_cluster{0,1,2,3,4,5,6,7,8}.json  per-cluster census
+  stage183c_orbit_census.json/.npz           merged census
+  stage183d_conjugation.json                 inner/outer test
+  stage181_rank_thresholds.npz               SVD spectra
+  stage183_orbit_census.json/.npz            SUPERSEDED (v1,
+        kept for provenance; contains false-distinct verdicts)

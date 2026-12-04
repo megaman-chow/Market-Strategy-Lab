@@ -1,0 +1,21 @@
+{
+  "file": "e6_generators_78.npy",
+  "shape": [
+    78,
+    27,
+    27
+  ],
+  "dtype": "complex128",
+  "construction": "v4_e6_cubic_invariant.py / v4_e6_650_projector.py build_e6_generators() (sympy, exact)",
+  "normalization": "Tr(T_A T_B) = 3 delta_AB",
+  "hermiticity": "all generators Hermitian",
+  "ordering": "as returned by build_e6_generators(); includes 24 SU(3)^3 generators + 54 complement",
+  "rep": "fundamental 27 = 9L + 9M + 9N blocks",
+  "cached_by": "v4_e6_650_vacuum_classify.load_generators()",
+  "construction_hashes_sha256": {
+    "v4_e6_cubic_invariant.py": "0263783498183d3238efc34c0501abda0f5b72de487bc3b274e93443cb15daee",
+    "v4_e6_650_projector.py": "7343be48d5e138bfc0e98ccbd0b9a8e8f68efc452855c2f0dae9040d04c2ecda",
+    "v4_e6_650_vacuum_classify.py": "fd83a754656361584dedd76dc1f62383344e753f77baeb12a0e56951f183cbc3"
+  },
+  "cache_validation": "load_generators() verifies existence only; normalization Tr(TT)=3d verified at build time"
+}

@@ -1,0 +1,304 @@
+{
+  "stabilizers": {
+    "0": {
+      "dim": 24,
+      "abelian": false,
+      "max_structure_constant": 0.6668729471306797,
+      "center_dim": 0,
+      "derived_dim": 24,
+      "killing_pos": 24,
+      "killing_neg": 0,
+      "killing_zero": 0,
+      "killing_eigs": [
+        2.999999999999992,
+        2.999999999999992,
+        2.9999999999999933,
+        2.999999999999994,
+        2.9999999999999947,
+        2.9999999999999956,
+        2.9999999999999956,
+        2.9999999999999956,
+        2.999999999999997,
+        2.999999999999997,
+        2.9999999999999982,
+        2.9999999999999982,
+        2.9999999999999987,
+        2.9999999999999996,
+        2.9999999999999996,
+        3.0,
+        3.0000000000000013,
+        3.000000000000002,
+        3.0000000000000027,
+        3.0000000000000036,
+        3.000000000000004,
+        3.000000000000004,
+        3.000000000000005,
+        3.0000000000000053
+      ],
+      "guess": "semisimple_part~24D center~0D (derived 24D)"
+    },
+    "1": {
+      "dim": 11,
+      "abelian": false,
+      "max_structure_constant": 0.3453978491227108,
+      "center_dim": 0,
+      "derived_dim": 11,
+      "killing_pos": 11,
+      "killing_neg": 0,
+      "killing_zero": 0,
+      "killing_eigs": [
+        0.49999999999999983,
+        0.5000000000000001,
+        0.5000000000000003,
+        1.4999999999999976,
+        1.499999999999998,
+        1.499999999999999,
+        1.5,
+        1.5000000000000004,
+        1.5000000000000016,
+        1.5000000000000022,
+        1.5000000000000022
+      ],
+      "guess": "semisimple_part~11D center~0D (derived 11D)"
+    },
+    "2": {
+      "dim": 6,
+      "abelian": false,
+      "max_structure_constant": 0.440620081170376,
+      "center_dim": 3,
+      "derived_dim": 3,
+      "killing_pos": 3,
+      "killing_neg": 0,
+      "killing_zero": 3,
+      "killing_eigs": [
+        -2.0679515313825696e-24,
+        4.048046298035121e-17,
+        9.829741096189029e-17,
+        1.0000000000000002,
+        1.0000000000000007,
+        1.0000000000000009
+      ],
+      "guess": "semisimple_part~3D center~3D (derived 3D)"
+    },
+    "3": {
+      "dim": 4,
+      "abelian": true,
+      "max_structure_constant": 9.137777530877027e-18,
+      "center_dim": 4,
+      "derived_dim": 0,
+      "killing_pos": 0,
+      "killing_neg": 0,
+      "killing_zero": 4,
+      "killing_eigs": [
+        9.709206067982554e-35,
+        1.1990829434347483e-34,
+        1.9181610401974655e-34,
+        2.1029289667570663e-34
+      ],
+      "guess": "u(1)^4"
+    },
+    "4": {
+      "dim": 5,
+      "abelian": true,
+      "max_structure_constant": 9.189539008471574e-18,
+      "center_dim": 5,
+      "derived_dim": 0,
+      "killing_pos": 0,
+      "killing_neg": 0,
+      "killing_zero": 5,
+      "killing_eigs": [
+        9.638688695535873e-35,
+        1.1294193716355334e-34,
+        1.8320327642674249e-34,
+        3.5739256394704256e-34,
+        3.808934222993217e-34
+      ],
+      "guess": "u(1)^5"
+    },
+    "5": {
+      "dim": 2,
+      "abelian": true,
+      "max_structure_constant": 2.575594932130768e-18,
+      "center_dim": 2,
+      "derived_dim": 0,
+      "killing_pos": 0,
+      "killing_neg": 0,
+      "killing_zero": 2,
+      "killing_eigs": [
+        8.208493286942674e-36,
+        8.208493286942674e-36
+      ],
+      "guess": "u(1)^2"
+    },
+    "6": {
+      "dim": 1,
+      "abelian": true,
+      "max_structure_constant": 0.0,
+      "center_dim": 1,
+      "derived_dim": 0,
+      "killing_pos": 0,
+      "killing_neg": 0,
+      "killing_zero": 1,
+      "killing_eigs": [
+        0.0
+      ],
+      "guess": "u(1)^1"
+    },
+    "7": {
+      "dim": 1,
+      "abelian": true,
+      "max_structure_constant": 0.0,
+      "center_dim": 1,
+      "derived_dim": 0,
+      "killing_pos": 0,
+      "killing_neg": 0,
+      "killing_zero": 1,
+      "killing_eigs": [
+        0.0
+      ],
+      "guess": "u(1)^1"
+    },
+    "8": {
+      "dim": 1,
+      "abelian": true,
+      "max_structure_constant": 0.0,
+      "center_dim": 1,
+      "derived_dim": 0,
+      "killing_pos": 0,
+      "killing_neg": 0,
+      "killing_zero": 1,
+      "killing_eigs": [
+        0.0
+      ],
+      "guess": "u(1)^1"
+    }
+  },
+  "orbits": [
+    {
+      "cluster": 0,
+      "member": 21,
+      "distance": 2.3603005330683992e-07,
+      "verdict": "SAME ORBIT"
+    },
+    {
+      "cluster": 0,
+      "member": 28,
+      "distance": 2.5188348362129743e-07,
+      "verdict": "SAME ORBIT"
+    },
+    {
+      "cluster": 0,
+      "member": 30,
+      "distance": 2.796507581370326e-07,
+      "verdict": "SAME ORBIT"
+    },
+    {
+      "cluster": 0,
+      "member": 32,
+      "distance": 2.8984046157385517e-07,
+      "verdict": "SAME ORBIT"
+    },
+    {
+      "cluster": 3,
+      "member": 62,
+      "distance": 6.181678158114677e-06,
+      "verdict": "SAME ORBIT"
+    },
+    {
+      "cluster": 3,
+      "member": 58,
+      "distance": 0.9919635823240986,
+      "verdict": "DISTINCT"
+    },
+    {
+      "cluster": 3,
+      "member": 55,
+      "distance": 0.833438505682412,
+      "verdict": "DISTINCT"
+    },
+    {
+      "cluster": 3,
+      "member": 64,
+      "distance": 0.9919631037029314,
+      "verdict": "DISTINCT"
+    },
+    {
+      "cluster": 4,
+      "member": 70,
+      "distance": 5.14113821106116e-06,
+      "verdict": "SAME ORBIT"
+    },
+    {
+      "cluster": 4,
+      "member": 68,
+      "distance": 2.710079213074248e-06,
+      "verdict": "SAME ORBIT"
+    },
+    {
+      "cluster": 4,
+      "member": 67,
+      "distance": 2.6892656750479754e-06,
+      "verdict": "SAME ORBIT"
+    },
+    {
+      "cluster": 4,
+      "member": 69,
+      "distance": 1.2141316514347291,
+      "verdict": "DISTINCT"
+    },
+    {
+      "cluster": 5,
+      "member": 72,
+      "distance": 6.24815068031367e-06,
+      "verdict": "SAME ORBIT"
+    },
+    {
+      "cluster": 6,
+      "member": 77,
+      "distance": 7.062005440337226e-06,
+      "verdict": "SAME ORBIT"
+    },
+    {
+      "cluster": 6,
+      "member": 73,
+      "distance": 5.228811138321511e-06,
+      "verdict": "SAME ORBIT"
+    },
+    {
+      "cluster": 6,
+      "member": 80,
+      "distance": 1.8201796392767014e-05,
+      "verdict": "SAME ORBIT"
+    },
+    {
+      "cluster": 6,
+      "member": 74,
+      "distance": 1.2731663844045331,
+      "verdict": "DISTINCT"
+    },
+    {
+      "cluster": 7,
+      "member": 85,
+      "distance": 0.6498403121961582,
+      "verdict": "DISTINCT"
+    },
+    {
+      "cluster": 7,
+      "member": 81,
+      "distance": 0.6498409266025337,
+      "verdict": "DISTINCT"
+    },
+    {
+      "cluster": 7,
+      "member": 82,
+      "distance": 0.6498425283749751,
+      "verdict": "DISTINCT"
+    },
+    {
+      "cluster": 7,
+      "member": 84,
+      "distance": 6.403280752349781e-06,
+      "verdict": "SAME ORBIT"
+    }
+  ]
+}

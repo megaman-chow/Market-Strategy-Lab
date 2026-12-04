@@ -1,0 +1,22 @@
+{
+  "cluster": 5,
+  "members": [
+    71,
+    72
+  ],
+  "reps": [
+    71
+  ],
+  "assignment": {
+    "71": 71,
+    "72": 71
+  },
+  "comparisons": [
+    {
+      "cand": 72,
+      "rep": 71,
+      "dist": 6.331452457732201e-06
+    }
+  ],
+  "n_orbits": 1
+}

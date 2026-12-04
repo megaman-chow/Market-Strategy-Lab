@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "pair": [
+        3,
+        8
+      ],
+      "Vs_band": -4.949501034968426,
+      "n_candidates": 0,
+      "best": null,
+      "all_candidates": []
+    },
+    {
+      "pair": [
+        3,
+        6
+      ],
+      "Vs_band": -4.955678908968045,
+      "n_candidates": 0,
+      "best": null,
+      "all_candidates": []
+    }
+  ]
+}

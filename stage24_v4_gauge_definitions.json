@@ -1,0 +1,41 @@
+{
+  "canonical_action": "Z = int D(F) exp(i int d4x sqrt(-g) L_V4); L_V4 = R - F^2 - G^2 - W^2 + sum psi_bar D psi + DH^dag DH - V(H) - lambda_ij psi_bar_i H psi_j",
+  "sectors": {
+    "F_munu": {"abelian_or_nonabelian": "UNDEFINED", "potential": "UNDEFINED",
+      "gauge_group": "UNDEFINED", "generators": "UNDEFINED",
+      "coupling": "UNDEFINED", "matter_rep": "UNDEFINED",
+      "transform_law": "UNDEFINED", "independent_symmetry": "UNKNOWN",
+      "relations": "UNKNOWN"},
+    "G_munu": {"abelian_or_nonabelian": "UNDEFINED", "potential": "UNDEFINED",
+      "gauge_group": "UNDEFINED", "generators": "UNDEFINED",
+      "coupling": "UNDEFINED", "matter_rep": "UNDEFINED",
+      "transform_law": "UNDEFINED", "independent_symmetry": "UNKNOWN",
+      "relations": "UNKNOWN"},
+    "W_munu": {"abelian_or_nonabelian": "UNDEFINED", "potential": "UNDEFINED",
+      "gauge_group": "UNDEFINED", "generators": "UNDEFINED",
+      "coupling": "UNDEFINED", "matter_rep": "UNDEFINED",
+      "transform_law": "UNDEFINED", "independent_symmetry": "UNKNOWN",
+      "relations": "UNKNOWN"}
+  },
+  "classification": {
+    "A_explicitly_defined": ["g_munu (metric)", "R (Ricci scalar)",
+      "psi_i (fermion spinor(s), rep undefined)", "H (scalar, rep undefined)",
+      "lambda_ij (Yukawa matrix, index meaning undefined)",
+      "D_mu (covariant derivative, connection content undefined)"],
+    "B_mathematically_inferable": [
+      "F/G/W have mass dimension 2 IF canonically normalized gauge curvatures (conditional)",
+      "each F^2 term has dimension 4 under same assumption",
+      "no mixed F-G, F-W, G-W kinetic terms appear in the written action",
+      "three separate quadratic terms are consistent with EITHER three independent sectors OR components of one connection whose cross-terms vanish by index structure"
+    ],
+    "C_not_defined": ["gauge groups of F/G/W", "generator algebras",
+      "couplings", "matter representations", "transformations",
+      "spinor types/chirality", "H representation", "V(H) form",
+      "D_mu spin/gauge connection split", "signature/curvature convention"]
+  },
+  "sources": ["docs/V4_FIELD_REGISTRY_STAGE_1.md",
+    "v4_theory_v0_2.py FIELD_REGISTRY",
+    "v4_consistency.py V4_MASTER_EQUATION",
+    "v4_coupled_action.py (electroweak test realization only)",
+    "v4_anomaly_audit.py (calculator; no V4 assignment)"]
+}
