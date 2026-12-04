@@ -1,0 +1,10 @@
+STAGE 25 — REPRESENTATION COMPATIBILITY
+=======================================================
+block_0_uncharged_factor0: 9 weights (expect 9), mult_sum=9
+block_1_uncharged_factor1: 9 weights (expect 9), mult_sum=9
+block_2_uncharged_factor2: 9 weights (expect 9), mult_sum=9
+factor_0: cubic=1.26e-16 quad=2.383 anomaly_free=True
+factor_1: cubic=-1.83e-17 quad=0.927 anomaly_free=True
+factor_2: cubic=-4.44e-15 quad=32.090 anomaly_free=True
+overall: 27 -> (3,3,1)+(3bar,1,3)+(1,3bar,3bar) and anomaly-free SU(3)^3 matter VERIFIED
+Yukawa: psi_bar(27) H(650) psi(27) contains E6 singlet (650 < 27 x 27bar); also 27^3 singlet via d-tensor.
