@@ -1,0 +1,12 @@
+STAGE 22 — GAUGE-BOSON MASS SUMMARY
+==================================================
+vac0: unbroken=24 massive=0 min=None max=0.0000
+vac1: unbroken=0 massive=24 min=0.9021204875117059 max=1.8266
+vac2: unbroken=0 massive=24 min=0.9440187324561193 max=1.8193
+vac3: unbroken=0 massive=24 min=0.774579057554328 max=1.8651
+vac4: unbroken=0 massive=24 min=0.9111639923927234 max=1.9051
+vac5: unbroken=0 massive=24 min=0.9357855312367808 max=1.8244
+vac6: unbroken=0 massive=24 min=0.9833482835261069 max=1.8534
+vac7: unbroken=0 massive=24 min=0.8997819072542582 max=1.8915
+vac8: unbroken=0 massive=24 min=0.8773738575516767 max=1.9105
+vac9: unbroken=0 massive=24 min=0.18857345147662652 max=1.3570
