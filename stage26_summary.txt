@@ -1,0 +1,17 @@
+STAGE 26 — GAUGE STRUCTURE VERIFICATION
+==================================================
+pairwise ideal commutator: 1.09e-14
+direct product: True
+each ideal su(3): True
+
+COVARIANT DERIVATIVE (see stage26_covariant_derivative.md)
+D_mu psi = (nabla_spin + i g1 A1.T1 + i g2 A2.T2
+           + i g3 A3.T3) psi   [psi in 27 of E6,
+           charged under two of three SU(3)s]
+D_mu H  = partial_mu H + i sum_X g_X [A_X_mu, H]
+           [H in 650 < 27 x 27bar -> conjugation action]
+F^a_X_mn = d_mu A^a_X_nu - d_nu A^a_X_mu
+            + g_X f^{abc}_X A^b_X_mu A^c_X_nu
+
+L_V4 terms gauge-invariant under SU(3)^3 x (E6 global)
+with independent couplings g_F, g_G, g_W.

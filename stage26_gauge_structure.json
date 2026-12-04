@@ -1,0 +1,35 @@
+{
+  "vacuum": 0,
+  "structure": "SU(3) x SU(3) x SU(3) direct product",
+  "tests": {
+    "pairwise_ideal_commutator_max": 1.091625153706914e-14,
+    "ideal_closures": [
+      {
+        "dim": 8,
+        "closure_residual": 7.040054435244755e-15,
+        "killing_min": -7.66445841599237e-19,
+        "killing_max": 0.2747142520365203,
+        "positive_killing": true
+      },
+      {
+        "dim": 8,
+        "closure_residual": 6.8685930531378545e-15,
+        "killing_min": -1.5599292749221871e-16,
+        "killing_max": 0.694410155575192,
+        "positive_killing": true
+      },
+      {
+        "dim": 8,
+        "closure_residual": 1.5395479707028142e-15,
+        "killing_min": -4.751839319700492e-18,
+        "killing_max": 0.6527706599767749,
+        "positive_killing": true
+      }
+    ],
+    "cartan_plane_overlap_max": 6.210310043996969e-16
+  },
+  "results": {
+    "direct_product_verified": true,
+    "each_ideal_su3": true
+  }
+}
