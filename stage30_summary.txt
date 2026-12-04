@@ -1,0 +1,17 @@
+STAGE 30 — FULL SYMMETRY-BREAKING CHAIN
+========================================
+
+E6 (78, global/flavor) --vev--> stabilizer H_vac --vac0--> SU(3)^3 = gauge (F,G,W)
+
+10 vacuum orbits, all strict minima, Goldstone counts exact.
+Vac0 uniquely gauge-aligned: stabilizer IS the gauge group;
+only 2 gauge singlets (6.3466, 13.040 = trinification (1,1,1)).
+
+Verified: stationarity, stability, Goldstones, algebras+ideals,
+direct product, 27 branching, anomaly freedom, Yukawa singlet,
+adjoint branching, kinetic metric.
+
+Conditional: F/G/W identification (author), absolute scales.
+Unresolved: saddles (Stage 20), vacuum selection, quantum stages.
+
+Stage 22 conditionally unblocked for vac0.
