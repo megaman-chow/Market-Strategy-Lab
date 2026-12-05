@@ -1,0 +1,18 @@
+{
+  "vacuum": 0,
+  "rep": "27 of E6 (complex => chiral Weyl fermions)",
+  "n_gauge_generators": 24,
+  "trace_max": 2.220446049250313e-16,
+  "anomaly_tensor_max": 7.806255641895632e-17,
+  "anomaly_tensor_nonzero_blocks": {},
+  "cubic_anomaly_free": true,
+  "yukawa_singlet_multiplicity_per_pair": 1,
+  "yukawa_structure": "lambda_ij * (psi_bar_i H psi_j); H in 650",
+  "generation_count": "free parameter n_g; each 27 anomaly-free",
+  "notes": [
+    "Gauge group is candidate-1 SU(3)^3 (vac0 stabilizer); anomaly audit is vacuum-independent.",
+    "E6 itself treated as global/flavor; not gauged (Stage 30 ledger).",
+    "Gravitational anomaly: SU(3) factors safe; E6 safe group; global E6 t Hooft anomaly deferred to quantum stage.",
+    "n_g = 3 is the SM-like choice but not fixed by consistency."
+  ]
+}

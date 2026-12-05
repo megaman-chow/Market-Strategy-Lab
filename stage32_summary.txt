@@ -1,0 +1,14 @@
+STAGE 32 - FERMION CONTENT & ANOMALY AUDIT
+====================================================
+Matter: n_g copies of E6 27 (complex, chiral)
+Gauge:  SU(3)^3 = vac0 stabilizer (24 gens, 27-dim rep)
+
+Tr_27(T_a) max            = 2.220e-16
+max |Tr(T{T,T})|        = 7.806e-17
+cubic anomaly free        = True
+nonzero anomaly blocks    = 0
+Yukawa singlets/pair      = 1
+generations               = free n_g (per-generation anomaly-free)
+
+Conclusion: 27-plet matter is fully anomaly-consistent under SU(3)^3.
+See stage32_fermion_audit.json
