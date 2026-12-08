@@ -1,0 +1,10 @@
+STAGE 34 - RG CONSISTENCY
+========================================
+Solved A b = C/(64pi^2): coupling running needed for mu-independence.
+A effectively rank 6 (vacuum invariant vectors nearly degenerate).
+Truncated rank-6 solution: max|dg/dlnmu^2|=0.58 (|beta|<=~1.2),
+max rel residual 4.9e-5 ~ eigenvalue noise floor.
+
+CONCLUSION: scalar-sector mu-sensitivity of Stage 33 can be absorbed
+by moderate coupling running - frozen-coupling artifact, not necessarily
+a physical instability. Gauge/fermion loops still omitted.
