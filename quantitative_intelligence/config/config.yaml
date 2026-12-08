@@ -1,0 +1,59 @@
+"""QI v0.1 configuration.
+
+All values here are research defaults. Nothing in this file authorizes
+production trading behavior.
+"""
+
+data:
+  # Directory containing candles/events/outcomes exports (JSONL or parquet).
+  export_dir: "qi_data/raw"
+  # Directory for processed datasets (parquet + manifest).
+  processed_dir: "qi_data/processed"
+
+features:
+  lookback: 64
+  atr_period: 14
+  volume_period: 20
+  momentum_windows: [3, 10]
+  volume_z_windows: [20, 50]
+  distance_windows: [20, 50]
+  kinematics_span: 5
+  # Passthrough columns must already be causal (confirmed at or before the
+  # bar they describe). Example: hmm_p0..hmm_p9, rsi, ema20, ema50, atr,
+  # vn, vp, an, confirmed structure/SMC diagnostics.
+  passthrough: []
+
+labeling:
+  default_cost_bps: 0.0
+  # Conservative candle-level benchmark: entry at next candle open,
+  # same-candle TP+SL resolves SL-first, expiry exits at close.
+
+models:
+  lgbm:
+    n_estimators: 400
+    learning_rate: 0.03
+    num_leaves: 15
+    min_child_samples: 30
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_lambda: 2.0
+    random_state: 42
+  transformer:
+    d_model: 64
+    n_heads: 4
+    n_layers: 3
+    d_ff: 128
+    dropout: 0.1
+    max_strategies: 16
+    epochs: 40
+    batch_size: 32
+    learning_rate: 0.0002
+    patience: 7
+    return_weight: 0.5
+    cls_weight: 1.0
+
+validation:
+  n_splits: 5
+  embargo_bars: 0
+  minimum_train_events: 100
+  final_holdout_frac: 0.15

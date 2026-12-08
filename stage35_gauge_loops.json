@@ -1,0 +1,561 @@
+{
+  "method": "scalar CW (stage33) + gauge CW (3 polarizations, -5/6)",
+  "caveats": [
+    "ghost/eaten-scalar contributions not separately included",
+    "fermion loops omitted (Yukawa textures unknown)",
+    "gauge masses in kappa*g^2-absorbed units; g scanned {0.5,1,2}",
+    "vac0 has zero gauge contribution (all bosons massless)"
+  ],
+  "results_by_g": {
+    "0.5": {
+      "vac0_ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        10,
+        10,
+        10
+      ],
+      "vac0_min_count": 22,
+      "worst_gap": -6.6359188942938765,
+      "table": [
+        {
+          "mu2": 1e-08,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 13.07345742773434
+        },
+        {
+          "mu2": 2.4088503251586284e-08,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 12.451890246861439
+        },
+        {
+          "mu2": 5.802559889016818e-08,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 11.830323065988495
+        },
+        {
+          "mu2": 1.397749827541058e-07,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 11.208755885115508
+        },
+        {
+          "mu2": 3.366970126562687e-07,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 10.587188704242621
+        },
+        {
+          "mu2": 8.110527084169917e-07,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 9.965621523369663
+        },
+        {
+          "mu2": 1.9537045803910566e-06,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 9.344054342496726
+        },
+        {
+          "mu2": 4.7061819137388896e-06,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 8.722487161623768
+        },
+        {
+          "mu2": 1.1336487833165556e-05,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 8.100919980750838
+        },
+        {
+          "mu2": 2.7307902403077686e-05,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 7.479352799877887
+        },
+        {
+          "mu2": 6.578064958305378e-05,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 6.857785619004957
+        },
+        {
+          "mu2": 0.00015845573913728455,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 6.236218438132013
+        },
+        {
+          "mu2": 0.00038169615874409876,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 5.614651257259062
+        },
+        {
+          "mu2": 0.0009194489161025198,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 4.993084076386133
+        },
+        {
+          "mu2": 0.0022148148205203035,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 4.371516895513178
+        },
+        {
+          "mu2": 0.005335157400576471,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 3.7499497146402447
+        },
+        {
+          "mu2": 0.012851595639151095,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 3.1283825337673115
+        },
+        {
+          "mu2": 0.03095757033417633,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 2.506815352894364
+        },
+        {
+          "mu2": 0.0745721533656016,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 1.8852481720214254
+        },
+        {
+          "mu2": 0.17963315588250856,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 1.2636809911484836
+        },
+        {
+          "mu2": 0.43270938595685043,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 0.6421138102755453
+        },
+        {
+          "mu2": 1.0423321450613496,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 0.020546629402602434
+        },
+        {
+          "mu2": 2.510822126554318,
+          "vac0_rank": 10,
+          "min_vac": 1,
+          "gap_to_runner_up": -2.0056304292909424
+        },
+        {
+          "mu2": 6.048194695965835,
+          "vac0_rank": 10,
+          "min_vac": 1,
+          "gap_to_runner_up": -4.320774661792406
+        },
+        {
+          "mu2": 14.56919576,
+          "vac0_rank": 10,
+          "min_vac": 1,
+          "gap_to_runner_up": -6.6359188942938765
+        }
+      ]
+    },
+    "1.0": {
+      "vac0_ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        10,
+        10,
+        10
+      ],
+      "vac0_min_count": 22,
+      "worst_gap": -7.994423533745884,
+      "table": [
+        {
+          "mu2": 1e-08,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 22.201566850533013
+        },
+        {
+          "mu2": 2.4088503251586284e-08,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 21.147138722519358
+        },
+        {
+          "mu2": 5.802559889016818e-08,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 20.092710594505675
+        },
+        {
+          "mu2": 1.397749827541058e-07,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 19.03828246649195
+        },
+        {
+          "mu2": 3.366970126562687e-07,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 17.98385433847831
+        },
+        {
+          "mu2": 8.110527084169917e-07,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 16.929426210464612
+        },
+        {
+          "mu2": 1.9537045803910566e-06,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 15.874998082450922
+        },
+        {
+          "mu2": 4.7061819137388896e-06,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 14.820569954437232
+        },
+        {
+          "mu2": 1.1336487833165556e-05,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 13.766141826423556
+        },
+        {
+          "mu2": 2.7307902403077686e-05,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 12.71171369840986
+        },
+        {
+          "mu2": 6.578064958305378e-05,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 11.657285570396184
+        },
+        {
+          "mu2": 0.00015845573913728455,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 10.602857442382494
+        },
+        {
+          "mu2": 0.00038169615874409876,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 9.548429314368796
+        },
+        {
+          "mu2": 0.0009194489161025198,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 8.494001186355128
+        },
+        {
+          "mu2": 0.0022148148205203035,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 7.439573058341431
+        },
+        {
+          "mu2": 0.005335157400576471,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 6.385144930327751
+        },
+        {
+          "mu2": 0.012851595639151095,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 5.330716802314072
+        },
+        {
+          "mu2": 0.03095757033417633,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 4.276288674300382
+        },
+        {
+          "mu2": 0.0745721533656016,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 3.221860546286699
+        },
+        {
+          "mu2": 0.17963315588250856,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 2.1674324182730134
+        },
+        {
+          "mu2": 0.43270938595685043,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 1.1130042902593318
+        },
+        {
+          "mu2": 1.0423321450613496,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 0.05778491241186501
+        },
+        {
+          "mu2": 2.510822126554318,
+          "vac0_rank": 10,
+          "min_vac": 1,
+          "gap_to_runner_up": -2.4215461370971116
+        },
+        {
+          "mu2": 6.048194695965835,
+          "vac0_rank": 10,
+          "min_vac": 1,
+          "gap_to_runner_up": -5.207984835421492
+        },
+        {
+          "mu2": 14.56919576,
+          "vac0_rank": 10,
+          "min_vac": 1,
+          "gap_to_runner_up": -7.994423533745884
+        }
+      ]
+    },
+    "2.0": {
+      "vac0_ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        10,
+        10
+      ],
+      "vac0_min_count": 22,
+      "worst_gap": -17.839864039908427,
+      "table": [
+        {
+          "mu2": 1e-08,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 68.39742666884867
+        },
+        {
+          "mu2": 2.4088503251586284e-08,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 65.23557311120271
+        },
+        {
+          "mu2": 5.802559889016818e-08,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 62.07371955355676
+        },
+        {
+          "mu2": 1.397749827541058e-07,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 58.91186599591077
+        },
+        {
+          "mu2": 3.366970126562687e-07,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 55.75001243826482
+        },
+        {
+          "mu2": 8.110527084169917e-07,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 52.58815888061889
+        },
+        {
+          "mu2": 1.9537045803910566e-06,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 49.426305322972915
+        },
+        {
+          "mu2": 4.7061819137388896e-06,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 46.26445176532695
+        },
+        {
+          "mu2": 1.1336487833165556e-05,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 43.10259820768102
+        },
+        {
+          "mu2": 2.7307902403077686e-05,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 39.94074465003503
+        },
+        {
+          "mu2": 6.578064958305378e-05,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 36.778891092389074
+        },
+        {
+          "mu2": 0.00015845573913728455,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 33.61703753474313
+        },
+        {
+          "mu2": 0.00038169615874409876,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 30.455183977097185
+        },
+        {
+          "mu2": 0.0009194489161025198,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 27.293330419451223
+        },
+        {
+          "mu2": 0.0022148148205203035,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 24.13147686180526
+        },
+        {
+          "mu2": 0.005335157400576471,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 20.969623304159317
+        },
+        {
+          "mu2": 0.012851595639151095,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 17.807769746513355
+        },
+        {
+          "mu2": 0.03095757033417633,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 14.645916188867394
+        },
+        {
+          "mu2": 0.0745721533656016,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 11.484062631221438
+        },
+        {
+          "mu2": 0.17963315588250856,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 8.322209073575479
+        },
+        {
+          "mu2": 0.43270938595685043,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 5.160355515929526
+        },
+        {
+          "mu2": 1.0423321450613496,
+          "vac0_rank": 1,
+          "min_vac": 0,
+          "gap_to_runner_up": 1.9985019582835646
+        },
+        {
+          "mu2": 2.510822126554318,
+          "vac0_rank": 2,
+          "min_vac": 9,
+          "gap_to_runner_up": -1.1633515993623895
+        },
+        {
+          "mu2": 6.048194695965835,
+          "vac0_rank": 10,
+          "min_vac": 1,
+          "gap_to_runner_up": -7.512713888417338
+        },
+        {
+          "mu2": 14.56919576,
+          "vac0_rank": 10,
+          "min_vac": 1,
+          "gap_to_runner_up": -17.839864039908427
+        }
+      ]
+    }
+  },
+  "interpretation": "Adding gauge CW (vac0 gets ZERO contribution - all bosons massless) does not change the qualitative picture: vac0 remains minimum for mu^2 <= ~1-1.5, loses to vac1 at mu^2 >= ~2.5. The high-mu collapse is DEEPER with gauge loops (gap -8 vs -6.5 scalar-only) because vac1's 24 massive vectors contribute a large negative shift there. Same frozen-coupling artifact as Stage 33/34 - gauge coupling running (asymptotic freedom direction for SU(3)) would contribute to absorbing this. Physical reading unchanged: vac0 preferred at the natural scale."
+}

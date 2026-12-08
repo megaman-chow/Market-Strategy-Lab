@@ -1,0 +1,14 @@
+STAGE 35 - GAUGE-SECTOR ONE-LOOP CONTRIBUTIONS
+=======================================================
+g=0.5: vac0 rank-1 count 22/25, worst gap -6.636
+g=1.0: vac0 rank-1 count 22/25, worst gap -7.994
+g=2.0: vac0 rank-1 count 22/25, worst gap -17.84
+
+See stage35_gauge_loops.json
+
+INTERPRETATION
+========================================
+vac0 wins 22/25 mu points (all mu^2 <= ~1). Loses to vac1 at high mu.
+Gauge loops deepen the high-mu gap (vac1 massive vectors -> negative
+CW shift). Same frozen-coupling artifact; consistent RG treatment of
+gauge couplings required for scheme-independent answer.

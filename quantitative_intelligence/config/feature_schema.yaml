@@ -1,0 +1,40 @@
+# Feature schema v1.0 — canonical ordered feature list.
+# Order is stable; models and normalization stats depend on it.
+# Passthrough columns are appended after built-ins, sorted by name.
+
+version: "1.0"
+
+built_in:
+  # price dynamics
+  - log_ret
+  - ret_lag_1
+  - mom_3
+  - mom_10
+  # volatility
+  - atr_14
+  - atr_pct
+  - realized_vol_20
+  - range_expansion
+  # kinematics
+  - velocity
+  - acceleration
+  # candle anatomy / SMC delivery proxies
+  - body_ratio
+  - upper_wick_ratio
+  - lower_wick_ratio
+  - fvg_bull_atr
+  - fvg_bear_atr
+  # structure (causal rolling extremes in ATR units)
+  - high_distance_20
+  - low_distance_20
+  - high_distance_50
+  - low_distance_50
+  # volume
+  - volume_z_20
+  - volume_z_50
+  - rel_volume_20
+
+passthrough_prefixes:
+  hmm: "hmm_p"        # hmm_p0..hmm_p9 — causal filtered probabilities only
+  structure: "struct_"
+  smc: "smc_"
