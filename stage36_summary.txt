@@ -23,3 +23,15 @@ CLASSIFICATION
 - numerically verified: mass spectra, CW shifts, rankings
 - conditional on n_g=3 and texture family (not derived)
 - unresolved: true Yukawa structure, RG-improved potential
+
+FINDINGS
+========================================
+vac0 rank-1 in 19/25 mu points for ALL 15 (texture,y) combos.
+Fermion CW slightly HELPS vac0 at natural scale (gap at mu2~1: +0.53
+vs +0.058 scalar+gauge only) because vac0 has the lightest fermion
+spectrum (mean m^4 lowest of all vacua).
+
+HONEST CAVEAT: texture-insensitivity is partly structural - with
+M = y*lambda (x) X_vac the CW sum factorizes, so spectra are similar
+across textures by construction. This tests robustness within the
+factorized ansatz, NOT arbitrary Yukawa structures.
