@@ -1,0 +1,124 @@
+{
+  "lgbm_last": {
+    "n_oos": 349,
+    "all_candidates": {
+      "n": 349,
+      "mean": -0.02932738266156837,
+      "std": 1.154535067484986,
+      "total": -10.23525654888736,
+      "win_rate": 0.3524355300859599,
+      "profit_factor": 0.9449907005275952,
+      "expectancy": -0.02932738266156837,
+      "max_drawdown": 28.473945830712932,
+      "sharpe_per_trade": -0.02540189855424184
+    },
+    "metrics@0.55": {
+      "n": 349,
+      "average_precision": 0.322144584954914,
+      "brier": 0.2112790584034025,
+      "accepted": 8,
+      "acceptance_rate": 0.022922636103151862,
+      "accepted_mean_r": 0.8629537706114088,
+      "accepted_total_r": 6.90363016489127,
+      "win_precision": 0.5,
+      "recall": 0.039603960396039604
+    },
+    "metrics@0.6": {
+      "n": 349,
+      "average_precision": 0.322144584954914,
+      "brier": 0.2112790584034025,
+      "accepted": 5,
+      "acceptance_rate": 0.014326647564469915,
+      "accepted_mean_r": 0.6556034151932609,
+      "accepted_total_r": 3.2780170759663045,
+      "win_precision": 0.4,
+      "recall": 0.019801980198019802
+    }
+  },
+  "lgbm_agg": {
+    "n_oos": 349,
+    "all_candidates": {
+      "n": 349,
+      "mean": -0.02932738266156837,
+      "std": 1.154535067484986,
+      "total": -10.23525654888736,
+      "win_rate": 0.3524355300859599,
+      "profit_factor": 0.9449907005275952,
+      "expectancy": -0.02932738266156837,
+      "max_drawdown": 28.473945830712932,
+      "sharpe_per_trade": -0.02540189855424184
+    },
+    "metrics@0.55": {
+      "n": 349,
+      "average_precision": 0.3090599673017155,
+      "brier": 0.2242784823137635,
+      "accepted": 19,
+      "acceptance_rate": 0.054441260744985676,
+      "accepted_mean_r": 0.10831652885375566,
+      "accepted_total_r": 2.0580140482213576,
+      "win_precision": 0.3157894736842105,
+      "recall": 0.0594059405940594
+    },
+    "metrics@0.6": {
+      "n": 349,
+      "average_precision": 0.3090599673017155,
+      "brier": 0.2242784823137635,
+      "accepted": 13,
+      "acceptance_rate": 0.03724928366762178,
+      "accepted_mean_r": 0.09678309576593848,
+      "accepted_total_r": 1.2581802449572002,
+      "win_precision": 0.38461538461538464,
+      "recall": 0.04950495049504951
+    }
+  },
+  "transformer": {
+    "n_oos": 349,
+    "all_candidates": {
+      "n": 349,
+      "mean": -0.02932738266156837,
+      "std": 1.154535067484986,
+      "total": -10.23525654888736,
+      "win_rate": 0.3524355300859599,
+      "profit_factor": 0.9449907005275952,
+      "expectancy": -0.02932738266156837,
+      "max_drawdown": 28.473945830712932,
+      "sharpe_per_trade": -0.02540189855424184
+    },
+    "metrics@0.55": {
+      "n": 349,
+      "average_precision": 0.37129417924365027,
+      "brier": 0.20459808663550647,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "accepted_mean_r": 0.0,
+      "accepted_total_r": 0.0,
+      "win_precision": 0.0,
+      "recall": 0.0
+    },
+    "metrics@0.6": {
+      "n": 349,
+      "average_precision": 0.37129417924365027,
+      "brier": 0.20459808663550647,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "accepted_mean_r": 0.0,
+      "accepted_total_r": 0.0,
+      "win_precision": 0.0,
+      "recall": 0.0
+    }
+  },
+  "all_candidates": {
+    "n_oos": 349,
+    "all_candidates": {
+      "n": 349,
+      "mean": -0.02932738266156837,
+      "std": 1.154535067484986,
+      "total": -10.23525654888736,
+      "win_rate": 0.3524355300859599,
+      "profit_factor": 0.9449907005275952,
+      "expectancy": -0.02932738266156837,
+      "max_drawdown": 28.473945830712932,
+      "sharpe_per_trade": -0.02540189855424184
+    }
+  }
+}

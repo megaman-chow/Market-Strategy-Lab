@@ -1844,7 +1844,8 @@ class StrategyLabManager {
   //   }
   // }
 
-  async loadCandles(timeframe, limit = 500, startTime = null) {
+  async loadCandles(timeframe, limit = 500, startTime = null,
+                    endTime = null) {
     const allowed = new Set(['5m', '15m', '1h', '4h', '1d']);
 
     if (!allowed.has(timeframe)) {
@@ -1860,6 +1861,10 @@ class StrategyLabManager {
 
     if (startTime !== null && Number.isFinite(Number(startTime))) {
       url.searchParams.set('startTime', String(Number(startTime)));
+    }
+
+    if (endTime !== null && Number.isFinite(Number(endTime))) {
+      url.searchParams.set('endTime', String(Number(endTime)));
     }
 
     const controller = new AbortController();
@@ -1930,6 +1935,51 @@ class StrategyLabManager {
     } finally {
       clearTimeout(timeout);
     }
+  }
+
+  // Page backwards through Binance klines (max 1500 bars/request) until
+  // `targetBars` closed candles are collected or history is exhausted.
+  async loadCandlesDeep(timeframe, targetBars = 10000,
+                        pageSize = 1500) {
+    const target = Math.max(1, Number(targetBars) || 10000);
+    const page = Math.max(1, Math.min(1500, Number(pageSize) || 1500));
+    const all = new Map();
+    let endTime = null;
+    let previousOldest = null;
+    let pages = 0;
+    const maxPages = Math.ceil(target / page) + 5;
+
+    while (all.size < target && pages < maxPages) {
+      const remaining = target - all.size;
+      const batch = await this.loadCandles(
+        timeframe,
+        Math.min(page, remaining),
+        null,
+        endTime
+      );
+
+      if (!batch.length) break;
+
+      for (const candle of batch) {
+        all.set(candle.openTime, candle);
+      }
+
+      const oldest = batch[0].openTime;
+      pages += 1;
+
+      // Stop when a page makes no backward progress or history ends.
+      if (oldest === previousOldest || oldest <= 0) break;
+      previousOldest = oldest;
+
+      if (batch.length === 0) break;
+      endTime = oldest - 1;
+
+      // Small politeness delay between pages.
+      await new Promise((resolve) => setTimeout(resolve, 120));
+    }
+
+    return [...all.values()]
+      .sort((a, b) => a.openTime - b.openTime);
   }
 
   async saveCandle(candle, timeframe) {
@@ -2057,6 +2107,7 @@ class StrategyLabManager {
     structureEngine = 'v3',
     qiExpiryBars = null,
     qiCostBps = 0,
+    historyBars = null,
     outDir = null,
   }) {
     if (!SUPPORTED_TIMEFRAMES.has(timeframe)) {
@@ -2083,7 +2134,10 @@ class StrategyLabManager {
       qiCostBps: Number(qiCostBps) || 0,
     };
 
-    const candles = await this.loadCandles(timeframe, limit);
+    const deepBars = Number(historyBars);
+    const candles = Number.isFinite(deepBars) && deepBars > 1500
+      ? await this.loadCandlesDeep(timeframe, deepBars)
+      : await this.loadCandles(timeframe, limit);
     if (!candles.length) {
       throw new Error('No historical candles available');
     }
@@ -2122,6 +2176,7 @@ class StrategyLabManager {
       files,
       counts: {
         candles: data.candles.length,
+        candlesRequested: Number.isFinite(deepBars) ? deepBars : limit,
         events: data.events.length,
         outcomes: data.outcomes.length,
         trades: model.account.trades.length,
@@ -3027,6 +3082,7 @@ app.post('/api/lab/qi/export', async (req, res) => {
       structureEngine: req.body?.structureEngine || 'v3',
       qiExpiryBars: req.body?.qiExpiryBars ?? null,
       qiCostBps: req.body?.qiCostBps ?? 0,
+      historyBars: req.body?.historyBars ?? null,
       outDir: req.body?.outDir || null,
     });
 
