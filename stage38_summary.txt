@@ -1,0 +1,32 @@
+STAGE 38 - RG-IMPROVED EFFECTIVE POTENTIAL
+=======================================================
+beta (dg/dlnmu^2): M2=+0.551 m1=+0.241 m2=+0.436 l1=+0.380 l2=+0.116 l3=-0.076 l4=+0.046 l5=+0.037
+
+mu2=0.3: vac0 rank 10, min vac 1, gap -3.1139
+mu2=1.0: vac0 rank 1, min vac 0, gap +0.0945
+mu2=3.0: vac0 rank 1, min vac 0, gap +0.4022
+
+See stage38_rg_improved.json
+
+FINDINGS
+========================================
+vac0 ranks: mu2=0.3 -> 10, mu2=1.0 -> 1, mu2=3.0 -> 1
+
+CRITICAL OBSERVATION: at mu2=0.3 the running couplings become extreme
+(l1 -> -0.31) and ALL vacua lose their minima structure - Hessians show
+only 1-6 positive eigenvalues instead of ~600. The old vacuum points are
+no longer stationary minima of the running potential. At mu2=3 couplings
+stay positive-definite and vac0 remains rank 1.
+
+INTERPRETATION
+- Linear running is only self-consistent for small |ln(mu2/mu0^2)|.
+- The benchmark point sits near a structural instability: modest coupling
+  changes destroy the vacuum minima entirely.
+- Vacuum POSITIONS also run with couplings - holding them fixed is only
+  valid infinitesimally; a consistent treatment needs the running vevs.
+- Gauge/fermion RG contributions omitted.
+
+CONCLUSION: RG improvement does NOT rescue a scheme-independent vacuum
+prediction at this truncation. The honest statement remains: vac0 is
+preferred at the benchmark point and survives one-loop corrections at
+the natural scale, but global RG-improved stability is unresolved.
