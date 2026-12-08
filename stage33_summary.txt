@@ -1,0 +1,26 @@
+STAGE 33 - ONE-LOOP VACUUM ENERGY CORRECTIONS
+=======================================================
+Scalar Coleman-Weinberg only (gauge/fermion loops deferred).
+mu^2 scan: 1e-08 .. 14.57 (25 pts)
+vac0 rank across scan: min=1 max=10
+vac0 remains minimum for all mu: False
+worst gap to runner-up: -6.49251
+
+per-vacuum shift range (raw units):
+  vac0: [-13.55, 85.49]  n_pos=596
+  vac1: [-20.07, 133.8]  n_pos=583
+  vac2: [-15.31, 97.96]  n_pos=578
+  vac3: [-17.56, 114.5]  n_pos=576
+  vac4: [-17.31, 112.6]  n_pos=577
+  vac5: [-18.08, 118.5]  n_pos=574
+  vac6: [-17.91, 117.2]  n_pos=650
+  vac7: [-17.65, 115.2]  n_pos=573
+  vac8: [-16.94, 109.9]  n_pos=573
+  vac9: [-16.68, 107.9]  n_pos=576
+
+INTERPRETATION
+========================================
+vac0 survives one-loop corrections for mu^2 <= ~1.5 (covers natural scalar
+scale ~1.3, margin thin ~0.36). At mu^2 >= ~2.5 vac1 wins; vac0 -> rank 10.
+Ordering is mu-sensitive with frozen couplings - consistent RG treatment
+of V4 parameters required for a scheme-independent answer.
