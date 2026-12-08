@@ -1,0 +1,29 @@
+STAGE 37 - DERIVED ONE-LOOP BETA FUNCTIONS
+=======================================================
+System: sum_a beta_a I_a(phi) = Tr H(phi)^2/(64 pi^2)
+(potential-RG / CW scheme; beta_a = dg_a/d ln mu^2)
+
+VACUA ONLY (10 eqs): effective rank 6, max rel resid 4.9e-05
+VACUA+8 RANDOM (18 eqs): FULL RANK 8, max rel resid 3.4e-04
+
+Derived betas (vacua+random, dg/dlnmu^2):
+  M2: +0.5507
+  m1: +0.2411
+  m2: +0.4356
+  l1: +0.3796
+  l2: +0.1156
+  l3: -0.0759
+  l4: +0.0462
+  l5: +0.0373
+
+INTERPRETATION
+========================================
+Tr[H(phi)^2] lies in the 8-invariant E6 span to ~3e-4 at GENERIC
+field points, not just vacua -> the quartic truncation is
+approximately RG-closed at one loop (scalar sector). Residual is
+consistent with numerical Hessian precision and/or small leakage
+into invariants outside the basis (completeness unverified).
+
+CAVEATS: CW scheme (MS-bar may differ); scalar sector only;
+gauge/fermion beta contributions omitted; invariant completeness
+of {I2,I3a,I3b,I4a-e} not proven.
