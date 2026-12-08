@@ -24,6 +24,15 @@ const { MarketStructureEngine: MarketStructureEngineV3 } = require('./market_str
 
 const { LabMarketBridge } = require('./lab_market_bridge');
 
+const fs = require('fs');
+const path = require('path');
+
+const {
+  normalizeQICandidate,
+  QIEventRecorder,
+  QI_DEFAULT_EXPIRY_BARS,
+} = require('./quantitative_intelligence_bridge');
+
 // ============================================================
 // CONFIGURATION
 // ============================================================
@@ -326,6 +335,10 @@ class StrategyLabModel {
       ready: false,
       reason: 'not started',
     };
+
+    // QI Track A: observational candidate/outcome recorder. Never
+    // influences trading decisions.
+    this.qiRecorder = new QIEventRecorder({ symbol: 'BTCUSDT' });
   }
 
   // ----------------------------------------------------------
@@ -352,6 +365,7 @@ class StrategyLabModel {
       this.processCandle(i, false);
     }
 
+    this._finalizeQIPositions();
     this.calculatePerformance();
 
     return this.performance;
@@ -510,6 +524,11 @@ class StrategyLabModel {
         entryIdx: idx,
         entryTime: c.t,
         isLive,
+        // QI observational fields (do not affect exit logic)
+        eventId: sig.qiEventId || null,
+        initialSl: sig.sl,
+        mfe: 0,
+        mae: 0,
       };
 
       this.account.pending = null;
@@ -533,6 +552,15 @@ class StrategyLabModel {
 
     const position = this.account.open;
     const { dir, entry, size, tp } = position;
+
+    // QI excursion tracking (observational; does not affect exits)
+    if (dir === 'bullish') {
+      position.mfe = Math.max(position.mfe || 0, c.high - entry);
+      position.mae = Math.max(position.mae || 0, entry - c.low);
+    } else {
+      position.mfe = Math.max(position.mfe || 0, entry - c.low);
+      position.mae = Math.max(position.mae || 0, c.high - entry);
+    }
 
     let hitTP = false;
     let hitSL = false;
@@ -623,10 +651,42 @@ class StrategyLabModel {
       ),
       hit: hitTP ? 'TP' : 'SL',
       isLive: Boolean(isLive),
+      // QI observational fields
+      eventId: position.eventId || null,
+      mfe: position.mfe || 0,
+      mae: position.mae || 0,
+      initialSl: position.initialSl ?? position.sl,
+      entryIdx: position.entryIdx,
     };
 
     this.account.trades.push(trade);
     this.account.open = null;
+
+    // QI: record the actual execution outcome for this candidate.
+    if (position.eventId) {
+      const risk = Math.max(
+        1e-9,
+        Math.abs(entry - (position.initialSl ?? position.sl))
+      );
+      const dirSign = dir === 'bullish' ? 1 : -1;
+
+      this.qiRecorder.recordOutcome({
+        event_id: position.eventId,
+        entry_time: trade.entryTime,
+        entry_price: entry,
+        exit_time: trade.exitTime,
+        exit_price: exitPrice,
+        exit_reason: hitTP ? 'TP_FIRST' : 'SL_FIRST',
+        hit: hitTP ? 'TP' : 'SL',
+        gross_return_r: ((exitPrice - entry) * dirSign) / risk,
+        mfe_r: (position.mfe || 0) / risk,
+        mae_r: (position.mae || 0) / risk,
+        holding_bars: idx - position.entryIdx,
+        pnl,
+        result: trade.result,
+        is_live: Boolean(isLive),
+      });
+    }
 
     if (isLive) {
       this.saveTrade(trade).catch((error) => {
@@ -990,6 +1050,142 @@ class StrategyLabModel {
         atr: a,
       };
     });
+
+    this._emitQIEvents();
+  }
+
+  // ----------------------------------------------------------
+  // QI TRACK A — CANDIDATE EVENT EMISSION
+  //
+  // Observational only. Every candidate the strategy generates is
+  // normalized into the QI event contract, including candidates the
+  // execution simulator later vetoes (busy account, no fill). This
+  // never changes whether a setup is accepted.
+  // ----------------------------------------------------------
+
+  _emitQIEvents() {
+    for (const s of this.signals) {
+      const c = this.candles[s.i];
+      if (!c) continue;
+
+      try {
+        const event = normalizeQICandidate({
+          eventId: `qi_${this.id}_${s.i}_${s.direction === 'bullish' ? 'L' : 'S'}`,
+          timestamp: c.t instanceof Date ? c.t : new Date(c.openTime),
+          symbol: 'BTCUSDT',
+          timeframe: this.config.timeframe,
+          eventBarIdx: s.i,
+          strategyId: this.config.strategy,
+          side: s.direction,
+          entryPrice: c.close,
+          stopPrice: s.sl,
+          targetPrice: s.tp,
+          expiryBars: safeNumber(this.config.qiExpiryBars, QI_DEFAULT_EXPIRY_BARS),
+          totalCostBps: safeNumber(this.config.qiCostBps, 0),
+          strategyDiagnostics: {
+            configId: this.id,
+            modelName: this.config.name || this.id,
+            invertLogic: Boolean(this.config.invertLogic),
+            tpDistance: this.config.tpDistance ?? null,
+            structureEngine: this.config.structureEngine || null,
+            enableStructures: Boolean(this.config.enableStructures),
+            v4Score: s.v4Score ?? null,
+            confidence: s.confidence ?? null,
+          },
+          structure: s.structure && typeof s.structure === 'object' ? s.structure : {},
+          smc: s.smc && typeof s.smc === 'object' ? s.smc : {},
+        });
+
+        s.qiEventId = event.event_id;
+        this.qiRecorder.recordEvent(event);
+      } catch (error) {
+        // QI export must never break signal detection or trading.
+        console.warn('[QI] Candidate normalization failed:', error.message);
+      }
+    }
+  }
+
+  _finalizeQIPositions() {
+    const last = this.candles[this.candles.length - 1];
+    const pos = this.account.open;
+
+    if (pos && pos.eventId && last) {
+      const risk = Math.max(
+        1e-9,
+        Math.abs(pos.entry - (pos.initialSl ?? pos.sl))
+      );
+      const dirSign = pos.dir === 'bullish' ? 1 : -1;
+
+      this.qiRecorder.recordOutcome({
+        event_id: pos.eventId,
+        entry_time: pos.entryTime instanceof Date
+          ? pos.entryTime.getTime()
+          : candleOpenTime({ t: pos.entryTime }),
+        entry_price: pos.entry,
+        exit_time: last.openTime,
+        exit_price: last.close,
+        exit_reason: 'OPEN',
+        status: 'OPEN',
+        gross_return_r: ((last.close - pos.entry) * dirSign) / risk,
+        mfe_r: (pos.mfe || 0) / risk,
+        mae_r: (pos.mae || 0) / risk,
+        holding_bars: this.candles.length - 1 - pos.entryIdx,
+        is_live: false,
+      });
+    }
+
+    const pending = this.account.pending;
+    if (pending && pending.qiEventId) {
+      this.qiRecorder.recordOutcome({
+        event_id: pending.qiEventId,
+        entry_price: null,
+        exit_price: null,
+        exit_reason: 'UNFILLED',
+        status: 'UNFILLED',
+      });
+    }
+  }
+
+  // ----------------------------------------------------------
+  // QI DATA EXPORT
+  // ----------------------------------------------------------
+
+  exportQIData() {
+    const indicatorKeys = [
+      'atr', 'ema20', 'ema50', 'rsi', 'volma',
+      'vel', 'vn', 'acc', 'an', 'vp',
+    ];
+
+    const candles = this.candles.map((c) => {
+      const row = {
+        timestamp: (c.t instanceof Date ? c.t : new Date(c.openTime))
+          .toISOString(),
+        openTime: c.openTime,
+        closeTime: c.closeTime ?? null,
+        open: c.open,
+        high: c.high,
+        low: c.low,
+        close: c.close,
+        volume: c.volume,
+      };
+      for (const key of indicatorKeys) {
+        const v = c[key];
+        if (v != null && Number.isFinite(Number(v))) {
+          row[key] = Number(v);
+        }
+      }
+      return row;
+    });
+
+    return {
+      symbol: 'BTCUSDT',
+      timeframe: this.config.timeframe,
+      strategy: this.config.strategy,
+      configId: this.id,
+      candles,
+      events: this.qiRecorder.events(),
+      outcomes: this.qiRecorder.outcomes(),
+    };
   }
 
   // ----------------------------------------------------------
@@ -1838,6 +2034,99 @@ class StrategyLabManager {
       liveSession: this.liveSession,
       modelCount: models.length,
       models,
+    };
+  }
+
+  // ----------------------------------------------------------
+  // QI EXPORT (Track A)
+  //
+  // Runs a fresh observational backtest for one strategy config and
+  // writes candles/events/outcomes JSONL for the Python pipeline.
+  // Does not touch live models or trading state.
+  // ----------------------------------------------------------
+
+  async exportQI({
+    timeframe,
+    strategy = 'v1',
+    invertLogic = false,
+    tpDistance = 50,
+    limit = 1500,
+    enableStructures = false,
+    enabledStructures = null,
+    structureLookback = 20,
+    structureEngine = 'v3',
+    qiExpiryBars = null,
+    qiCostBps = 0,
+    outDir = null,
+  }) {
+    if (!SUPPORTED_TIMEFRAMES.has(timeframe)) {
+      throw new Error('Unsupported timeframe');
+    }
+    if (!SUPPORTED_STRATEGIES.has(strategy)) {
+      throw new Error('Strategy must be v1, v2, or v4');
+    }
+
+    const config = {
+      id: `qi_${strategy}_${timeframe}_${invertLogic ? 'INV' : 'NORM'}_TP${tpDistance}`,
+      name: `QI_${strategy.toUpperCase()}_${timeframe}`,
+      timeframe,
+      strategy,
+      invertLogic: Boolean(invertLogic),
+      tpDistance: Number(tpDistance) || 50,
+      enableStructures: Boolean(enableStructures),
+      enabledStructures: enabledStructures
+        ? JSON.stringify(enabledStructures)
+        : null,
+      structureLookback: Number(structureLookback) || 20,
+      structureEngine: structureEngine || 'v3',
+      qiExpiryBars: qiExpiryBars == null ? undefined : Number(qiExpiryBars),
+      qiCostBps: Number(qiCostBps) || 0,
+    };
+
+    const candles = await this.loadCandles(timeframe, limit);
+    if (!candles.length) {
+      throw new Error('No historical candles available');
+    }
+
+    const model = new StrategyLabModel(config);
+    model.backtest(candles);
+    const data = model.exportQIData();
+
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+    const dir = outDir || path.join(
+      __dirname, 'qi_data', 'raw',
+      `${strategy}_${timeframe}_${stamp}`
+    );
+    fs.mkdirSync(dir, { recursive: true });
+
+    const writeJsonl = (name, rows) => {
+      const file = path.join(dir, name);
+      fs.writeFileSync(
+        file,
+        rows.map((r) => JSON.stringify(r)).join('\n') +
+          (rows.length ? '\n' : ''),
+        'utf8'
+      );
+      return file;
+    };
+
+    const files = {
+      candles: writeJsonl('candles.jsonl', data.candles),
+      events: writeJsonl('events.jsonl', data.events),
+      outcomes: writeJsonl('outcomes.jsonl', data.outcomes),
+    };
+
+    return {
+      success: true,
+      dir,
+      files,
+      counts: {
+        candles: data.candles.length,
+        events: data.events.length,
+        outcomes: data.outcomes.length,
+        trades: model.account.trades.length,
+      },
+      config,
     };
   }
 
@@ -2719,6 +3008,38 @@ app.post('/api/lab/live/stop', (req, res) => {
 });
 
 // ============================================================
+// QI EXPORT API (Track A — observational research data)
+// ============================================================
+
+app.post('/api/lab/qi/export', async (req, res) => {
+  try {
+    const result = await labManager.exportQI({
+      timeframe: String(req.body?.timeframe || ''),
+      strategy: req.body?.strategy
+        ? String(req.body.strategy).toLowerCase()
+        : 'v1',
+      invertLogic: Boolean(req.body?.invertLogic),
+      tpDistance: req.body?.tpDistance ?? 50,
+      limit: req.body?.limit ?? 1500,
+      enableStructures: Boolean(req.body?.enableStructures),
+      enabledStructures: req.body?.enabledStructures || null,
+      structureLookback: req.body?.structureLookback ?? 20,
+      structureEngine: req.body?.structureEngine || 'v3',
+      qiExpiryBars: req.body?.qiExpiryBars ?? null,
+      qiCostBps: req.body?.qiCostBps ?? 0,
+      outDir: req.body?.outDir || null,
+    });
+
+    res.json(result);
+  } catch (error) {
+    res.status(400).json({
+      success: false,
+      error: error.message,
+    });
+  }
+});
+
+// ============================================================
 // MODEL DETAILS API
 // ============================================================
 
@@ -2830,3 +3151,12 @@ startup().catch((error) => {
   console.error('[Lab Startup] Failed:', error);
   process.exitCode = 1;
 });
+
+// Exported for tests and tooling; requiring this file still starts the
+// lab server via startup() above (lab_server.js depends on that).
+module.exports = {
+  StrategyLabModel,
+  StrategyLabManager,
+  labManager,
+  normalizeCandle,
+};

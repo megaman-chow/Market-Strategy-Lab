@@ -1,0 +1,7 @@
+{
+  "formula": "DV_f = -(4/64pi^2) Tr[(Mf^dag Mf)^2 (ln(Mf^dag Mf/mu^2)-3/2)]",
+  "implementation": "singular values of M = y*lambda (x) X_vac; equivalent to eigenvalues of Mf^dag Mf",
+  "dof_convention": "4 real dof per Dirac singular value; Weyl variant would use factor 2",
+  "zero_mode_handling": "m^2 < 1e-14 excluded (massless modes give no CW)",
+  "mass_spectra_file": "stage36_fermion_mass_matrices.npz"
+}

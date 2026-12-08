@@ -1,0 +1,10 @@
+{
+  "stage34_warning_preserved": "fitted betas NOT reused; only structure noted",
+  "fermion_rg_contributions_needed": [
+    "Yukawa beta functions for lambda_ij (n_g^2 couplings)",
+    "fermion contribution to scalar anomalous dimensions / vacuum energy",
+    "Tr(Mf^dag Mf) terms enter dV/dlnmu^2 with coefficient per vacuum"
+  ],
+  "per_vacuum_Cf": {},
+  "note": "C_f coefficient = sum m_f^4 per vacuum per texture - computable from stage36_fermion_mass_matrices.npz if needed"
+}

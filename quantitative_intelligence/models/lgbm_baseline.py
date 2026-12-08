@@ -23,7 +23,7 @@ def _sequence_stats(X: np.ndarray) -> np.ndarray:
 
 def make_design_matrix(data: dict, indices, mode: str = "last",
                        ctx_weight: bool = True):
-    X = data["X"]
+    X = data["X"][indices]
     if mode == "last":
         base = X[:, -1, :]
     elif mode == "agg":
@@ -39,7 +39,7 @@ def make_design_matrix(data: dict, indices, mode: str = "last",
         parts.append(ctx.astype(np.float32))
 
     # Categorical-ish strategy/side as numeric codes.
-    strat = data["strategy"]
+    strat = data.get("strategy", data.get("strategy_id"))
     if isinstance(strat[0], str):
         vocab = data.get("strategy_vocab", sorted(set(strat.tolist())))
         lut = {s: i for i, s in enumerate(vocab)}

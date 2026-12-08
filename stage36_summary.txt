@@ -1,0 +1,25 @@
+STAGE 36 - FERMION ONE-LOOP VACUUM STABILITY
+=======================================================
+n_g=3 Dirac 27-plets (provisional). 5 Yukawa textures x y in [0.5, 1.0, 2.0].
+
+vac0 rank-1 count per combo (of 25 mu points):
+  T1_diagonal_y0.5             19
+  T1_diagonal_y1.0             19
+  T1_diagonal_y2.0             19
+  T2_hierarchical_y0.5         19
+  T2_hierarchical_y1.0         19
+  T2_hierarchical_y2.0         19
+  T3_texture_zeros_y0.5        19
+  T3_texture_zeros_y1.0        19
+  T3_texture_zeros_y2.0        19
+  T4_mixing_y0.5               19
+  T4_mixing_y1.0               19
+  T4_mixing_y2.0               19
+  T5_perturbed_hier_y0.5       19
+  T5_perturbed_hier_y1.0       19
+  T5_perturbed_hier_y2.0       19
+
+CLASSIFICATION
+- numerically verified: mass spectra, CW shifts, rankings
+- conditional on n_g=3 and texture family (not derived)
+- unresolved: true Yukawa structure, RG-improved potential

@@ -45,14 +45,19 @@ def side_to_index(side):
 
 
 def normalize_timestamp(series):
-    """Accept datetime64, ISO strings, or epoch ms/ns and return datetime64[ns, UTC-naive]."""
+    """Accept datetime64 (naive or tz-aware), ISO strings, or epoch ms/ns
+    and return naive datetime64[ns] (UTC)."""
     s = pd.Series(series)
-    if np.issubdtype(s.dtype, np.datetime64):
-        return pd.to_datetime(s)
+    if pd.api.types.is_datetime64_any_dtype(s):
+        dt = pd.to_datetime(s)
+        if getattr(dt.dt, "tz", None) is not None:
+            dt = dt.dt.tz_convert("UTC").dt.tz_localize(None)
+        return dt
     numeric = pd.to_numeric(s, errors="coerce")
-    if numeric.notna().all() and (numeric > 1e12).all():
+    if len(numeric) and numeric.notna().all() and (numeric > 1e12).all():
         return pd.to_datetime(numeric, unit="ms")
-    return pd.to_datetime(s, errors="coerce", utc=False)
+    dt = pd.to_datetime(s, errors="coerce", utc=True)
+    return dt.dt.tz_localize(None)
 
 
 def require_columns(df, required, name):

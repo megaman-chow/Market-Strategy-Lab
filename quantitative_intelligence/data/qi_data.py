@@ -292,10 +292,11 @@ def build_event_sequences(feature_df: pd.DataFrame,
 
     if labels is not None:
         lab = labels.set_index("event_id")
-        aligned = ev_kept["event_id"].map(lab.index)
+        label_df = lab.reindex(ev_kept["event_id"].to_numpy())
         label_cols = [c for c in lab.columns]
-        label_df = lab.loc[aligned].reset_index(drop=True)
+        label_df = label_df.reset_index(drop=True)
         for col in label_cols:
-            out[f"label_{col}"] = label_df[col].to_numpy()
+            key = col if col.startswith("label_") else f"label_{col}"
+            out[key] = label_df[col].to_numpy()
 
     return out

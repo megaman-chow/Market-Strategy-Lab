@@ -1,0 +1,38 @@
+{
+  "dataset_kind": "QI_v0.1",
+  "feature_version": "1.0",
+  "lookback": 32,
+  "cost_bps": 0.0,
+  "passthrough": [
+    "atr",
+    "ema20",
+    "ema50",
+    "rsi",
+    "volma",
+    "vn",
+    "vp",
+    "an"
+  ],
+  "n_candles": 400,
+  "n_events": 12,
+  "n_sequences": 11,
+  "created_utc": "2026-12-08T17:53:53.015451+00:00",
+  "tables": {
+    "candles.parquet": {
+      "rows": 400,
+      "sha256": "553219114ea5cce572b212f265ee40077c7ab7113c7e555cd9980922f8bfaf77"
+    },
+    "events.parquet": {
+      "rows": 11,
+      "sha256": "1c7c2c8d4b76ad3d96b1f378974bbc85c63fe2444e579b7eed5a9474f67b951f"
+    },
+    "outcomes.parquet": {
+      "rows": 9,
+      "sha256": "fbdfd0465fac32a1d28ddeeaa5667904e85187db9db39de78a3e44801d94036b"
+    },
+    "labels.parquet": {
+      "rows": 12,
+      "sha256": "5c26b274a6cb2a0d33ae9f40160de544c4fc374044920eb6e287827f8411acb9"
+    }
+  }
+}

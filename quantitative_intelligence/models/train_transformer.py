@@ -39,7 +39,7 @@ def train_transformer(data, train_idx, validation_idx,
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     X = data["X"].astype(np.float32)
-    strategy_raw = data["strategy"]
+    strategy_raw = data.get("strategy", data.get("strategy_id"))
     side = np.asarray(data["side"], dtype=np.int64)
     y_tp = np.asarray(data["label_y_tp"], dtype=np.float32)
     y_ret = np.asarray(data["label_net_return_r"], dtype=np.float32)
