@@ -1,0 +1,29 @@
+[data] v1_5m_deep: 948 sequences (hybrid labels)
+[data] v2_5m_deep: 2005 sequences (hybrid labels)
+[data] v1_15m_deep: 1012 sequences (hybrid labels)
+[data] v2_15m_deep: 2050 sequences (hybrid labels)
+[data] pooled sequences: 6015
+[split] v1_5m_deep: 5 splits
+C:\Users\ojoch\anaconda3\Lib\site-packages\joblib\externals\loky\backend\context.py:136: UserWarning: Could not find the number of physical cores for the following reason:
+[WinError 2] The system cannot find the file specified
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "C:\Users\ojoch\anaconda3\Lib\site-packages\joblib\externals\loky\backend\context.py", line 257, in _count_physical_cores
+    cpu_info = subprocess.run(
+               ^^^^^^^^^^^^^^^
+  File "C:\Users\ojoch\anaconda3\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ojoch\anaconda3\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Users\ojoch\anaconda3\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[split] v2_5m_deep: 5 splits
+[split] v1_15m_deep: 5 splits
+[split] v2_15m_deep: 5 splits
+[result] lgbm_last: n=5011 accepted=244 meanR=-0.313 totR=-76.31
+[result] lgbm_agg: n=5011 accepted=156 meanR=-0.140 totR=-21.87
+[result] transformer: n=5011 accepted=0 meanR=0.000 totR=0.00
+[result] all_candidates: n=5011
+[done] wrote qi_data\experiments\QI-0004

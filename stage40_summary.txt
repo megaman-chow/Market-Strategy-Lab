@@ -1,0 +1,105 @@
+STAGE 40 - UPWARD RG VACUUM TRACKING
+==================================================
+g(mu)=g0+beta ln(mu2); Newton continuation per branch.
+
+mu2=1.0:
+  vac0: V=-5.0358 dE0=0.0 nneg=0 minpos=0.4233624935797407 n_it=0
+  vac1: V=-5.0079 dE0=0.02790882233195724 nneg=0 minpos=0.2255376306435472 n_it=0
+  vac2: V=-4.9881 dE0=0.047707474359170554 nneg=0 minpos=0.0702067575086262 n_it=0
+  vac3: V=-4.9759 dE0=0.05995567382486211 nneg=0 minpos=0.027353155716229757 n_it=0
+  vac4: V=-4.9729 dE0=0.06291411455238638 nneg=0 minpos=0.03287909751994597 n_it=0
+  vac5: V=-4.9669 dE0=0.06892527691582995 nneg=0 minpos=0.029578413897440488 n_it=0
+  vac6: V=-4.9669 dE0=0.06896204070860001 nneg=0 minpos=0.008899789074240314 n_it=0
+  vac7: V=-4.9657 dE0=0.07018183307394654 nneg=0 minpos=0.02325540305984958 n_it=0
+  vac8: V=-4.9578 dE0=0.07800401076493735 nneg=0 minpos=0.01763816348685099 n_it=0
+  vac9: V=-4.9603 dE0=0.07553117116697372 nneg=0 minpos=0.08000203850007424 n_it=0
+
+mu2=1.6:
+  vac0: V=-3.4145 dE0=0.0 nneg=0 minpos=0.2702620775240238 n_it=4
+  vac1: V=-2.7509 dE0=0.6636001995686178 nneg=33 minpos=0.6470503120044879 n_it=7
+  vac2: V=-3.4145 dE0=7.549516567451064e-15 nneg=0 minpos=0.27026208179272293 n_it=8
+  vac3: V=-2.9977 dE0=0.4168586024354983 nneg=19 minpos=0.04204811423682031 n_it=7
+  vac4: V=-3.0340 dE0=0.3805000137536947 nneg=16 minpos=0.1462920534400114 n_it=6
+  vac5: V=-2.9843 dE0=0.43023169885275303 nneg=24 minpos=0.014954209848999632 n_it=9
+  vac6: V=-2.9855 dE0=0.429036555749823 nneg=21 minpos=0.046852817776753625 n_it=9
+  vac7: V=-2.9944 dE0=0.4201121537339154 nneg=19 minpos=0.06046755272052594 n_it=11
+  vac8: V=-3.4145 dE0=4.884981308350689e-15 nneg=0 minpos=0.2702620766773233 n_it=11
+  vac9: FAILED grad=7.27e-01
+
+mu2=2.5:
+  vac0: V=-2.5035 dE0=0.0 nneg=8 minpos=0.9153417813419725 n_it=4
+  vac1: V=-1.7050 dE0=0.7985111265074207 nneg=33 minpos=0.6933496409345722 n_it=7
+  vac2: V=-2.5035 dE0=1.7763568394002505e-15 nneg=8 minpos=0.915341781332272 n_it=4
+  vac3: V=-2.0319 dE0=0.4715672220972631 nneg=21 minpos=0.06282636909956953 n_it=9
+  vac4: V=-2.0882 dE0=0.41525720759140095 nneg=16 minpos=0.15275101294990368 n_it=6
+  vac5: V=-2.0500 dE0=0.453519883002953 nneg=14 minpos=0.05893401453037213 n_it=8
+  vac6: V=-2.0500 dE0=0.45351988300295387 nneg=14 minpos=0.05893401553598791 n_it=9
+  vac7: V=-2.0500 dE0=0.4535198830029521 nneg=14 minpos=0.058934015003917165 n_it=23
+  vac8: V=-2.5035 dE0=4.440892098500626e-15 nneg=8 minpos=0.9153417813417936 n_it=4
+
+mu2=4.0:
+  vac0: V=-1.8606 dE0=0.0 nneg=8 minpos=1.0852411503836221 n_it=4
+  vac1: V=-1.0541 dE0=0.8065279166203505 nneg=33 minpos=0.7225907648325766 n_it=4
+  vac2: V=-1.8606 dE0=0.0 nneg=8 minpos=1.0852411503835382 n_it=4
+  vac3: V=-1.3969 dE0=0.4637880800580474 nneg=21 minpos=0.20940034330311513 n_it=6
+  vac4: V=-1.5108 dE0=0.349865851527591 nneg=0 minpos=0.25502899550592656 n_it=12
+  vac5: V=-1.4433 dE0=0.417356465393119 nneg=14 minpos=0.0893624606123531 n_it=9
+  vac6: V=-1.4433 dE0=0.417356465393119 nneg=14 minpos=0.08936246061235151 n_it=9
+  vac7: V=-1.4433 dE0=0.4173564653931183 nneg=14 minpos=0.08936246061235348 n_it=9
+  vac8: V=-1.8606 dE0=1.9984014443252818e-15 nneg=8 minpos=1.0852411503835355 n_it=4
+
+mu2=6.3:
+  vac0: V=-1.4130 dE0=0.0 nneg=8 minpos=1.223208094479301 n_it=4
+  vac1: V=-0.6475 dE0=0.7654948014062191 nneg=33 minpos=0.7398335881194413 n_it=4
+  vac2: V=-1.4130 dE0=-8.881784197001252e-16 nneg=8 minpos=1.2232080944792736 n_it=4
+  vac3: V=-1.0436 dE0=0.3693607835909769 nneg=24 minpos=0.5349849420080638 n_it=7
+  vac4: V=-1.1162 dE0=0.2968047436418644 nneg=0 minpos=0.1611609135729058 n_it=4
+  vac5: V=-1.0986 dE0=0.3143929183380758 nneg=2 minpos=0.14994309818622997 n_it=7
+  vac6: V=-1.0986 dE0=0.31439291833807625 nneg=2 minpos=0.14994309818623006 n_it=7
+  vac7: V=-1.0986 dE0=0.31439291833807625 nneg=2 minpos=0.14994309818622825 n_it=7
+  vac8: V=-1.4130 dE0=4.440892098500626e-16 nneg=8 minpos=1.2232080944791908 n_it=4
+
+mu2=10.0:
+  vac0: V=-1.0661 dE0=0.0 nneg=8 minpos=1.3441813525061452 n_it=4
+  vac1: V=-0.3637 dE0=0.7023804317702829 nneg=33 minpos=0.7452285392452 n_it=4
+  vac2: V=-1.0661 dE0=-3.3306690738754696e-15 nneg=8 minpos=1.3441813525061215 n_it=4
+  vac3: V=-0.7246 dE0=0.34144993369106447 nneg=24 minpos=0.581575902968943 n_it=4
+  vac4: V=-0.8102 dE0=0.25590071223174216 nneg=6 minpos=0.4795557049928357 n_it=4
+  vac5: V=-0.8301 dE0=0.2359697441043107 nneg=2 minpos=0.31845620138018704 n_it=4
+  vac6: V=-0.8301 dE0=0.23596974410431204 nneg=2 minpos=0.318456201380186 n_it=4
+  vac7: V=-0.8301 dE0=0.2359697441043116 nneg=2 minpos=0.31845620138018 n_it=4
+  vac8: V=-1.0661 dE0=-4.218847493575595e-15 nneg=8 minpos=1.3441813525061175 n_it=4
+
+
+RESULTS (exact Hessian diagnostics)
+===================================
+mu2=1.0: all 10 true minima, vac0 lowest.
+mu2=1.6: vac0/2/8 degenerate-merged (nneg=0, lowest V). Others saddles.
+mu2=2.5: vac0/2/8 develop nneg=8 -> become saddles despite lowest V.
+mu2=4.0: vac0/2/8 still nneg=8; vac4 is the ONLY nneg=0 minimum.
+mu2=6.3: vac4 nneg=0; vac5/6/7 nneg=2; vac0 group nneg=8.
+mu2=10:  vac4 nneg=6; vac5/6/7 nneg=2; vac0 group nneg=8.
+Branch deaths: vac9 fails at mu2=1.6; vac3 nneg=19->24 persists as saddle.
+
+KEY FINDINGS
+============
+1. UPWARD flow MERGES branches: vac0, vac2, vac8 converge to the same
+   degenerate minimum (identical V AND identical spectra, distinct
+   phi points -> same E6 orbit) by mu2~1.6. Similarly vac5/6/7 merge.
+   10 branches -> ~4-5 distinct orbits under upward RG.
+2. vac0's merged branch stays ENERGY-lowest at every upward scale but
+   loses STABILITY at mu2~2 (nneg=8) - lowest saddle, not vacuum.
+3. vac4's branch is the most stable survivor upward (nneg=0 through
+   mu2~6) but never the lowest energy.
+4. COMBINED with stage39 (downward): stable minima exist only in a
+   NARROW RG WINDOW around the benchmark point. Both directions
+   destroy the vacuum structure - the benchmark couplings sit near a
+   critical surface in coupling space.
+
+INTERPRETATION
+==============
+The E6-invariant quartic truncation supports a stable vacuum
+landscape ONLY near the benchmark couplings. This is either (a) a
+fine-tuned benchmark, or (b) evidence that omitted sectors
+(gauge/fermion loops, two-loop running, additional invariants)
+are needed to stabilize the landscape over a wider RG range.
