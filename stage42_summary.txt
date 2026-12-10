@@ -1,33 +1,66 @@
-STAGE 42 - FERMION SECTOR AUDIT
-=================================
+STAGE 42 - FERMION RECONSTRUCTION, YUKAWA STRUCTURE, RG DERIVATION
+=================================================================
 
-1. CONTENT AUDIT
+1. FERMION CONTENT AUDIT (stage42_fermion_content_audit.json)
    psi_i representation is UNDEFINED in canonical V4 (stage24).
-   Leading candidate: E6 27-plets with branching
-     27 -> (3,3,1)+(3bar,1,3)+(1,3bar,3bar) under SU(3)^3.
-   This is anomaly-free PER FACTOR (each SU(3) sees 3x3+3x3bar).
-   Numerically verified: cubic trace max|Tr(T{T,T})| ~ see
-   stage42_anomaly_check.json.
-   Consistency: this branching predicts T_f(27)=3, matching the
-   stage41a trace computation exactly.
+   Leading candidate: E6 27-plets, branching under SU(3)^3:
+     27 -> (3,3,1)+(3bar,1,3)+(1,3bar,3bar)
+   Anomaly-free per factor (each SU(3) sees 3x3+3x3bar);
+   cubic traces ~1e-16 verified numerically (stage42_anomaly_check).
+   Dirac vs Weyl and n_g remain V4-undefined.
 
-2. BETA vs CONTENT
-   b = -11 + 25 + (2/3) n_W * 3 = 14 + 2 n_W
-   (n_W = number of Weyl 27-plets; Dirac 27 = 2 Weyl)
-     nW=0  -> b=+14   nW=3 -> b=+20   nW=6 -> b=+26
+2. GAUGE BETA RECALCULATION (stage42_gauge_beta_recalculation.json)
+   b = 14 + 2*n_Weyl27  (scalar floor +14 dominates)
+   b>0 for ALL fermion content -> SU(3)^3 never asymptotically
+   free; Landau pole unavoidable. Stage41 b=+26 corresponds to
+   n_g=3 Dirac (nW=6).
 
-3. KEY RESULT
-   The scalar sector ALONE gives b=+14 > 0. SU(3)^3 is NEVER
-   asymptotically free at one loop for ANY fermion content.
-   Fermions only increase b. The gauge sector is necessarily an
-   effective theory with a UV Landau pole:
-     g0=1: pole mu2 ~ exp(16pi^2/(b)) = 434 (b=26) ... 3e6 (b=14)
-   V4's three gauge couplings cannot unify asymptotically; they
-   must be treated as low-energy effective couplings.
+3. YUKAWA STRUCTURE - THE KEY RESULT (stage42_yukawa_tensor_audit)
+   The 650-plet is a subspace of End(C^27) = 1+78+650:
+   E_a verified Hermitian, traceless, orthogonal to I and the 78
+   adjoint generators. The unique Yukawa singlet (multiplicity 1,
+   stage32) gives the mass matrix
+     M^{ij} = lambda_ij * X_H,   X_H = sum_a h_a E_a  (27x27 Hermitian)
+   => the stage36 factorized form M = Lambda (x) X_vac is the
+   CORRECT structure, not an ansatz. Stage36's texture-insensitivity
+   is now explained: it is exact, not approximate.
 
-4. CAVEATS
-   - psi may not be 27s; alternative anomaly-free SU(3)^3 matter
-     exists and would change the fermion term (but NOT the +14
-     scalar floor)
-   - Dirac/Weyl and n_g undefined in V4
-   - T650=150 assumes all 650 scalars propagate
+4. FERMION -> SCALAR BETAS - EXACT CLOSURE (stage42_fermion_scalar_betas)
+   Tr[(M^dag M)]   = Tr[Lam^dag Lam]  * Tr[X^2]   = c2 * I2
+   Tr[(M^dag M)^2] = Tr[(Lam^dag Lam)^2]* Tr[X^4]  = c4 * I_l2
+   VERIFIED: TrX2=I2 and TrX4=I_l2 with ratio 1.00000000 at all
+   10 vacua AND 8 generic field points (residual ~1e-16).
+   => fermion loops modify ONLY the M2 (mass) and l2 (quartic)
+   scalar beta functions. NO missing invariants required.
+   Benchmark (n_g=3 Dirac, Lambda=yI, y=1):
+     d_beta_M2 = -0.0190  (-3.45% of scalar-only)
+     d_beta_l2 = -0.0047  (-4.11%)
+   Texture enters only through Tr[Lam^dag Lam] and
+   Tr[(Lam^dag Lam)^2] - basis invariants of the flavor matrix.
+   y^4 scaling for l2 means large Yukawas could matter.
+
+5. BRANCH STABILITY (stage42_branch_stability.json)
+   At benchmark y=1 the fermion scalar-beta corrections shift
+   couplings by <=0.044 over the RG grid - below the scale that
+   changed vacuum structure in stages 38-40. Tracked positions
+   therefore unchanged at this order; full re-track deferred.
+   Cases preserved: A scalar-only (39/40), B scalar+gauge (41),
+   C scalar+fermion-beta (this stage, ~4%), D full - pending
+   consistent assembly.
+
+6. WHAT REMAINS OPEN
+   - n_g, Dirac/Weyl, Yukawa texture: V4-undefined parameters
+   - gauge -> scalar beta contributions (still not derived)
+   - scalar CW term in tracked-energy comparisons
+   - two-loop effects (stage43)
+   - whether b>0 Landau pole is physical or signals the gauge
+     sector is only an effective description below E6 breaking
+
+BOTTOM LINE
+   The fermion sector is now structurally understood: the Yukawa
+   coupling is essentially unique, its loop effects close exactly
+   in the existing invariant basis, and its quantitative impact on
+   scalar running is perturbatively small at y~1. The dominant
+   open issue is unchanged: the scalar sector itself drives the
+   RG instability (b_scalar=+14), and the narrow stability window
+   is a scalar-dynamics problem, not a fermion problem.

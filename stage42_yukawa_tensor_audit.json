@@ -1,0 +1,63 @@
+{
+  "yukawa_structure": {
+    "unique_singlet": "psi_bar_i H psi_j, H in 650 (stage32)",
+    "mass_matrix": "M^{ij} = lambda_ij * X_H, X_H = sum_a h_a E_a (27x27 Hermitian)",
+    "E_a_verification": "Hermitian, traceless, orthogonal to I and 78 adjoint gens -> span 650 subset of End(27)",
+    "factorization": "Tr[(M^dag M)^2] = Tr[(Lam^dag Lam)^2] Tr[X^4] - the stage36 factorized form IS the correct structure, not an ansatz"
+  },
+  "closure_tests": {
+    "TrX2_vs_I2": {
+      "ratio_mean": 1.0,
+      "ratio_std": 1.2819751242557092e-16
+    },
+    "TrX2_full8": {
+      "relres": 2.1042419250367756e-16,
+      "rank": 8,
+      "beta_scaled": [
+        0.007727629861967553,
+        1.464653636107248e-18,
+        8.895508250516412e-18,
+        -1.6103048700515432e-17,
+        -1.0744023088173685e-17,
+        2.4751251672096912e-17,
+        1.075794847329517e-17,
+        2.110260618105537e-18
+      ]
+    },
+    "TrX4_full8": {
+      "relres": 6.418501774890271e-16,
+      "rank": 8,
+      "beta_scaled": [
+        -2.5269814212081105e-18,
+        2.168404344971009e-19,
+        4.445228907190568e-18,
+        -1.3010426069826053e-18,
+        0.002950182729394974,
+        1.3552527156068805e-17,
+        2.656295322589486e-18,
+        2.1141942363467336e-18
+      ]
+    },
+    "TrX4_quartic_only": {
+      "relres": 6.320452225778067e-16,
+      "rank": 5,
+      "beta_quartic": [
+        4.56104215699638e-15,
+        1.8634967328034866,
+        -1.3322676295501878e-15,
+        -1.3322676295501878e-15,
+        4.440892098500626e-16
+      ]
+    }
+  },
+  "interpretation": {
+    "fermion_mass_beta": "Tr[(M^dag M)] ~ Tr[X^2] -> contributes to mass^2 (I2) beta only",
+    "fermion_quartic_beta": "Tr[(M^dag M)^2] ~ Tr[X^4] -> quartic betas; closes iff TrX4 in invariant span",
+    "no_cubic_from_fermions": "M^dag M is quadratic in X -> only even invariants I2, I4-type"
+  },
+  "caveats": [
+    "overall n_eff = Tr[(Lambda^dag Lambda)^2] depends on n_g and texture - not fixed by V4",
+    "CW-scheme beta coefficients; MS-bar may differ by finite terms",
+    "Dirac vs Weyl changes n_eff by factor 2"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "stage41_value": {
+    "b_per_factor": 26.0,
+    "assumption": "n_g=3 Dirac 27"
+  },
+  "stage42_scan": {
+    "formula": "b = 14 + 2*n_Weyl27",
+    "floor_scalars_only": 14.0,
+    "nW0": 14.0,
+    "nW3": 20.0,
+    "nW6": 26.0
+  },
+  "recalculation": "unchanged - content scan confirms b>0 always; scalar sector dominates",
+  "independent_check": "T27=3 matches branching (3x3+3x3bar); T650=150 from rep traces; both normalization-free ratios"
+}

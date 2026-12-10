@@ -1,0 +1,6 @@
+{
+  "stage32": "anomaly-free at ~7.8e-17 (E6 cubic tensor, 27-rep)",
+  "stage42": "per-factor cubic traces ~1e-16 for SU(3)^3 content",
+  "reconciliation": "consistent - 27 content anomaly-free both as E6 multiplet and per SU(3) factor (each sees 3x3+3x3bar)",
+  "content_used_stage41": "3 Dirac 27-plets = nW6 Weyl-equivalent; anomaly-free; Dirac vs Weyl remains V4-undefined"
+}

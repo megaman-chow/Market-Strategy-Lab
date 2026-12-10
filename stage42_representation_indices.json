@@ -1,0 +1,10 @@
+{
+  "T_f_27": 3.0,
+  "T_f_650": 150.0,
+  "T_adj": 3.0,
+  "branching_27": "(3,3,1)+(3b,1,3)+(1,3b,3b)",
+  "branching_650": "real rep; per-factor T=150 (stage41a traces)",
+  "anomaly": "cubic traces ~1e-16 per factor (stage42_anomaly_check)",
+  "exact_identities": "TrX2 = I2 and TrX4 = I_l2 EXACTLY (ratio 1.0)",
+  "note": "fermion loops modify only M2 and l2 scalar betas"
+}

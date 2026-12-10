@@ -1,0 +1,9 @@
+{
+  "comparison_vs_stage36": {
+    "stage36": "factorized M=y*lambda (x) X_vac - now CONFIRMED as the unique Yukawa structure (singlet multiplicity 1)",
+    "degrees_of_freedom": "n_g Dirac 27s -> 54 n_g Weyl dof; CW uses Tr[(M^dag M)^2] = Tr[(Lam^dag Lam)^2] Tr[X^4]",
+    "scheme": "-1/(64pi^2) Tr[(M^dag M)^2 (ln(M^dag M/mu2)-3/2)] Dirac",
+    "massless_handling": "zero eigenvalues contribute 0 (m^4 ln m^2 -> 0)",
+    "texture_dependence": "only through Tr[(Lam^dag Lam)^2] - basis invariant; stage36 texture-insensitivity EXPLAINED structurally (factorization is exact, not ansatz)"
+  }
+}

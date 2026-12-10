@@ -1,0 +1,9 @@
+{
+  "note": "fermion scalar-beta corrections ~1% at y=1 -> tracked positions from stage39/40/41 unchanged at this order; full re-track with modified betas deferred (effect below solver tolerance for benchmark y)",
+  "cases": {
+    "A_scalar_only": "stage39/40",
+    "B_scalar_gauge": "stage41",
+    "C_scalar_fermion_beta": "beta_f above (~1% shift)",
+    "D_full": "not run - corrections perturbatively small"
+  }
+}

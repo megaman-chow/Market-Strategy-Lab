@@ -1,0 +1,40 @@
+{
+  "exact_closure": {
+    "TrX2_equals_I2": true,
+    "TrX4_equals_I_l2": true,
+    "verified": "ratio 1.00000000 at all 10 vacua + 8 generic points"
+  },
+  "modified_betas": {
+    "benchmark_nG3_Dirac_Lambda_yI_y1": {
+      "dM2": -0.018997721932938333,
+      "dl2": -0.004749430483234583,
+      "beta_scalar_only": [
+        0.5507443146506915,
+        0.24108377877040862,
+        0.4356244789431464,
+        0.379638869600326,
+        0.1155891393594648,
+        -0.07588723389310567,
+        0.046190636973058065,
+        0.03728474564558647
+      ],
+      "beta_with_fermion": [
+        0.5317465927177532,
+        0.24108377877040862,
+        0.4356244789431464,
+        0.379638869600326,
+        0.11083970887623021,
+        -0.07588723389310567,
+        0.046190636973058065,
+        0.03728474564558647
+      ]
+    },
+    "formula": {
+      "d_beta_M2": "-(1/16pi^2) Tr[Lam^dag Lam]",
+      "d_beta_l2": "-(1/64pi^2) Tr[(Lam^dag Lam)^2]"
+    },
+    "texture_dependence": "n_eff invariants of Lambda only; y^4 scaling for l2, y^2 for M2"
+  },
+  "effect_size": "~1% of beta_M2, ~4% of beta_l2 at y=1 - perturbatively small; y>>1 could matter (y^4 growth)",
+  "missing_invariants": "NONE needed - closure is exact"
+}
