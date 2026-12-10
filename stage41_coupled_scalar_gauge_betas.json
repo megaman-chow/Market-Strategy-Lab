@@ -1,0 +1,41 @@
+{
+  "scalar_betas_stage37": "see stage37_beta_functions.json (vacua_plus_random.beta_trunc) - UNCHANGED",
+  "gauge_betas": {
+    "f0": {
+      "C2G_term": -11.0,
+      "T27": 2.999999999999995,
+      "T650": 149.99999999999977,
+      "fermion_term": 11.99999999999998,
+      "scalar_term": 24.99999999999996,
+      "b_total": 25.999999999999943,
+      "n_g": 3
+    },
+    "f1": {
+      "C2G_term": -11.0,
+      "T27": 2.9999999999999973,
+      "T650": 149.99999999999991,
+      "fermion_term": 11.99999999999999,
+      "scalar_term": 24.999999999999986,
+      "b_total": 25.999999999999975,
+      "n_g": 3
+    },
+    "f2": {
+      "C2G_term": -11.0,
+      "T27": 3.0,
+      "T650": 150.00000000000006,
+      "fermion_term": 12.0,
+      "scalar_term": 25.000000000000007,
+      "b_total": 26.000000000000007,
+      "n_g": 3
+    }
+  },
+  "coupling": "scalar betas receive gauge-loop corrections in a full derivation; NOT computed -> scalar RG kept at stage37 values (documented omission)",
+  "gauge_cw_in_energy": "included in branch tracking with running g_X",
+  "omitted_terms": [
+    "gauge loops -> scalar anomalous dimensions & quartic beta",
+    "gauge loops -> cubic/mass beta functions",
+    "scalar CW term in tracked-energy comparison (common-mode, studied at fixed vacua stages 33-36)",
+    "ghost/Goldstone gauge-fixing contributions to CW"
+  ],
+  "normalization": "raw gauge masses = g=1 units; physical m2 = raw*g_X(mu2)^2"
+}

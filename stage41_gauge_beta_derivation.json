@@ -1,0 +1,104 @@
+{
+  "beta_coefficients": {
+    "f0": {
+      "C2G_term": -11.0,
+      "T27": 2.999999999999995,
+      "T650": 149.99999999999977,
+      "fermion_term": 11.99999999999998,
+      "scalar_term": 24.99999999999996,
+      "b_total": 25.999999999999943,
+      "n_g": 3
+    },
+    "f1": {
+      "C2G_term": -11.0,
+      "T27": 2.9999999999999973,
+      "T650": 149.99999999999991,
+      "fermion_term": 11.99999999999999,
+      "scalar_term": 24.999999999999986,
+      "b_total": 25.999999999999975,
+      "n_g": 3
+    },
+    "f2": {
+      "C2G_term": -11.0,
+      "T27": 3.0,
+      "T650": 150.00000000000006,
+      "fermion_term": 12.0,
+      "scalar_term": 25.000000000000007,
+      "b_total": 26.000000000000007,
+      "n_g": 3
+    }
+  },
+  "running": "g(mu2)=g0/sqrt(1-(b g0^2/16pi^2) ln(mu2/mu02))",
+  "flow_table": {
+    "f0": {
+      "g0=0.5": {
+        "pole_mu2": 35557282816.95104,
+        "g_at_mu2_0.5": 0.4930163048274588,
+        "g_at_mu2_2.0": 0.5072891361660802,
+        "asymptotically_free": false
+      },
+      "g0=1.0": {
+        "pole_mu2": 434.2423152506107,
+        "g_at_mu2_0.5": 0.9473994489650867,
+        "g_at_mu2_2.0": 1.0624626384285578,
+        "asymptotically_free": false
+      },
+      "g0=1.5": {
+        "pole_mu2": 14.87049400480972,
+        "g_at_mu2_0.5": 1.3380168643083172,
+        "g_at_mu2_2.0": 1.7399334400042457,
+        "asymptotically_free": false
+      }
+    },
+    "f1": {
+      "g0=0.5": {
+        "pole_mu2": 35557282816.95003,
+        "g_at_mu2_0.5": 0.4930163048274588,
+        "g_at_mu2_2.0": 0.5072891361660802,
+        "asymptotically_free": false
+      },
+      "g0=1.0": {
+        "pole_mu2": 434.24231525060765,
+        "g_at_mu2_0.5": 0.9473994489650867,
+        "g_at_mu2_2.0": 1.062462638428558,
+        "asymptotically_free": false
+      },
+      "g0=1.5": {
+        "pole_mu2": 14.870494004809666,
+        "g_at_mu2_0.5": 1.3380168643083172,
+        "g_at_mu2_2.0": 1.7399334400042459,
+        "asymptotically_free": false
+      }
+    },
+    "f2": {
+      "g0=0.5": {
+        "pole_mu2": 35557282816.94889,
+        "g_at_mu2_0.5": 0.4930163048274588,
+        "g_at_mu2_2.0": 0.5072891361660802,
+        "asymptotically_free": false
+      },
+      "g0=1.0": {
+        "pole_mu2": 434.2423152506042,
+        "g_at_mu2_0.5": 0.9473994489650864,
+        "g_at_mu2_2.0": 1.062462638428558,
+        "asymptotically_free": false
+      },
+      "g0=1.5": {
+        "pole_mu2": 14.870494004809613,
+        "g_at_mu2_0.5": 1.3380168643083168,
+        "g_at_mu2_2.0": 1.7399334400042465,
+        "asymptotically_free": false
+      }
+    }
+  },
+  "interpretation": {
+    "sign": "b<0 -> asymptotically free",
+    "note": "all factors SU(3); differences only via T27,T650"
+  },
+  "caveats": [
+    "n_g=3 provisional; Yukawa/generation structure TBD (stage42)",
+    "gauge contributions to scalar beta functions not included",
+    "one-loop only; threshold effects ignored",
+    "Dirac-27 fermion assumption from stage36 carried over"
+  ]
+}

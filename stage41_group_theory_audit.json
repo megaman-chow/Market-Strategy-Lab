@@ -1,0 +1,75 @@
+{
+  "gauge_group": "SU(3)xSU(3)xSU(3) = vac0 stabilizer (compact, verified)",
+  "verification": {
+    "stab_dim": 24,
+    "n_ideals": 3,
+    "ideal_dims": [
+      8,
+      8,
+      8
+    ],
+    "max_cross_commutator": 1.589450120243003e-12,
+    "killing_eigs_min": -3.0000000000000044,
+    "killing_eigs_max": -2.9999999999999925,
+    "ad_eigenvalues_pure_imaginary": true,
+    "per_factor": [
+      {
+        "dim": 8,
+        "center_dim": 0,
+        "derived_dim": 8,
+        "rank": 2,
+        "identification": "su(3) (compact)"
+      },
+      {
+        "dim": 8,
+        "center_dim": 0,
+        "derived_dim": 8,
+        "rank": 2,
+        "identification": "su(3) (compact)"
+      },
+      {
+        "dim": 8,
+        "center_dim": 0,
+        "derived_dim": 8,
+        "rank": 2,
+        "identification": "su(3) (compact)"
+      }
+    ],
+    "stage24_branching": "78 -> (8,1,1)+(1,8,1)+(1,1,8)+(3,3,3)+(3b,3b,3b)"
+  },
+  "dynkin_indices": {
+    "f0": {
+      "S27": 8.000000000000005,
+      "S650": 400.00000000000034,
+      "Sadj": 8.000000000000018,
+      "T27": 2.999999999999995,
+      "T650": 149.99999999999977,
+      "maxFp": 0.3035961474970251
+    },
+    "f1": {
+      "S27": 8.000000000000005,
+      "S650": 400.0000000000004,
+      "Sadj": 8.000000000000012,
+      "T27": 2.9999999999999973,
+      "T650": 149.99999999999991,
+      "maxFp": 0.31885813233284654
+    },
+    "f2": {
+      "S27": 8.0,
+      "S650": 400.0000000000001,
+      "Sadj": 8.0,
+      "T27": 3.0,
+      "T650": 150.00000000000006,
+      "maxFp": 0.389795346236083
+    }
+  },
+  "conventions": {
+    "T_fund_SU3": "1/2",
+    "T_adj_SU3": 3,
+    "C2_adj_SU3": 3,
+    "ON_basis": "HS-orthonormal w.r.t. Tr(t_a^dag t_b)",
+    "T(R)": "3*S(R)/S(adj), S(R)=-sum_a Tr_R(t_a^2)",
+    "scalar_650": "real rep -> (1/6) T per real dof",
+    "fermion": "n_g=3 Dirac 27-plets provisional"
+  }
+}

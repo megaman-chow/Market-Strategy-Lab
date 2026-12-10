@@ -1,0 +1,73 @@
+STAGE 41 - DERIVED GAUGE-SECTOR RG FLOW
+==========================================
+
+1. GROUP THEORY AUDIT (stage41_group_theory_audit.json)
+   Vac0 stabilizer: 24-dim COMPACT algebra = su(3) x su(3) x su(3).
+   Verified three ways:
+   - 3 pairwise-commuting 8-dim ideals (max cross-comm 1.6e-12)
+   - each ideal: center=0, derived=8, rank=2 -> su(3)
+   - Killing form K=Tr(ad ad) = -3*I_24 (negative definite);
+     all ad_x eigenvalues pure imaginary -> compact
+   Consistent with stage24 branching 78 -> (8,1,1)+(1,8,1)+(1,1,8)
+   +(3,3,3)+(3b,3b,3b).
+
+2. BETA DERIVATION (stage41_gauge_beta_derivation.json)
+   Dynkin indices from rep traces (normalization-free ratios,
+   anchored T(adj SU3)=3, T(fund)=1/2):
+     T_f(27) = 3.0,  T_f(650) = 150.0   (identical all factors)
+   One-loop coefficients (n_g=3 Dirac 27s provisional):
+     b = -(11/3)*3 + (4/3)*3*3 + (1/6)*150
+       = -11 + 12 + 25 = +26   per factor
+   => NOT asymptotically free; matter-dominated.
+   Landau poles: g0=1 -> mu2~434; g0=1.5 -> mu2~14.9; g0=0.5 -> ~3.6e10.
+
+3. COUPLED TRACKING (stage41_branch_tracking.json)
+   Tracked phi positions from stage39/40 (scalar RG only - gauge
+   corrections to scalar betas NOT derived, documented omission).
+   Gauge CW added with running g_X(mu2), masses recomputed at each
+   tracked point via orbit_matrix @ C24.
+
+   vac0 rank by scale (B=scalar-only, C=gauge g0=1, D=g0=1.5):
+   mu2     B    C    D
+   0.32    2    1    1     <- gauge CW improves vac0 downward
+   0.5     3    2    1
+   0.63    6    3    1
+   0.8     7    5    1
+   1.0     1    2    1     <- vac9 edges vac0 by 0.009 at g0=1
+   1.6     1    3    1
+   2.5     1    3    8
+   4.0     1    3    9
+   10.0    3    8    9
+
+   Interpretation:
+   - Downward: gauge CW is POSITIVE for massive-boson vacua at low
+     mu2 -> raises vacs1-9 -> modestly improves vac0's relative rank
+     vs scalar-only, but does NOT restore vac0 leadership
+     (vac1 still lower at mu2=0.8).
+   - At benchmark mu2=1: vac9 (light gauge spectrum) gets negative
+     gauge CW and edges vac0 by ~0.009 when scalar CW is omitted.
+     Stage35 showed scalar+gauge CW together favored vac0 at fixed
+     vacua - the two corrections partially offset; net result is
+     truncation-sensitive.
+   - Upward: running g_X grows (b>0) -> gauge CW turns negative at
+     high mu2 -> vacs1-9 drop; vac0-group merged branch stays
+     competitive at g0=1 but loses at g0=1.5.
+
+4. CAVEATS (preserved)
+   - b=+26 assumes n_g=3 Dirac 27-plets; n_g sensitivity not scanned
+   - gauge -> scalar beta contributions not derived (stage42)
+   - scalar CW omitted in tracked-energy comparison
+   - stationarity solved for scalar potential only; gauge CW shifts
+     true minima slightly (not re-solved)
+   - raw mass units = g=1 convention
+   - saddle-node vs solver-jump classification for stage39/40
+     endpoints: n_negative diagnostics preserved in
+     stage41_hessian_stability.json; min_pos_eig -> small at deaths
+     supports (but does not prove) saddle-node picture
+
+5. ANSWER TO THE STAGE-41 QUESTION
+   Gauge running does NOT trivially stabilize the landscape. It
+   improves vac0's downward-flow rank modestly and hurts it at
+   benchmark/upward within this truncation. The stability window
+   remains narrow; b>0 means gauge couplings grow toward the UV,
+   with a Landau pole that bounds the perturbative domain.
