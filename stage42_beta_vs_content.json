@@ -1,0 +1,72 @@
+{
+  "formula": "b = -(11/3)C2(G) + (1/6)T650 + (2/3) n_W T27",
+  "values": {
+    "C2G_term": -11.0,
+    "scalar_term": 25.0,
+    "T27": 3.0,
+    "T650": 150.0,
+    "floor_no_fermions": 14.0
+  },
+  "by_content": {
+    "nWeyl27_0": {
+      "n_Weyl_27": 0,
+      "fermion_term": 0.0,
+      "b_total": 14.0,
+      "asymptotically_free": false
+    },
+    "nWeyl27_1": {
+      "n_Weyl_27": 1,
+      "fermion_term": 2.0,
+      "b_total": 16.0,
+      "asymptotically_free": false
+    },
+    "nWeyl27_2": {
+      "n_Weyl_27": 2,
+      "fermion_term": 4.0,
+      "b_total": 18.0,
+      "asymptotically_free": false
+    },
+    "nWeyl27_3": {
+      "n_Weyl_27": 3,
+      "fermion_term": 6.0,
+      "b_total": 20.0,
+      "asymptotically_free": false
+    },
+    "nWeyl27_4": {
+      "n_Weyl_27": 4,
+      "fermion_term": 8.0,
+      "b_total": 22.0,
+      "asymptotically_free": false
+    },
+    "nWeyl27_6": {
+      "n_Weyl_27": 6,
+      "fermion_term": 12.0,
+      "b_total": 26.0,
+      "asymptotically_free": false
+    }
+  },
+  "landau_poles": {
+    "no_fermions": {
+      "g0=0.5": 3.931711317909707e+19,
+      "g0=1.0": 79185.4530213288,
+      "g0=1.5": 150.37503306886086
+    },
+    "nW3": {
+      "g0=0.5": 52024406672705.68,
+      "g0=1.0": 2685.6646571506376,
+      "g0=1.5": 33.42127509008568
+    },
+    "nW6_nG3Dirac": {
+      "g0=0.5": 35557282816.94914,
+      "g0=1.0": 434.2423152506049,
+      "g0=1.5": 14.870494004809627
+    }
+  },
+  "key_result": "SU(3)^3 is NEVER asymptotically free at one loop: scalar sector alone gives b=+14>0; fermions only increase b. Gauge sector is an effective theory bounded by a Landau pole.",
+  "caveats": [
+    "T650=150 assumes all 650 scalars propagate (unbroken phase)",
+    "n_g and Dirac/Weyl undefined in V4 - scan is conditional",
+    "if psi are NOT 27-plets, T_f(27-content) changes; anomaly-free alternatives under SU(3)^3 exist",
+    "two-loop effects could shift b but +14 floor is large"
+  ]
+}

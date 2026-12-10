@@ -1,0 +1,14 @@
+{
+  "f0": {
+    "max_abs_cubic_trace": 4.163562211670007e-17,
+    "cubic_tensor_norm": 1.6525716660476777e-16
+  },
+  "f1": {
+    "max_abs_cubic_trace": 3.469514713927663e-17,
+    "cubic_tensor_norm": 1.5956244756567869e-16
+  },
+  "f2": {
+    "max_abs_cubic_trace": 1.1449175262292735e-16,
+    "cubic_tensor_norm": 2.821736708989148e-16
+  }
+}

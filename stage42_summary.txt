@@ -1,0 +1,33 @@
+STAGE 42 - FERMION SECTOR AUDIT
+=================================
+
+1. CONTENT AUDIT
+   psi_i representation is UNDEFINED in canonical V4 (stage24).
+   Leading candidate: E6 27-plets with branching
+     27 -> (3,3,1)+(3bar,1,3)+(1,3bar,3bar) under SU(3)^3.
+   This is anomaly-free PER FACTOR (each SU(3) sees 3x3+3x3bar).
+   Numerically verified: cubic trace max|Tr(T{T,T})| ~ see
+   stage42_anomaly_check.json.
+   Consistency: this branching predicts T_f(27)=3, matching the
+   stage41a trace computation exactly.
+
+2. BETA vs CONTENT
+   b = -11 + 25 + (2/3) n_W * 3 = 14 + 2 n_W
+   (n_W = number of Weyl 27-plets; Dirac 27 = 2 Weyl)
+     nW=0  -> b=+14   nW=3 -> b=+20   nW=6 -> b=+26
+
+3. KEY RESULT
+   The scalar sector ALONE gives b=+14 > 0. SU(3)^3 is NEVER
+   asymptotically free at one loop for ANY fermion content.
+   Fermions only increase b. The gauge sector is necessarily an
+   effective theory with a UV Landau pole:
+     g0=1: pole mu2 ~ exp(16pi^2/(b)) = 434 (b=26) ... 3e6 (b=14)
+   V4's three gauge couplings cannot unify asymptotically; they
+   must be treated as low-energy effective couplings.
+
+4. CAVEATS
+   - psi may not be 27s; alternative anomaly-free SU(3)^3 matter
+     exists and would change the fermion term (but NOT the +14
+     scalar floor)
+   - Dirac/Weyl and n_g undefined in V4
+   - T650=150 assumes all 650 scalars propagate
