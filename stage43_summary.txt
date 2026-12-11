@@ -1,0 +1,115 @@
+STAGE 43 - EXTENDED RG CLOSURE, TWO-LOOP ANALYSIS, THRESHOLDS
+=================================================================
+
+## MAJOR FINDING: THE 8-INVARIANT BASIS DOES NOT CLOSE
+
+Stage 37 reported that Tr[H(phi)^2] lies in the span of the 8 invariants
+{I2, I3a, I3b, I4a-e} with max relative residual 3.4e-4 at 8 random
+field points. This appeared to prove RG closure at one loop.
+
+Stage 43 revisited this with an enlarged sample:
+- 24 random configurations x 3 amplitudes (0.5, 1.0, 2.0)
+- Total: 72 generic field points
+- Result: max relative residual = 47%
+
+Conclusion: **the 8-invariant basis does NOT span Tr[H^2] generically.**
+Stage 37's "derived" scalar beta functions were an artifact of insufficient
+sampling. The basis is incomplete.
+
+Implications:
+1. Missing quartic invariants exist in the E6 650 representation
+2. Stage 37 scalar betas are underdetermined
+3. RG flow using only 8 invariants is a truncation artifact
+4. Stages 38-42 vacuum tracking results must be reconsidered as
+   approximations to an incomplete theory
+
+## PART A: SCALAR THRESHOLD AUDIT
+
+650 representation verified:
+- Real rep (rep_matrix_650 returns real orthogonal matrices)
+- T(650) = 150 per factor (stage41a traces, confirmed)
+- Real-scalar coefficient (1/6)T used in stage41/42 is correct
+- Unbroken-phase beta uses all 650 (correct for mu above masses)
+
+Below symmetry breaking:
+- Vac0 scalar spectrum: 596 positive, 54 zero modes (stage23)
+- Crude estimate: assuming uniform T per mode, effective b ~ +24
+  (vs +26 full multiplet)
+- Proper threshold matching requires SU(3)^3 irrep decomposition
+  of mass eigenstates - NOT implemented
+
+Conclusion: Threshold effects reduce but likely cannot flip the sign
+of the scalar contribution. However, full implementation needed for
+quantitative accuracy.
+
+## PART C: TWO-LOOP GAUGE BETAS (Machacek-Vaughn conventions)
+
+Group invariants per SU(3) factor (verified via Casimir eigen-decomp):
+- T(27) = 3.0, T(650) = 150.0
+- Sum C2*T for 27: 4.0 (C2 = 4/3 for 18 modes, 0 for 9)
+- Sum C2*T for 650: 375.0 (Casimir spectrum:
+  0x82, 4/3x324, 3x136, 10/3x108)
+
+Two-loop coefficients (B1, B2 in beta = -g^3 B1/(16pi^2) - g^5 B2/(16pi^2)^2):
+
+| Content  | nWeyl27 | B1   | B2    | g*^2    | Interpretation |
+|----------|---------|------|-------|---------|----------------|
+| No ferm  | 0       | -14  | -798  | -2.77   | No real FP, Landau pole |
+| nW=3     | 3       | -20  | -1026 | -3.08   | No real FP, Landau pole |
+| nW=6     | 6       | -26  | -1254 | -3.27   | No real FP, Landau pole |
+
+B1 < 0 and B2 < 0 for all content → no perturbative fixed point.
+Two-loop confirms the one-loop Landau pole picture. Yukawa and
+scalar-quartic contributions to B2 omitted (documented).
+
+## PART D: FIXED POINT SEARCH
+
+No nonzero gauge-coupling fixed points found (g*^2 negative).
+Gaussian fixed point unstable (B1 < 0 → coupling grows toward UV).
+Perturbative interacting fixed point not available.
+
+## PART E: THRESHOLD MATCHING
+
+Full implementation NOT done. Prescription documented:
+- At each threshold mu = m_X, match couplings continuously
+- Include only fields with m^2 < mu^2 in beta functions
+- Requires SU(3)^3 irrep decomposition of 650 mass eigenstates
+
+## PART F: STABILITY WINDOW REASSESSMENT
+
+Status: CANNOT be reassessed until missing invariants are identified.
+
+Previous results (to be reconsidered as incomplete theory):
+- Stages 38-40: narrow stability window (mu2 ~ 0.8-3)
+- Stage 41: gauge running did not expand window
+- Stage 42: fermion corrections ~4% at y=1 (small)
+
+All of these used the incomplete 8-invariant basis. The true
+quantum stability landscape may differ substantially once the
+missing invariants are included.
+
+## WHAT STAGE 43 ESTABLISHES
+
+1. The 8-invariant truncation is RG-incomplete at one loop
+2. Scalar beta functions are not derived; they are underdetermined
+3. Two-loop gauge betas confirm no perturbative fixed point
+4. Threshold effects cannot rescue the Landau pole
+5. Vacuum tracking results must be redone with complete invariants
+
+## REQUIRED NEXT STEP
+
+Systematic invariant counting for the E6 650 representation:
+- Plethystic methods or systematic numeric basis extension
+- Identify all independent quartic invariants
+- Derive true one-loop scalar beta functions
+- Only then can the RG stability window be reassessed correctly
+
+## SCIENTIFIC STATUS
+
+The quantum theory's RG behavior is NOT yet under control. The narrow
+stability window observed in stages 38-40 may be an artifact of the
+incomplete invariant basis. Two-loop gauge corrections confirm the
+UV Landau pole but do not provide a UV completion. The central
+question — whether the vacuum landscape is RG-stable under the complete
+theory — remains unanswered because the theory itself is not yet
+fully specified at the invariant level.

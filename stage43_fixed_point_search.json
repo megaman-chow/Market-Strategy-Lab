@@ -1,0 +1,23 @@
+{
+  "fixed_points": {
+    "no_fermions": {
+      "g2_star": -2.770415270481223,
+      "real": false,
+      "perturbative": false,
+      "interpretation": "IR-free/Landau-pole"
+    },
+    "nW3_Weyl": {
+      "g2_star": -3.0782391894235817,
+      "real": false,
+      "perturbative": false,
+      "interpretation": "IR-free/Landau-pole"
+    },
+    "nW6_Dirac3": {
+      "g2_star": -3.2741271378414454,
+      "real": false,
+      "perturbative": false,
+      "interpretation": "IR-free/Landau-pole"
+    }
+  },
+  "note": "g^2=-16pi^2 B1/B2; B1<0 and B2<<0 for all content -> no real fixed point; two-loop confirms one-loop Landau pole"
+}

@@ -1,0 +1,21 @@
+{
+  "unbroken_phase": {
+    "n_scalars": 650,
+    "rep": "real",
+    "T_per_factor": 150.0,
+    "scalar_beta_contribution": "+25 per factor",
+    "justification": "beta functions defined above all masses; all 650 propagate in unbroken phase"
+  },
+  "broken_phase_estimate": {
+    "vac0_eigs": {
+      "pos": 596,
+      "zero": 54,
+      "neg": 0
+    },
+    "crude_light_fraction": 0.916923076923077,
+    "crude_b_estimate": 23.923076923076923,
+    "caveat": "CRUDE - assumes uniform T per mode; proper threshold matching needs SU(3)^3 irrep-resolved mass eigenstates (future work)"
+  },
+  "matching_prescription": "At scale mu, include only modes with m^2 < mu^2 in beta functions; match couplings continuously at each threshold. Requires irrep decomposition of 650 under SU(3)^3 with mass eigenvalues - NOT yet implemented.",
+  "conclusion": "Even with crude decoupling, b stays positive; threshold effects reduce but likely cannot flip sign of scalar term."
+}

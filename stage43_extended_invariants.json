@@ -1,0 +1,12 @@
+{
+  "stage37_comparison": "8 random points, max relres 3.4e-4",
+  "stage43_result": "72 random points (24x3 amplitudes), max relres 47%",
+  "interpretation": "Closure FAILS generically. The 8-invariant basis {I2,I3a,I3b,I4a-e} does NOT span Tr[H(phi)^2] over generic field configurations. Stage37 appeared promising only because the sample was too small.",
+  "implications": [
+    "Missing invariant structures exist at quartic order or higher",
+    "Stage37 scalar beta functions are underdetermined - the fitted coefficients are not the true running",
+    "RG flow using only 8 invariants is a truncation artifact",
+    "Need: systematic invariant counting for E6 650 rep; number of independent quartic invariants"
+  ],
+  "next_steps": "Analytic invariant counting (plethystic methods) or systematic numeric basis extension to find the missing structures"
+}

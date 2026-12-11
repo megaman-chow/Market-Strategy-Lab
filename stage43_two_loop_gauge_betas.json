@@ -1,0 +1,47 @@
+{
+  "group_invariants": {
+    "per_SU3_factor": {
+      "T27": 3.0,
+      "T650": 150.0,
+      "sumC2T_27": 4.0,
+      "sumC2T_650": 375.0,
+      "C2G": 3.0,
+      "Sadj": 8.0
+    },
+    "verification": "Casimir eigen-decomposition of 27 and 650 reps; 650: C2={0x82,4/3x324,3x136,10/3x108}; 27: C2={0x9,4/3x18}"
+  },
+  "conventions": "Machacek-Vaughn; real scalars eta=1; nW counts Weyl 27s",
+  "omitted": "Yukawa and scalar-quartic contributions to B2 (same order, coupling-suppressed ~lambda*g^2); scheme MS-bar",
+  "two_loop_betas": {
+    "no_fermions": {
+      "nWeyl27": 0,
+      "S2F": 0.0,
+      "S2S": 150.0,
+      "sumC2T_fermion": 0.0,
+      "sumC2T_scalar": 375.0,
+      "B1": -14.0,
+      "B2": -798.0,
+      "stage41_b": 14.0
+    },
+    "nW3_Weyl": {
+      "nWeyl27": 3,
+      "S2F": 9.0,
+      "S2S": 150.0,
+      "sumC2T_fermion": 12.0,
+      "sumC2T_scalar": 375.0,
+      "B1": -20.0,
+      "B2": -1026.0,
+      "stage41_b": 20.0
+    },
+    "nW6_Dirac3": {
+      "nWeyl27": 6,
+      "S2F": 18.0,
+      "S2S": 150.0,
+      "sumC2T_fermion": 24.0,
+      "sumC2T_scalar": 375.0,
+      "B1": -26.0,
+      "B2": -1254.0,
+      "stage41_b": 26.0
+    }
+  }
+}
